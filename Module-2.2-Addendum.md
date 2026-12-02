@@ -86,7 +86,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
      
 3. LATS (Zhou et al., 2023\) is described as a "unifying framework." What does it unify, specifically? Name the three elements from earlier paradigms that LATS integrates.  
      
-4. The Four-Paradigm Comparative Framework evaluates paradigms across five dimensions. Without looking at the figure, predict what those five dimensions might be — then check the figure and note any you missed.  
+4. The lesson compares the four paradigms using seven attributes. Without looking at the comparison table, predict what those attributes might be. Then check the table and note any you missed.  
      
 5. The lesson states that "most production systems today use ReAct for cost reasons." Given that LATS is more capable, why do cost constraints favor ReAct? What would have to change (technically or economically) for LATS to become the production default?
 
