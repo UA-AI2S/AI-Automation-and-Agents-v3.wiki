@@ -62,7 +62,7 @@ Keep your answers nearby — you will revisit them after completing the readings
 
 1. Yao et al. describe CoT as operating "entirely within the model's internal knowledge." What specific problem does this create for tasks that require current or external information? Give one concrete example of a task that CoT alone cannot complete correctly.  
      
-2. The ReAct loop has three phases: **Thought**, **Action**, and **Observation**. For each phase, answer: What is the input? What does the model produce? What happens to the output — is it returned to the model, sent to a tool, or delivered to the user?  
+2. The ReAct loop has three phases: **Thought**, **Action**, and **Observation**. For each phase, answer: What is the input? What output is produced, and does it come from the model or an external system? Is that output returned to the model, sent to a tool, or delivered to the user?  
      
 3. Under what condition does the ReAct loop **terminate**? What does the final output look like?  
      
