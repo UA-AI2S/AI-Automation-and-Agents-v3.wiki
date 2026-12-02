@@ -88,7 +88,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
      
 4. The lesson compares the four paradigms using seven attributes. Without looking at the comparison table, predict what those attributes might be. Then check the table and note any you missed.  
      
-5. The lesson states that "most production systems today use ReAct for cost reasons." Given that LATS is more capable, why do cost constraints favor ReAct? What would have to change (technically or economically) for LATS to become the production default?
+5. Why might cost constraints favor ReAct over LATS in a production system, even when LATS could produce better results on the task? What technical or economic changes could make LATS a more practical choice?
 
 ---
 
