@@ -458,7 +458,7 @@ The lesson's key architectural argument is: *define behavioral boundaries clearl
 
 ### Purpose of This Guide
 
-Chapter 5 synthesizes the entire module by introducing the six-dimension trade-off framework for selecting a reasoning architecture in professional practice. Architectural selection is not a purely technical decision — it is a multi-objective optimization problem that must account for task complexity, cost, accuracy requirements, interpretability, tool use needs, and regulatory risk. This guide also introduces two key regulatory frameworks — the EU AI Act and the NIST AI Risk Management Framework — that directly constrain architectural choices in high-risk deployment domains.
+Chapter 5 synthesizes the entire module by introducing the six-dimension trade-off framework for selecting a reasoning architecture in professional practice. Architectural selection is not a purely technical decision — it is a multi-objective optimization problem that must account for task complexity, cost, accuracy requirements, interpretability, tool use needs, and regulatory risk. This guide also examines applicable legal requirements under the EU AI Act and voluntary guidance from the NIST AI Risk Management Framework. It considers how they affect architectural choices in high-risk deployment domains.
 
 ---
 
