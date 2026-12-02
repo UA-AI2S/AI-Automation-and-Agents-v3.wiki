@@ -496,7 +496,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ### Reading 4 — EU AI Act, Article 13
 
-**Source:** European Parliament (2024). Regulation (EU) 2024/1689 — Artificial Intelligence Act. Title III, Chapter 2, Article 13\.  
+**Source:** European Parliament (2024). Regulation (EU) 2024/1689 — Artificial Intelligence Act. Chapter III, Section 2, Article 13\.  
 **Access:** [https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689)
 
 **Guiding Questions:**
