@@ -380,7 +380,7 @@ System instructions define what the agent knows about its role, its operational 
 
 1. System instructions are described as specifying "what the agent knows about its role and constraints." Identify three specific types of information that should appear in a well-designed system instruction for a financial analysis agent. Why must these be defined at the system level rather than inferred by the agent at runtime?  
      
-2. The lesson warns against treating behavioral problems as prompting problems: "when the agent does something unintended, the instinct is to add a sentence to the system prompt." Why is this approach described as "accumulating fragile constraints that interact unpredictably"? Can you think of an example where two system prompt constraints might conflict?  
+2. The lesson warns against treating behavioral problems as prompting problems: "when the agent does something unintended, the instinct is to add a sentence to the system prompt." Why might repeatedly adding instructions leave the original problem unresolved or disrupt behavior that was working correctly? Can you think of an example where two system prompt constraints might conflict?  
      
 3. System instructions persist across all conversation turns — they are not updated based on tool observations. What implication does this have for constraints that should only apply in certain task states? How would you handle a constraint like "do not summarize until all data has been retrieved"?
 
