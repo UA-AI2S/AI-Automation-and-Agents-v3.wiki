@@ -507,7 +507,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
      
 3. Article 13 creates an "interpretability requirement." How does this requirement interact with the accuracy vs. interpretability trade-off in the six-dimension framework? In a high-risk domain, can you deploy a more accurate but less interpretable architecture, or does Article 13 effectively mandate the more interpretable choice?  
      
-4. Chain of thought (CoT) is currently the most valuable and holistic tool for understanding AI reasoning, though it remains an imperfect and fragile signal rather than absolute ground truth. Would a CoT agent deployed in a healthcare setting satisfy Article 13's requirements? What limitations of CoT (from Chapter 1\) create compliance risks?  
+4. A chain-of-thought (CoT) trace lets us review the reasoning a model presents. That reasoning may not accurately explain how the model reached its answer. Would a CoT agent deployed in a healthcare setting satisfy Article 13's requirements? What limitations of CoT (from Chapter 1\) create compliance risks?  
      
 5. The EU AI Act defines "operators" as organizations that deploy AI systems. How does the "sufficiently transparent" requirement change the information that a developer must provide to a deploying organization as part of system documentation?
 
