@@ -244,7 +244,7 @@ Using the five-question framework from the lesson, write a complete tool descrip
 
 ### Purpose of This Guide
 
-A reasoning trace is the primary diagnostic artifact in agent systems. When an agent produces an incorrect answer, the trace is what a practitioner examines to determine *where* the reasoning deviated, *why* it deviated, and *what change* would fix it. Chapter 3 develops this diagnostic skill by introducing the five classes of reasoning trace failure.
+A reasoning trace is a primary diagnostic record in agent systems. When an agent produces an incorrect answer, practitioners use the trace to locate errors, investigate possible causes and identify a design change to test. Chapter 3 develops this diagnostic skill by introducing the five classes of reasoning trace failure.
 
 ---
 
