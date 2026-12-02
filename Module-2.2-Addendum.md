@@ -400,7 +400,7 @@ System instructions define what the agent knows about its role, its operational 
 
 **Guiding Questions:**
 
-6. From Chapter 1, you know that CoT is emergent above a model scale threshold. What does this imply about the effectiveness of few-shot CoT scaffolds for smaller models? Should a developer rely on CoT scaffolds when using a model below the emergence threshold?  
+6. In the arithmetic experiments discussed in Chapter 1, Wei et al. found that CoT improved performance only at larger model sizes. They described this as an emergent capability. What do those results suggest about the effectiveness of few-shot CoT scaffolds for smaller models? How should a developer decide whether to rely on these scaffolds with a particular smaller model?  
      
 7. A few-shot CoT scaffold for a research agent might include an example trace where the agent searches, retrieves, evaluates relevance, and then synthesizes. What is the behavioral risk if the scaffold example is drawn from a task that is slightly different from the agent's actual tasks? How specific should scaffold examples be?  
      
