@@ -190,7 +190,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
    
 
-2. The lesson states: "Ambiguous argument specifications produce hallucinated values, especially for structured data types." Explain the mechanism behind this failure: why does argument ambiguity specifically lead to hallucination rather than to a tool call failure or an error message?  
+2. The lesson explains that unclear argument specifications can lead to hallucinated (invented) values, including in structured inputs. Explain how this could happen and why a tool might accept an invented value without returning an error.  
      
 3. The "when should the agent use it" question requires specifying "conditions where the tool is NOT appropriate." Why is negative specification (what NOT to do) as important as positive specification (what to do)? Provide an example of a tool for which negative specification would be critical.  
      
