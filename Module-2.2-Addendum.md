@@ -326,7 +326,7 @@ When diagnosing a trace, apply this four-step procedure:
 1. **Start with the Final Answer.** Is it correct? If not, identify specifically what is wrong.  
 2. **Work backwards from the Final Answer.** Examine the Thought immediately preceding the Final Answer. Does it logically support the answer? If not, the failure is in the final reasoning step.  
 3. **Trace each Thought → Action → Observation cycle in reverse order.** For each cycle, ask: (a) Is the Thought logically valid given the prior Observation? (b) Does the Action correctly implement the Thought? (c) Does the Observation reflect what the Action should have returned?  
-4. **Classify the failure and identify the fix.** Map the failure to one of the five failure classes and specify the change — to the prompt, tool description, model, or system design — that would prevent recurrence.
+4. **Classify the failure and propose a fix to test.** Map the failure to one of the five failure classes. Specify a change to the prompt, tool description, model or system design that could prevent the failure from recurring.
 
 **Practice:** Apply this four-step procedure to the trace above. Document your reasoning at each step.
 
