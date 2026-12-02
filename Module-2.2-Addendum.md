@@ -42,7 +42,7 @@ Keep your answers nearby — you will revisit them after completing the readings
      
 2. Wei et al. describe chain-of-thought reasoning as an **emergent** property. What does emergent mean in this context? At what approximate model scale does CoT benefit appear, and what does this imply about deploying CoT with smaller models?  
      
-3. Figure 1 shows CoT applied to arithmetic, commonsense, and symbolic reasoning tasks. Across these task types, which shows the largest relative improvement? What property of that task type explains why intermediate reasoning steps help most?  
+3. Figure 1 illustrates how CoT adds intermediate reasoning steps. Compare the arithmetic, commonsense, and symbolic reasoning results in Figures 4, 7, and 8. Where are the gains over standard prompting large, and where are they small or absent? What features of the tasks might explain these differences?  
      
 4. The paper calls the intermediate steps a **reasoning trace**. In one sentence, define what a reasoning trace is in the CoT sense, using only language from the paper itself.  
      
