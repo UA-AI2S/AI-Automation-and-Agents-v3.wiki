@@ -488,7 +488,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
    
 
-2. The lesson states that "most production systems today use ReAct for cost reasons." Using the six-dimension framework, describe the complete set of trade-offs this implies. What does defaulting to ReAct sacrifice in each of the other five dimensions?  
+2. Suppose a team chooses ReAct for a production system to keep computational costs low. Using the six-dimension framework, describe the potential trade-offs across the other five dimensions. For each, explain what the team might give up by prioritizing cost, if anything.  
      
 3. The framework is described as a "multi-objective optimization problem." In practice, two dimensions often conflict. Identify one pair of dimensions that are frequently in tension with each other and explain why — with a concrete deployment example.
 
