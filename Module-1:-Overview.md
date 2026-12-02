@@ -23,9 +23,7 @@ coherent. This module builds that model.
 We begin by defining what an AI agent is and distinguishing it from a chatbot, a script,
 or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
 system you will build in this course, from a simple Openwork file-organization task to a multi-agent LangGraph
-workflow. We then survey the full automation landscape — from no-code tools like n8n or Openwork to orchestration
-frameworks like LangChain and CrewAI — so that you can see the whole map before we begin exploring
-individual territories.
+workflow. We then survey the full automation landscape, from no-code tools like n8n or Openwork to orchestration frameworks like LangChain and CrewAI. This gives you the whole map before we begin exploring individual territories.
 
 The module's anchor activity is the Workflow Audit: a structured analysis of two repetitive tasks from your own
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,
