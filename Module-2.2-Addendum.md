@@ -134,7 +134,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 1. Imagine you are managing a new employee on their first day. They can do whatever you describe to them in writing. How would you describe a task like "search the web for today's top news headlines and summarize the top three"? What would you need to specify to avoid misunderstandings?  
      
-2. Think about the difference between a calculator and a language model. What can a calculator do that a language model cannot? What does this suggest about the value of giving an LLM access to a calculator tool?
+2. Think about the difference between a calculator and a language model. What can a calculator do more reliably than a language model working without tools? What does this suggest about the value of giving an LLM access to a calculator tool?
 
 ---
 
