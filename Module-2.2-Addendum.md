@@ -503,7 +503,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 1. Article 13 requires the operation of high-risk AI systems to be "sufficiently transparent" so deployers can interpret the outputs and use them appropriately. What does this require in practice? What specific information must be accessible to a deployer?  
      
-2. The lesson argues that a LATS agent deployed in a high-risk domain "may face regulatory scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit." Explain the mechanism: what makes a branching trace harder to audit than a linear trace? What would an auditor need to review in a LATS trace that is not required for a ReAct trace?  
+2. Why might a branching LATS trace take more work to audit than a single-path ReAct trace? For a high-risk AI system, what additional information about the LATS search would help an auditor assess transparency under Article 13?  
      
 3. Article 13 creates an "interpretability requirement." How does this requirement interact with the accuracy vs. interpretability trade-off in the six-dimension framework? In a high-risk domain, can you deploy a more accurate but less interpretable architecture, or does Article 13 effectively mandate the more interpretable choice?  
      
