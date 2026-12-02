@@ -412,7 +412,7 @@ System instructions define what the agent knows about its role, its operational 
 
 **Guiding Questions:**
 
-9. The `response_format` parameter in `create_agent` enforces output format at the parser level. How does this differ from specifying output format in the system prompt? When is the parser-level constraint preferable?  
+9. The `response_format` parameter in `create_agent` uses a schema to define and check the structure of the agent's final response. How does this differ from specifying the output format only in the system prompt? When would you prefer to use `response_format`?  
      
 10. A developer adds the instruction "always respond in JSON with fields: summary, confidence, sources" to the system prompt. In testing, the agent occasionally produces JSON with different field names or wraps the JSON in markdown code fences. What does this behavior indicate about system prompt-level format constraints, and what is the more reliable alternative?  
       
