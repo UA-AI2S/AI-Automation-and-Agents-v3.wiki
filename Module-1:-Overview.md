@@ -72,10 +72,7 @@ numerically
 
 ## f. Diagnostic Self-survey (~7 min)
 
-Before you write a single prompt, run a single tool, or map a single workflow, you need
-accurate mental representations of three constructs that every subsequent module takes
-for granted: the agent loop, the automation paradigm taxonomy, and the difference
-between an AI agent and a chatbot, script, or pipeline.
+Start with this ungraded survey so you can compare what you know now with what you learn during the course. Answer from your current experience; you do not need to know the course terms yet. You will learn about the agent loop, automation paradigms, and how agents differ from chatbots, scripts, and pipelines.
 
 Complete the 12-question [Diagnostic Knowledge Survey](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html) in the LMS before opening any
 readings. This is ungraded and takes approximately 10 minutes. The survey covers: prior
