@@ -390,7 +390,7 @@ System instructions define what the agent knows about its role, its operational 
 
 **Guiding Questions:**
 
-4. Tool descriptions are listed as an independent behavioral control dimension. From a behavioral control perspective (not just technical specification), what does a tool description control that the system prompt cannot? Give a specific example of a behavioral constraint that must live in the tool description rather than the system prompt.  
+4. Tool descriptions are listed as an independent behavioral control dimension. From a behavioral control perspective (not just technical specification), how does the role of a tool description differ from that of the system prompt? Give a specific example of a behavioral constraint you would place in a tool description rather than the system prompt.  
      
 5. The lesson lists four dimensions as "independently configurable." Does this mean they are independent in their *effects* as well as their *configuration*? Specifically, can a system prompt instruction contradict a tool description's "when to use" specification? What should take precedence, and how would you design to avoid the conflict?
 
