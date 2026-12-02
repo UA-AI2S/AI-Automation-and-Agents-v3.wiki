@@ -52,7 +52,7 @@ terms
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
 3. Operate Ollama and OpenWork (similar to Claude Cowork) on a basic agentic task.
-4. Execute two structured LLM interactions with behavioral observation.
+4. Complete two structured interactions with a large language model (LLM), and record how it responds.
 5. Decompose two real workflows using the Workflow Mapping Template.
 6. Evaluate two workflows using the two-dimensional assessment framework.
 7. Compare automation paradigms across six dimensions.
