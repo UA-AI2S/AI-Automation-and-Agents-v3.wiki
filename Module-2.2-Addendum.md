@@ -501,7 +501,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 **Guiding Questions:**
 
-1. Article 13 requires that high-risk AI systems provide output that is "sufficiently transparent" to enable operators to understand and interpret the system's outputs. What does "sufficiently transparent" require in practice — what specific information must be accessible to an operator?  
+1. Article 13 requires the operation of high-risk AI systems to be "sufficiently transparent" so deployers can interpret the outputs and use them appropriately. What does this require in practice? What specific information must be accessible to a deployer?  
      
 2. The lesson argues that a LATS agent deployed in a high-risk domain "may face regulatory scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit." Explain the mechanism: what makes a branching trace harder to audit than a linear trace? What would an auditor need to review in a LATS trace that is not required for a ReAct trace?  
      
