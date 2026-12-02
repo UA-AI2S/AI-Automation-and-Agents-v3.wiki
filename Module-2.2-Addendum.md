@@ -382,7 +382,7 @@ System instructions define what the agent knows about its role, its operational 
      
 2. The lesson warns against treating behavioral problems as prompting problems: "when the agent does something unintended, the instinct is to add a sentence to the system prompt." Why might repeatedly adding instructions leave the original problem unresolved or disrupt behavior that was working correctly? Can you think of an example where two system prompt constraints might conflict?  
      
-3. System instructions persist across all conversation turns — they are not updated based on tool observations. What implication does this have for constraints that should only apply in certain task states? How would you handle a constraint like "do not summarize until all data has been retrieved"?
+3. With a fixed system prompt, the wording stays the same across conversation turns, even as new tool observations arrive. What implication does this have for constraints that should only apply in certain task states? How would you handle a constraint like "do not summarize until all data has been retrieved"?
 
 ---
 
