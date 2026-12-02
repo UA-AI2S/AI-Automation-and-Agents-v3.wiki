@@ -7,7 +7,7 @@ Report exercise outcomes in a Lab Log document to be submitted.
 ### Setup:
 - [ ] Download and install [Ollama](https://ollama.com/)
 - [ ] Start the Ollama service, pulling the llama3.2 model
-    - Learners can rely on the official [Quickstart documentation](https://docs.ollama.com/quickstart) and the [llama3 instructions](https://ollama.com/library/llama3)
+    - Learners can rely on the official [Quickstart documentation](https://docs.ollama.com/quickstart) and the [llama3.2 instructions](https://ollama.com/library/llama3.2)
 
 ### Exercise:
 - For each of the following, complete a Model Behavior Observation form for each: **what was submitted**, **what was returned**, **whether the response was accurate**, and **what an agent with tool access would do differently**. 

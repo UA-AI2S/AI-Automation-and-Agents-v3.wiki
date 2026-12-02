@@ -9,7 +9,7 @@
 <h2>Executive Summary</h2>
 <p>The landscape of AI automation is currently defined by a spectrum of tools catering to different organizational maturity levels, ranging from user-friendly no-code platforms to highly technical developer frameworks.</p>
 <ul><li><b><a href="https://zapier.com/">Zapier</a></b> serves as the primary entry point for rapid prototyping and proofs of concept (PoC), offering the largest integration library (8,000+) but facing significant cost challenges at scale.</li>
-<li><b><a href="https://www.make.com/en">Make</a></b> provides a middle ground with a powerful visual scenario builder and a significantly more economical consumption model ($0.0016 per operation), making it ideal for scaling optimized workflows.</li>
+<li><b><a href="https://www.make.com/en">Make</a></b> provides a middle ground with a powerful visual scenario builder and usage-based pricing measured in credits. Costs vary with the plan, workflow and any separate AI model charges.</li>
 <li><b><a href="https://n8n.io/">n8n</a></b> is the choice for technical teams requiring ultimate control, data privacy through self-hosting, and deep integration with AI frameworks like LangChain.</li>
 <li><b><a href="https://crewai.com/">CrewAI</a></b> and <b><a href="https://www.langchain.com/">LangChain</a></b> represent the next frontier: developer-centric frameworks designed for orchestrating autonomous agents. CrewAI distinguishes itself through high-performance Python-based execution (reportedly 5.76x faster than LangGraph in certain tasks), while LangChain offers a standardized interface for multi-model integration and durable execution.</li></ul><p>The strategic transition between these tools typically follows an "AI Maturity Model," moving from simple experimentation in Zapier to visual optimization in Make, and finally to bespoke, code-heavy deployments in n8n or CrewAI.</p><p>
 
@@ -58,7 +58,7 @@
 
 <h2>Emerging Trends</h2>
 
-<p>The industry is moving toward <b>Autonomous Agents</b> that can plan and execute multi-step actions with minimal human intervention. Platforms are evolving into "meta-orchestrators" that manage swarms of specialized AI agents. This shift necessitates a focus on <b>Data Governance</b> and the strategic identification of high-value use cases rather than just technical feasibility.</p>
+<p>The industry is moving toward <b>Autonomous Agents</b> that can plan and execute multi-step actions with minimal human intervention. Platforms are evolving to coordinate groups of specialized AI agents. This shift necessitates a focus on <b>Data Governance</b> and the strategic identification of high-value use cases rather than just technical feasibility.</p>
 
 <hr>
 

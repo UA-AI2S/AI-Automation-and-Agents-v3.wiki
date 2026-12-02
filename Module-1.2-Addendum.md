@@ -1,7 +1,7 @@
 # A: Module 1.2 Reading Guides
 ## From Prompts to Pipelines: Thinking Like an Automation Designer
 
-These reading guides are designed to accompany the assigned sources for each chapter of Module 1. Work through the guiding questions as you read — they focus your attention on the concepts the chapter lesson and quizzes will assess.
+These reading guides are designed to accompany the assigned sources for each chapter of Module 1. Work through the guiding questions as you read. They focus your attention on the concepts the chapter lesson and quizzes will assess.
 
 ---
 
@@ -14,13 +14,13 @@ These reading guides are designed to accompany the assigned sources for each cha
 
 **Estimated study time:** ~40 minutes (readings) + ~15 minutes (video)
 
-**Chapter connection:** These three sources together bridge the foundational theoretical definition of an agent (Wooldridge & Jennings) with its contemporary engineering implementation (LangChain) and a practitioner-accessible overview (IBM video). Read them in the order listed: theory first, then practice.
+**Chapter connection:** These three sources together bridge the foundational theoretical definition of an agent (Wooldridge & Jennings) with its contemporary engineering implementation (LangChain) and a practitioner-accessible overview (IBM video). First, find the paper’s definition of weak agency and its four properties. Use the Key Terms table as you read. Then identify those properties in the LangChain example.
 
 ---
 
 ### Overview
 
-Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelligent agents. Written before the modern deep-learning era, it nonetheless defines properties — autonomy, reactivity, pro-activeness, and social ability — that remain the standard analytical vocabulary for evaluating whether a system qualifies as a "true" agent. The LangChain Conceptual Guide operationalizes these properties for contemporary LLM-based agent systems, grounding them in the four-stage agent loop (perceive → plan → act → observe) that every automation framework in this course implements. The IBM Technology video serves as a visual synthesis of both sources, suitable for review after reading.
+Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelligent agents. Written before the modern deep-learning era, it nonetheless defines properties that remain the standard analytical vocabulary for evaluating whether a system qualifies as a "true" agent: autonomy, reactivity, pro-activeness, and social ability. The LangChain Conceptual Guide operationalizes these properties for contemporary LLM-based agent systems, grounding them in the four-stage agent loop (perceive → plan → act → observe) that every automation framework in this course implements. The IBM Technology video serves as a visual synthesis of both sources, suitable for review after reading.
 
 ---
 
@@ -30,7 +30,7 @@ Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelli
 |---|---|
 | **Intelligent agent** | A computer system capable of autonomous action in an environment to meet its design objectives (Wooldridge & Jennings, 1995) |
 | **Autonomy** | The agent operates without continuous human direction, making decisions from its own internal state |
-| **Reactivity** | The agent perceives its environment and responds to changes in a timely fashion — it is not executing a fixed script |
+| **Reactivity** | The agent perceives its environment and responds to changes in a timely fashion. It is not executing a fixed script |
 | **Pro-activeness** | The agent exhibits goal-directed behavior, taking initiative rather than merely reacting to stimuli |
 | **Social ability** | The agent can interact with other agents and humans using defined communication protocols |
 | **Agent loop** | The four-stage cycle: Perceive → Plan → Act → Observe, which underlies every automated agent system |
@@ -57,7 +57,7 @@ Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelli
 
 **Section B — LangChain Conceptual Guide: What are Agents?**
 
-6. The LangChain guide describes the agent loop as: Perceive → Plan → Act → Observe. Map each stage onto one of Wooldridge and Jennings' four agent properties. Where does the mapping break down or require nuance?
+6. The LangChain guide describes the agent loop as: Perceive → Plan → Act → Observe. For each of the four agent properties, explain whether the invoice example demonstrates it. Point to the stage or stages that support your answer. If a property is not shown, describe what additional behavior would demonstrate it.
 
 7. In the LangChain framework, what distinguishes a "tool call" from an ordinary function call in a conventional program? What property of the agent determines when and whether a tool is invoked?
 
@@ -67,7 +67,7 @@ Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelli
 
 **Section C — IBM Technology Video: "What are Agents?"**
 
-10. After watching the video, identify one concept from Wooldridge & Jennings that the video explains accurately and one concept it simplifies in a way that could mislead a practitioner. Justify your assessment by citing the original paper.
+10. Compare the video’s explanation of agents with the four properties described by Wooldridge and Jennings. Identify one point of agreement and one important difference. Explain whether that difference changes what someone should expect an agent to do. Cite the paper and a specific moment in the video.
 
 11. The video distinguishes agents from chatbots and from APIs. Summarize the video's explanation of each distinction in one sentence each. Then evaluate: are these distinctions sufficient for a professional making architectural decisions, or do they omit critical nuance?
 
@@ -83,21 +83,22 @@ Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelli
 
 ## Reading Guide 2 — Chapter 4: Workflow Thinking as a Professional Competency
 
-> **Note on sequence:** Reading Guide 2 accompanies Chapter 4 content because its primary source — Wooldridge & Jennings (1995) — is shared with Chapter 1. Reading Guide 2 focuses on how that foundational theory connects to workflow decomposition and computational thinking, which are the analytical tools you will apply in the Workflow Audit Project.
+> **Note on sequence:** Reading Guide 2 accompanies Chapter 4. It connects the readings below to workflow decomposition in the Workflow Audit Project. Read Wing's (2006) essay on computational thinking and a short excerpt from Wooldridge (1999). Revisit the Wooldridge & Jennings (1995) reading used in Chapter 1 for Question 8.
 
 **Sources covered:**
 - Wing, J. M. (2006). Computational thinking. *Communications of the ACM, 49*(3), 33–35.
-- Wooldridge, M., & Jennings, N. R. (1995). *(Re-read: Sections on agent environment and agent architecture)* — Reading 2
+- Wooldridge, M. (1999). *Intelligent Agents.* For Questions 6–7, read the environment-property discussion in [Section 1.2, PDF pages 6–7](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/mas99.pdf#page=6). Stop before Section 1.2.1, “Examples of Agents.”
+- Wooldridge, M., & Jennings, N. R. (1995). *Intelligent agents: Theory and practice.* For Question 8, re-read [Section 1.1.1, “A Weak Notion of Agency,” p. 116](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf#page=2) of Reading 2.
 
-**Estimated study time:** ~20 minutes (Wing) + ~20 minutes (targeted Wooldridge & Jennings re-read)
+**Estimated study time:** ~20 minutes (Wing) + ~20 minutes (Wooldridge's environment-property excerpt and the Wooldridge & Jennings re-read)
 
-**Chapter connection:** Wing's essay provides the intellectual foundation for why systematic workflow decomposition is a generalizable cognitive skill, not merely a software engineering technique. The targeted Wooldridge & Jennings re-read anchors the theoretical notion of agent environment to the practical concept of workflow trigger and output.
+**Chapter connection:** Wing's essay explains why computational thinking is useful beyond programming. This chapter applies that idea to workflow decomposition. Wooldridge & Jennings describe agents that perceive and act in an environment. The course connects those ideas to workflow triggers (what starts a process) and outputs (what it produces).
 
 ---
 
 ### Overview
 
-Jeannette Wing's 2006 essay is one of the most cited papers in computing education, arguing that computational thinking — decomposing problems, recognizing patterns, and abstracting processes into clear specifications — is a fundamental intellectual skill applicable well beyond programming. The essay's central claim directly motivates the Workflow Decomposition Framework used in Module 1: if you can specify a workflow with sufficient precision that another agent (human or AI) could execute it without ambiguity, you have demonstrated computational thinking. The Wooldridge & Jennings re-read focuses on agent environment structure, which maps directly onto the "trigger" and "output" fields of the Workflow Mapping Template.
+The Workflow Decomposition Framework applies computational thinking to familiar work. Mapping a workflow involves breaking it into steps, finding patterns that can become reusable rules, and choosing which details to include. For example, an invoice workflow map describes how invoices arrive, how duplicates are checked, and what information goes to accounting. The framework is this course's application of ideas from Wing (2006) and Wooldridge & Jennings (1995).
 
 ---
 
@@ -105,16 +106,16 @@ Jeannette Wing's 2006 essay is one of the most cited papers in computing educati
 
 | Term | Working Definition |
 |---|---|
-| **Computational thinking** | The thought processes involved in formulating problems and their solutions so that the solutions are representable in a form that can be effectively carried out by an information-processing agent (Wing, 2006) |
-| **Decomposition** | Breaking a complex process into smaller, independently specifiable steps |
-| **Abstraction** | Suppressing irrelevant detail to expose the essential structure of a problem |
-| **Pattern recognition** | Identifying recurring structures across problem instances that can be generalized into reusable rules |
-| **Trigger** | The event or condition that initiates a workflow — maps to the agent's initial Perceive stage |
-| **Conditional branch** | A workflow step where the next action depends on the evaluation of a condition — maps to the Plan stage |
+| **Computational thinking** | Using ideas from computer science to solve problems, design systems, and understand human behavior (Wing, 2006). In this course, that includes breaking workflows into steps and deciding which details to include. |
+| **Decomposition** | Breaking a complex process into smaller steps that can be described separately. |
+| **Abstraction** | Leaving out irrelevant details to focus on the essential structure of a problem. |
+| **Pattern recognition** | Identifying similarities across problems so you can develop reusable rules. For example, different forms may all need a check that every required field is filled in. |
+| **Trigger** | The event or condition that starts a workflow, such as a form submission or a scheduled time. |
+| **Conditional branch** | A point where the next action depends on a condition: for example, if a form is incomplete, return it; otherwise, send it for review. |
 | **Blast radius** | The scope of downstream consequences if an automated step produces an incorrect output |
-| **Rule-based specification** | A workflow step that can be executed by applying a deterministic rule consistently across all inputs |
+| **Rule-based specification** | A description of rules that specify what to do for each expected input or condition. These rules are deterministic: given the same inputs, they specify the same action. |
 | **Reversibility** | The degree to which the output of a workflow step can be undone or corrected after execution |
-| **Automation potential** | A two-dimensional assessment of how fully a workflow can be automated given its rule-based specification score and consequence severity score |
+| **Automation potential** | A workflow's suitability for automation, assessed using its rule-based specification score and consequence severity score. |
 
 ---
 
@@ -122,31 +123,31 @@ Jeannette Wing's 2006 essay is one of the most cited papers in computing educati
 
 **Section A — Wing (2006): Computational Thinking**
 
-1. Wing defines computational thinking as "the thought processes involved in formulating problems and their solutions so that the solutions are representable in a form that can be effectively carried out by an information-processing agent." Why is the phrase "information-processing agent" significant for this course? What does it imply about the relationship between workflow documentation and agent design?
+1. In a later definition, Cuny, Snyder, and Wing describe computational thinking as "the thought processes involved in formulating problems and their solutions so that the solutions are represented in a form that can be effectively carried out by an information-processing agent" (as cited in [Wing, 2010, p. 1](https://www.cs.cmu.edu/~CompThink/resources/TheLinkWing.pdf)). Why is the phrase "information-processing agent" significant for this course? What does it imply about the relationship between workflow documentation and agent design?
 
-2. Wing argues that computational thinking is "a fundamental skill for everyone, not just computer scientists." What specific habits of mind does she claim constitute computational thinking? Identify three of them and explain how each applies to the task of documenting a professional workflow.
+2. Wing argues that computational thinking is "a fundamental skill for everyone, not just for computer scientists." What specific habits of mind does she claim constitute computational thinking? Identify three of them and explain how each applies to the task of documenting a professional workflow.
 
-3. Wing distinguishes abstraction — "the one skill that makes computer scientists tick" — from simplification. What is the difference? Give one example of inappropriate simplification in a workflow specification and one example of appropriate abstraction.
+3. Wing (2006) discusses using abstraction to manage complexity. What is the difference between appropriate abstraction and inappropriate simplification? Give one example of inappropriate simplification in a workflow specification and one example of appropriate abstraction.
 
-4. The essay was written in 2006, before modern LLMs. Which of Wing's claims about computational thinking appear most durable in an era where LLMs can generate code and automate reasoning tasks? Which claims require revision in light of current AI capabilities?
+4. The essay was written in 2006, before modern LLMs. Which of Wing's claims about computational thinking appear most durable in an era where LLMs can generate code and automate reasoning tasks? Which claims, if any, require revision in light of current AI capabilities? Consider the reliability of the LLM's output and the human judgment needed to use it.
 
-5. Wing states that computational thinking involves "thinking recursively." What would a recursive workflow structure look like, and what challenges would it pose for the Workflow Decomposition Framework used in Module 1?
+5. Wing states that computational thinking involves "thinking recursively." A recursive process calls itself to handle a smaller version of the same task. For example, a process can list a folder's files, call itself for each subfolder, and combine the results. For a folder with no subfolders, it returns that folder's file list without another call. This is the **base case**. What would a recursive workflow structure look like, and what challenges would it pose for the Workflow Decomposition Framework used in Module 1? Consider how to represent the self-calls and the base case.
 
-**Section B — Wooldridge & Jennings (1995): Agent Environment (re-read)**
+**Section B — Agent Environments and Workflow Triggers**
 
-6. Wooldridge and Jennings classify agent environments along four dimensions: accessible vs. inaccessible, deterministic vs. non-deterministic, episodic vs. non-episodic, and static vs. dynamic. Map each dimension onto a property of a professional workflow. Which dimension most directly determines whether a workflow is rule-based in the Module 1 two-dimensional assessment?
+6. Wooldridge (1999), drawing on Russell and Norvig, describes five pairs of environment properties. For this question, use four: accessible vs. inaccessible, deterministic vs. non-deterministic, episodic vs. non-episodic, and static vs. dynamic. Map each pair onto a property of a professional workflow. Which properties matter most for its rule-based dimension in the Module 1 two-dimensional assessment, and why?
 
-7. The paper argues that the hardest environments for agents are those that are inaccessible, non-deterministic, non-episodic, and dynamic simultaneously. Identify one professional workflow that exhibits all four properties and explain why it would score low on the rule-based dimension of the two-dimensional assessment.
+7. Identify one professional workflow whose environment is inaccessible, non-deterministic, non-episodic, and dynamic. Explain how these properties complicate automation. Would it score low on the rule-based dimension of the Module 1 two-dimensional assessment? Justify your answer by considering whether clear rules cover its expected inputs and conditions, or whether some steps require human judgment.
 
-8. The "trigger" field of the Workflow Mapping Template corresponds to what Wooldridge and Jennings call the agent's initial perception of its environment. Why is it important to specify the trigger precisely rather than loosely? What happens to automation reliability if the trigger condition is ambiguous?
+8. Wooldridge and Jennings (1995) describe agents perceiving and responding to their environment. In this course's Workflow Mapping Template, the "trigger" field identifies the event or condition that starts a workflow. Why is it important to specify the trigger precisely rather than loosely? What happens to automation reliability if the trigger condition is ambiguous?
 
 ---
 
 ### Critical Thinking Prompts
 
-- The Workflow Decomposition Framework requires that a workflow be specified so completely that "another person who has never done your job could follow your workflow map as a procedure and produce the same output without asking a single clarifying question." How does this requirement relate to Wing's concept of abstraction? What level of abstraction is too high, and what level is too low?
+- The Workflow Audit Project requires a workflow map that someone unfamiliar with your job can follow to produce the same output without asking for clarification. How does this requirement relate to Wing's concept of abstraction? What level of abstraction is too high, and what level is too low? Consider which details are needed to carry out the workflow and check its output, and which do not affect the result.
 
-- Wing argues that computational thinking precedes and enables automation. If this is true, what does it imply about the order in which a professional should approach a new automation project? What should come before the first tool is touched?
+- Wing (2006) describes computational thinking as a way to solve problems, not just to program computers. What does this imply about the order in which a professional should approach a new automation project? What should come before the first tool is touched?
 
 ---
 
@@ -158,13 +159,13 @@ Jeannette Wing's 2006 essay is one of the most cited papers in computing educati
 
 **Estimated study time:** ~35 minutes (Ng et al.) + ~30 minutes (Long & Magerko)
 
-**Chapter connection:** These two papers together construct the professional competency model that underlies this course's learning objectives. Ng et al. (2021) provides the four-pillar framework; Long and Magerko (2020) provides the 21-competency taxonomy. Both papers inform the course's argument that AI literacy is a multi-domain professional imperative, not a purely technical credential.
+**Chapter connection:** These two papers together construct the professional competency model that underlies this course's learning objectives. Ng et al. (2021) provides the four-pillar framework; Long and Magerko (2020) provides the 17-competency taxonomy. Both papers inform the course's argument that AI literacy is a multi-domain professional imperative, not a purely technical credential.
 
 ---
 
 ### Overview
 
-Ng et al. (2021) conducted a systematic review of the AI literacy literature and synthesized a four-pillar model: (1) Know and understand AI, (2) Use and apply AI, (3) Evaluate and create AI, and (4) AI ethics. This hierarchical structure — from foundational knowledge to ethical practice — maps directly onto the five-module arc of this course. Long and Magerko (2020) complement this with twenty-one specific competencies organized into five families, grounded in empirical research and design practice. Together, these frameworks answer the question: what does it mean to be professionally literate in AI, as distinct from merely being able to use AI tools?
+Ng et al. (2021) conducted a systematic review of the AI literacy literature and synthesized a four-pillar model: (1) Know and understand AI, (2) Use and apply AI, (3) Evaluate and create AI, and (4) AI ethics. Ng et al. connect the first three aspects to Bloom’s taxonomy, a framework for describing levels of thinking. In this course, ethical questions should guide learning and practice from the start. Long and Magerko (2020) complement this with seventeen specific competencies organized into five families, grounded in empirical research and design practice. Together, these frameworks answer the question: what does it mean to be professionally literate in AI, as distinct from merely being able to use AI tools?
 
 ---
 
@@ -173,13 +174,13 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 | Term | Working Definition |
 |---|---|
 | **AI literacy** | A set of competencies that enables individuals to critically evaluate AI technologies, communicate and collaborate with AI, and use AI as a tool online, at home, and in the workplace (Long & Magerko, 2020) |
-| **Four-pillar model** | Ng et al.'s framework: Know & Understand AI → Use & Apply AI → Evaluate & Create AI → AI Ethics |
-| **Competency family** | Long & Magerko's grouping of related AI literacy competencies (What is AI?, How does AI work?, How is AI used?, How should AI be used?, How do I use AI?) |
+| **Four-pillar model** | Ng et al.’s four aspects: Know & Understand AI -> Use & Apply AI -> Evaluate & Create AI. AI Ethics applies throughout. |
+| **Competency family** | A group of related competencies. Long & Magerko organize their framework around five themes: What is AI?; What can AI do?; How does AI work?; How should AI be used?; How do people perceive AI? |
 | **Critical thinking about AI** | The capacity to evaluate AI systems' outputs, limitations, and societal impacts — not merely to operate them |
 | **Algorithmic bias** | Systematic error in AI output that arises from biased training data, flawed design choices, or non-representative evaluation |
 | **Explainability** | The degree to which an AI system's decisions can be understood and communicated to affected stakeholders |
-| **Human-AI collaboration** | Working patterns in which human judgment and AI capabilities are deliberately combined to produce outcomes neither could achieve alone |
-| **Data literacy** | The ability to read, work with, analyze, and communicate with data — a prerequisite competency for AI literacy |
+| **Human-AI collaboration** | People and AI systems working together, with human judgment guiding how AI capabilities are used for the task. |
+| **Data literacy** | The ability to read, work with, analyze, and communicate with data. These skills support AI literacy, especially when judging the data used to train or evaluate a model. |
 
 ---
 
@@ -187,25 +188,25 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 
 **Section A — Ng et al. (2021): Conceptualizing AI Literacy**
 
-1. Ng et al. identify four pillars of AI literacy organized in a progression from foundational to advanced. Why does the "Know and Understand AI" pillar logically precede the "Use and Apply AI" pillar? What happens when practitioners skip the foundational pillar and go directly to tool use?
+1. Ng et al. connect the first three aspects of AI literacy to levels of thinking in Bloom’s taxonomy. Why does the "Know and Understand AI" pillar logically precede the "Use and Apply AI" pillar? What happens when practitioners skip the foundational pillar and go directly to tool use?
 
-2. The fourth pillar — AI Ethics — is positioned at the top of the hierarchy rather than the bottom. Does this sequencing imply that ethics is addressed last in professional practice? How do the authors explain the relationship between technical literacy and ethical literacy?
+2. Using Ng et al.’s discussion of AI ethics, explain how fairness or privacy should shape both using an AI tool and evaluating its outputs. Give one workplace example.
 
 3. Ng et al. distinguish AI literacy from digital literacy and data literacy, arguing that AI literacy requires domain-specific competencies not captured by existing frameworks. What specific properties of AI systems necessitate a distinct literacy framework?
 
-4. The paper identifies educational contexts ranging from K-12 to professional and workplace learning. How does the appropriate emphasis among the four pillars shift across these contexts? Which pillars are most critical for graduate-level professional learners?
+4. Compare AI literacy learning in K-12 education with graduate-level professional learning. Which aspects of Ng et al.’s framework would you emphasize for each group, and why? Consider learners’ prior knowledge, learning goals, and responsibilities when using AI.
 
 5. Ng et al. note that AI literacy research is still emerging and that the field lacks consensus on assessment instruments. What are the implications of this gap for a course that attempts to assess AI literacy competencies?
 
 **Section B — Long & Magerko (2020): What is AI Literacy?**
 
-6. Long and Magerko identify 21 AI literacy competencies organized into five families. Which competency family most directly maps onto what this course calls "workflow thinking"? Justify your answer by citing specific competencies.
+6. Long and Magerko identify 17 AI literacy competencies organized into five families. Which competency family most directly maps onto what this course calls "workflow thinking"? Justify your answer by citing specific competencies.
 
 7. The paper distinguishes between competencies that involve understanding AI (conceptual) and competencies that involve using AI (operational). Why does Long and Magerko argue that both are necessary for genuine literacy, rather than operational competency alone?
 
 8. Long and Magerko include "Recognizing AI" as a core competency — the ability to identify when and how AI is embedded in systems encountered in daily life. Why is this competency professionally significant in contexts where AI is embedded in commercial products and enterprise software?
 
-9. The paper was presented at CHI (Computer-Human Interaction conference), which foregrounds design considerations. How does Long and Magerko's design orientation shape their definition of AI literacy differently from a purely technical or purely policy-oriented perspective?
+9. Choose one of Long and Magerko’s design considerations. What does it suggest a person needs to know or be able to do to be AI literate? Explain how this differs from focusing only on how AI works or on rules for using it.
 
 10. Both papers were published before the widespread public availability of large language model interfaces (2022–2023). Identify two competencies from Long and Magerko's framework that have become significantly more important since then, and explain why.
 
@@ -213,9 +214,9 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 
 ### Critical Thinking Prompts
 
-- Long and Magerko argue that AI literacy includes "the ability to communicate and collaborate effectively with AI." In what ways does this competency differ from traditional human-computer interaction skills? What new cognitive demands does it place on the professional user?
+- Using Long and Magerko’s definition of AI literacy, compare entering a formula in a spreadsheet with asking an AI tool to summarize a report. What must you check in each case? Explain how AI collaboration changes the judgments you make about accuracy and appropriate use.
 
-- Ng et al.'s four-pillar model implies a developmental progression. Based on the Module 1 learning objectives, where in that progression does this course primarily position students who are beginning Module 1?
+- Based on the Module 1 learning objectives, which aspects of Ng et al.’s framework does this module emphasize? Use actions from the objectives to explain your answer. How could ethical concerns affect those actions?
 
 ---
 
@@ -235,9 +236,9 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 
 ### Overview
 
-The Automation Landscape Overview maps three paradigms — no-code, low-code, and code-first — across six comparison dimensions: technical skill requirement, system flexibility, development speed, cost at scale, data governance risk, and maintenance burden. Understanding where each paradigm sits on these dimensions, and why, is the analytical foundation for justified paradigm selection. A key course argument is that paradigm selection is a professional judgment call driven by workflow properties, not a personal preference.
+The Automation Landscape Overview maps three paradigms (no-code, low-code, and code-first) across six comparison dimensions: technical skill requirement, system flexibility, development speed, cost at scale, data governance risk, and maintenance burden. Understanding where each paradigm sits on these dimensions, and why, is the analytical foundation for justified paradigm selection. A key course argument is that paradigm selection is a professional judgment call driven by workflow properties, not a personal preference.
 
-The AI literacy frameworks (Long & Magerko; Ng et al.) provide the evaluative meta-lens: a professionally literate practitioner can assess the trade-offs of each paradigm relative to the workflow, the team, and the organizational context — not merely operate within one paradigm.
+Use the AI literacy frameworks (Long & Magerko; Ng et al.) to assess each option against your workflow, your team’s skills, and your organization’s requirements.
 
 ---
 
@@ -245,15 +246,17 @@ The AI literacy frameworks (Long & Magerko; Ng et al.) provide the evaluative me
 
 | Term | Working Definition |
 |---|---|
-| **No-code** | Automation platforms using visual drag-and-drop interfaces requiring minimal technical skill; high accessibility, limited flexibility (e.g., n8n visual builder, Claude Cowork) |
-| **Low-code** | Frameworks blending pre-built components with custom code; require moderate technical skill; significantly more flexible for multi-agent orchestration (e.g., LangChain, CrewAI) |
-| **Code-first** | Fully programmatic automation built from custom Python or other languages; maximum flexibility and data governance; highest technical skill requirement (e.g., Claude Code, custom Python agents) |
+| **No-code** | Connect ready-made steps through a visual interface. For example, build an n8n workflow using ready-made steps without writing code. |
+| **Low-code** | Build most of a workflow with visual tools and ready-made steps, adding code when customization is needed. For example, add a custom Python step to a visual workflow. |
+| **Code-first** | Build the workflow mainly by writing code. Libraries and frameworks can supply reusable components. For example, write a Python workflow using LangChain. |
 | **Data governance** | The policies, controls, and accountability structures governing how data is stored, accessed, transmitted, and used within an automation system |
 | **Vendor lock-in** | Dependency on a proprietary platform's architecture, data formats, or APIs that constrains migration to alternative tools |
 | **Scalability** | A system's capacity to handle increasing task volume without proportional increases in cost or engineering effort |
 | **Orchestration** | Coordinating multiple agents, tools, or workflow steps to execute a complex process — the domain of low-code and code-first frameworks |
-| **Self-hosted** | Deploying an automation tool on infrastructure controlled by the organization, eliminating third-party data transmission |
+| **Self-hosted** | Running an automation tool on infrastructure your organization controls, without relying on the tool provider to host it. The workflow can still use external services when needed. |
 | **Paradigm selection criteria** | The workflow and organizational properties that justify choosing one automation paradigm over another |
+
+These labels describe how a workflow is built. No-code avoids writing code, but users still need to understand the workflow and configure its steps. Low-code requires programming skills for custom steps; code-first requires them to build and maintain the workflow. Flexibility depends on the tool and implementation. Data governance depends on where the system runs, which services receive data, and how access and data use are controlled.
 
 ---
 
@@ -263,15 +266,15 @@ The AI literacy frameworks (Long & Magerko; Ng et al.) provide the evaluative me
 
 1. The reading presents the three paradigms as positions on a single spectrum defined by two axes: required technical skill and system flexibility. Why are these two axes correlated rather than independent? Identify one scenario in which a team might need high flexibility but also has low technical skill — how should a practitioner handle this constraint?
 
-2. Data governance is described as the most commonly underweighted factor in paradigm selection. Why does no-code automation introduce higher data governance risk than code-first automation, even when both accomplish the same workflow outcome?
+2. Data governance is described as the most commonly underweighted factor in paradigm selection. Under what conditions could no-code automation introduce higher data governance risk than code-first automation for the same workflow? Consider where the workflow runs, which third parties receive data, and who controls access.
 
 3. The reading argues that no-code is not inferior to code-first — each is appropriate in different contexts. Construct one concrete example where a no-code solution is strictly preferable to a code-first solution, and justify your reasoning using at least two paradigm comparison dimensions.
 
-4. Low-code frameworks such as LangChain and CrewAI are described as providing "better data governance by allowing organizations to self-host or integrate local models." What specific organizational conditions must be met for self-hosting to be a realistic option?
+4. Frameworks such as LangChain and CrewAI can be self-hosted or connected to local models. These options can support data governance. What specific organizational conditions must be met for self-hosting to be a realistic option?
 
 5. The reading distinguishes between the visual abstraction layer of n8n and the programmatic abstraction layer of LangChain. What does each abstraction layer make easy, and what does each abstraction layer make difficult or impossible?
 
-6. Cost at scale is listed as a paradigm comparison dimension. Explain why task-based cloud pricing models (typical of no-code platforms) become economically unfavorable at high workflow execution volumes, and at what point low-code or code-first approaches become cost-superior.
+6. Cost at scale is listed as a paradigm comparison dimension. How does task-based cloud pricing affect the cost of no-code automation as workflow execution volume grows? What information would you need to determine whether a low-code or code-first approach becomes less expensive, and at what volume? Include usage charges, hosting costs, and staff time for development and maintenance.
 
 **Section B — AI Literacy as a Lens for Paradigm Evaluation**
 
@@ -297,15 +300,25 @@ The AI literacy frameworks (Long & Magerko; Ng et al.) provide the evaluative me
 
 **Estimated study time:** ~40 minutes (NIST AI RMF — selected sections) + ~30 minutes (Floridi et al.)
 
-**Chapter connection:** These two sources provide the formal governance vocabulary and ethical principles that frame every subsequent design decision in the course. The NIST AI RMF is a practice-oriented risk management tool; Floridi et al. is the philosophical foundation from which those practices derive. Read the NIST document by focusing on the four core functions (Govern, Map, Measure, Manage) and the Map function in detail; read Floridi et al. in full.
+**Chapter connection:** These two sources provide the formal governance vocabulary and ethical principles that frame every subsequent design decision in the course. The NIST AI RMF is a practice-oriented risk management tool. Floridi et al. provide an ethical foundation for understanding and evaluating those practices.
+
+**NIST AI RMF 1.0:**
+- Read Section 3, *AI Risks and Trustworthiness*, in full.
+- Read the introduction to Section 5, *AI RMF Core*.
+- For Govern (5.1), Measure (5.3), and Manage (5.4), read the introductory text before each category table.
+- Read Map (5.2) in detail, including its category and subcategory table.
+
+**Floridi et al.:** Read the paper in full.
 
 ---
 
 ### Overview
 
-The NIST AI Risk Management Framework (AI RMF 1.0) is the current U.S. federal standard for trustworthy AI system development and deployment. It defines four core organizational functions — Govern, Map, Measure, Manage — and seven trustworthy AI characteristics. The Map function, which this module's Workflow Audit Project directly enacts, involves identifying the context, risks, and affected stakeholders of an AI system before deployment.
+The NIST AI Risk Management Framework (AI RMF 1.0, 2023) is a voluntary framework for managing AI risks. It describes four core functions: Govern, Map, Measure, and Manage, along with seven characteristics of trustworthy AI.
 
-Floridi et al.'s AI4People framework synthesizes ethical AI principles from major international policy documents into five actionable principles: beneficence, non-maleficence, autonomy, justice, and explicability. These are not aspirational values but design constraints that translate into specific architectural and governance decisions.
+Organizations use Map to identify an AI system's context, risks, and affected stakeholders before deployment. They revisit this assessment throughout the system's lifecycle. The Workflow Audit Project applies part of Map: you document workflows and assess the consequences of automation errors.
+
+Floridi et al.'s AI4People framework draws on international AI ethics guidance to identify five principles: beneficence, non-maleficence, autonomy, justice, and explicability. In this course, we use these principles as design constraints, not just statements of intent. They guide specific architectural and governance decisions.
 
 ---
 
@@ -315,17 +328,17 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 |---|---|
 | **AI RMF** | NIST Artificial Intelligence Risk Management Framework — a voluntary framework for managing AI-related risks across the system lifecycle |
 | **Govern** | The NIST AI RMF function that establishes organizational policies, accountability structures, and culture for AI risk management |
-| **Map** | The NIST AI RMF function that identifies the AI system's context, risks, stakeholders, and potential impacts before deployment |
+| **Map** | The NIST AI RMF function that identifies the AI system's context, risks, stakeholders, and potential impacts before deployment. Organizations revisit this assessment throughout the system's lifecycle. |
 | **Measure** | The NIST AI RMF function that analyzes and assesses identified risks using quantitative and qualitative methods |
 | **Manage** | The NIST AI RMF function that implements risk treatment plans, monitors outcomes, and responds to emerging risks |
-| **Trustworthy AI** | NIST's seven characteristics: accountable, explainable, interpretable, privacy-enhanced, reliable, safe, and fair |
+| **Trustworthy AI** | NIST's seven characteristics: (1) valid and reliable; (2) safe; (3) secure and resilient; (4) accountable and transparent; (5) explainable and interpretable; (6) privacy-enhanced; and (7) fair with harmful bias managed |
 | **Beneficence** | AI should benefit people and society (Floridi et al.) |
 | **Non-maleficence** | AI should not harm people — "do not harm" as a design constraint (Floridi et al.) |
 | **Autonomy** | AI should preserve and enhance human agency, not diminish it (Floridi et al.) |
 | **Justice** | AI's benefits and risks should be equitably distributed across populations (Floridi et al.) |
-| **Explicability** | AI decisions should be intelligible to affected parties — encompasses both interpretability and accountability (Floridi et al.) |
+| **Explicability** | In Floridi et al.'s framework, affected parties should be able to understand AI decisions (intelligibility) and identify who is accountable for them (accountability). |
 | **Human-in-the-loop** | A design pattern in which a human reviews or approves an agent's proposed action before it is executed |
-| **Accountability** | The organizational and legal responsibility for an AI system's actions and outcomes |
+| **Accountability** | Being answerable for an AI system's actions and outcomes. Responsibilities depend on each person's or organization's role. Legal liability depends on the applicable law and the facts of the case. |
 
 ---
 
@@ -335,25 +348,25 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 
 1. The NIST AI RMF distinguishes between four core functions: Govern, Map, Measure, Manage. These are presented as complementary and iterative, not sequential stages. What does this non-sequential structure imply about how organizations should integrate AI risk management into existing workflows?
 
-2. The Map function requires practitioners to identify "the context in which an AI system will operate, the risks it poses, and the stakeholders it affects." How does the Module 1 Workflow Audit Project enact the Map function? Be specific about which workflow audit fields correspond to Map activities.
+2. The Map function involves identifying an AI system's context, risks, and affected stakeholders. How does the Module 1 Workflow Audit Project apply parts of the Map function? Identify specific workflow audit fields and explain how they relate to Map activities.
 
 3. The NIST AI RMF lists seven characteristics of trustworthy AI. Select three of these characteristics and explain how each translates into a specific design decision for an automated workflow (e.g., what would "reliable" require of a workflow that sends invoices to vendors?).
 
 4. The framework is described as voluntary for most organizations. What are the practical incentives for organizations to adopt a voluntary standard, and what are the risks of non-adoption specifically in the context of deploying AI agents in business processes?
 
-5. The NIST AI RMF was released in January 2023. Given the pace of AI development, what specific aspects of the framework do you anticipate will require the most significant revision in the next five years?
+5. The NIST AI RMF was released in January 2023. Which aspects, if any, do you expect will need the most significant revision over the next five years? Base your answer on developments in AI and the risks they create. Explain whether the framework already addresses those risks and, if not, whether it needs revision or clearer guidance on applying it.
 
 **Section B — Floridi et al. (2018): AI4People**
 
-6. Floridi et al. synthesize five ethical principles for AI. Identify the specific policy documents and ethical traditions they draw on for each principle. Why is grounding the principles in existing ethical frameworks — rather than treating AI ethics as entirely novel — methodologically significant?
+6. Floridi et al. synthesize five ethical principles for AI. For each principle, identify the specific policy documents and ethical traditions the authors draw on. The authors build on existing ethical frameworks rather than treating AI ethics as entirely new. Why does this choice matter to how they develop their framework?
 
-7. The principle of non-maleficence ("do not harm") is relatively straightforward in human ethics but is complicated in AI systems by the problem of distributed causality. Explain this complication: if an AI agent makes an error that harms a user, what is the distribution of moral responsibility among the developer, the deploying organization, and the AI system itself?
+7. Non-maleficence means "do not harm." Here, distributed causality means that harm can result from decisions and actions spread across people, organizations, and the AI system. If an AI agent's error harms a user, how should moral responsibility be assessed across the developer, the deploying organization, and the AI system itself? Distinguish causing harm from being morally responsible for it. Consider what the people and organizations involved controlled, could reasonably have known, and could have done to prevent harm.
 
 8. The principle of autonomy in AI4People refers to preserving human autonomy — not the autonomy of the AI system. How does this distinguish AI4People's use of "autonomy" from Wooldridge and Jennings' use of the same term? Why might this terminological overlap cause confusion in professional practice?
 
-9. Floridi et al. argue that explicability — the capacity for AI decisions to be explained to affected parties — is a "meta-principle" that enables the other four principles. Why? What specifically becomes impossible if an AI system's decisions cannot be explained?
+9. Floridi et al. describe explicability as combining intelligibility and accountability. Affected parties should be able to understand AI decisions and identify who is accountable for them. How does explicability enable the other four ethical principles? What becomes harder to assess when a system's decisions cannot be explained or it is unclear who is accountable for them?
 
-10. The paper was published in 2018. The AI4People project involved consultation across civil society, industry, and government. Evaluate the principle of justice as defined by Floridi et al. in light of AI developments since 2018 (e.g., large language models, automated hiring tools, predictive policing). Has the principle proven durable? What would need to be added?
+10. The paper was published in 2018. The AI4People project involved consultation across civil society, industry, and government. Evaluate the principle of justice as defined by Floridi et al. in light of AI developments since 2018. Examples include large language models, automated hiring tools, and predictive policing. Consider the principle's aims: correcting past injustices such as unfair discrimination, sharing AI's benefits, and preventing new harms, including damage to social support systems. Does the principle still provide useful guidance? Explain whether anything needs to be added to the principle itself or clarified in how it is applied.
 
 ---
 
@@ -361,7 +374,7 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 
 - The course's foundational ethical principle is: "The AI did it is never a complete ethical or legal answer." Map this principle onto Floridi et al.'s five principles. Which principle most directly grounds this claim? Which of the NIST AI RMF's four functions most directly implements it?
 
-- In the two-dimensional automation assessment introduced in Chapter 4, Dimension 2 (consequence severity) functions as a risk management instrument. How does this dimension operationalize the principle of non-maleficence? Is it sufficient as an ethical instrument, or does it require supplementation by the other four AI4People principles?
+- Chapter 4's two-dimensional automation assessment uses Dimension 2 (consequence severity) as a risk management tool. It asks how serious the consequences of an automation error could be. How does this put non-maleficence into practice? Is assessing consequence severity enough for an ethical assessment, or are the other four AI4People principles also needed?
 
 ****
 ****
@@ -369,7 +382,7 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 # B. Module 1.2 Chapter Quizzes
 ## From Prompts to Pipelines: Thinking Like an Automation Designer
 
-These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just check your answer.
+These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option, including why incorrect options are wrong, so you can diagnose your reasoning, not just check your answer.
 
 Each quiz has **5 questions**. Two attempts are permitted; your best score is retained.
 
@@ -381,7 +394,7 @@ Each quiz has **5 questions**. Two attempts are permitted; your best score is re
 
 ---
 
-**Question 1.** Wooldridge and Jennings (1995) define four properties that constitute a "weakly" intelligent agent. Which property is violated by a traditional rule-based automation script that executes a fixed sequence of steps in response to a scheduled trigger?
+**Question 1.** Wooldridge and Jennings (1995) define four properties that constitute a "weakly" intelligent agent. A scheduled script completes the same steps even when an input file changes or a tool reports an error. Which agent property would let it notice and respond to those changes?
 
 A. Social ability — the script cannot interact with other agents using communication protocols.
 
@@ -395,7 +408,7 @@ D. Autonomy — the script requires continuous human scheduling to operate and c
 >
 > ✅ **B is correct.** A rule-based script follows a predetermined sequence and does not sense or respond to changes in environmental conditions — it executes the same steps whether or not the environment has changed relevantly. Wooldridge and Jennings define reactivity as the capacity to perceive the environment and respond to changes "in a timely fashion." A script that ignores environmental state violates this property, regardless of how sophisticated its fixed logic is.
 >
-> ❌ **A is incorrect.** Social ability concerns the capacity to communicate with other agents using agent communication languages — a property relevant to multi-agent systems. A script's failure to exhibit social ability is a genuine limitation, but it is not the property most directly violated by the description "fixed sequence of steps." Many legitimate agents also lack social ability in the technical sense.
+> ❌ **A is incorrect.** Social ability means communicating with people or other agents. The question asks which property lets a system notice changed input or a tool error and respond. That property is reactivity (B). We are not told whether this script can communicate with anyone.
 >
 > ❌ **C is partially correct but imprecise.** Pro-activeness involves goal-directed initiative, and a script does not exhibit it in the full sense. However, the more precise violation in the description is reactivity: the script does not respond to environmental changes, period. A script could theoretically be triggered by an environmental event (making it superficially reactive) while still following a fixed sequence once triggered. The question specifies a "fixed sequence regardless of state," which targets reactivity directly.
 >
@@ -441,7 +454,7 @@ D. The question cannot be answered without knowing whether the LLM was fine-tune
 >
 > ❌ **A is incorrect.** Using an LLM does not automatically satisfy any of the four agent properties. The LLM is a component; whether the system built around it satisfies autonomy, reactivity, pro-activeness, and social ability depends on the system's architecture, not the model it incorporates. Many LLM-based chatbots are not agents.
 >
-> ❌ **C is incorrect.** Social ability in the Wooldridge and Jennings framework refers to communication using defined agent communication languages in multi-agent contexts — not to the common-language notion of "social" behavior. The ability to escalate to a human might satisfy a practical requirement, but it does not constitute social ability in the technical sense, and social ability alone would not make the system a full agent.
+> ❌ **C is incorrect.** Social ability includes interacting with other agents and, in some cases, humans through defined communication protocols. Escalating a case to a human may demonstrate that property, depending on how the interaction works. But social ability alone does not establish autonomy, reactivity, and pro-activeness. C treats one property as enough to classify the system as an agent.
 >
 > ❌ **D is incorrect.** Fine-tuning concerns the quality of the LLM's outputs, not the architectural properties that determine agent status. Whether the model is fine-tuned has no bearing on whether the surrounding system exhibits autonomy, reactivity, pro-activeness, or social ability.
 
@@ -459,11 +472,11 @@ D. It retrieves relevant examples from the agent's few-shot example library to i
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** In a deterministic program, the control flow (which function to call next) is specified statically by the programmer. In ReAct, the Thought step uses the LLM to reason about the current situation — including the goal, prior observations, and available tools — and dynamically select the most appropriate next action. This is qualitatively different from a function call: the control flow is generated at runtime by the model's reasoning, not pre-specified by code. This is what enables agents to handle novel situations that the programmer did not anticipate.
+> ✅ **B is correct.** In a deterministic program, the control flow (which function to call next) is specified statically by the programmer. In ReAct, the Thought step uses the LLM to reason about the current situation, including the goal, prior observations, and available tools, and dynamically select the most appropriate next action. This is qualitatively different from a function call: the control flow is generated at runtime by the model's reasoning, not pre-specified by code. This is what enables agents to handle novel situations that the programmer did not anticipate.
 >
 > ❌ **A is incorrect.** Converting natural language to structured parameters is part of how the agent invokes a tool (a parsing or templating function), not what the Thought step does. Parameter extraction may occur as part of the Action step, but the Thought step's function is reasoning about what action to take, not formatting that action's inputs.
 >
-> ❌ **C is incorrect.** Error verification is a function of the Observation step — the agent reads the result of the action (including error signals) and incorporates that into its context. The Thought step precedes the action and cannot verify an action that has not yet occurred.
+> ❌ **C is incorrect.** The Observation step provides the tool’s result, including any reported error. The next Thought step can use that result to assess what happened and decide what to do next. Ordinary programs can also check whether an action succeeded, so that check alone does not distinguish ReAct. B is correct because it describes the model using the current context to choose the next tool and explain why.
 >
 > ❌ **D is incorrect.** Few-shot example retrieval is an optional technique for improving LLM performance but is not what defines or characterizes the Thought step in the ReAct pattern. The Thought step can operate with or without retrieved examples; its defining feature is dynamic reasoning about the current context to select the next action.
 
@@ -477,17 +490,17 @@ B. The claim is false: scripts are always preferable because they are determinis
 
 C. The claim is imprecise: "more powerful" depends on the workflow's environmental properties. For deterministic, fully rule-specifiable workflows, a script may be preferable; for dynamic, partially observable environments, an agent architecture is more appropriate.
 
-D. The claim is correct only if the agent uses a large language model with at least 70 billion parameters, which is the threshold at which reasoning capability surpasses scripted logic.
+D. The colleague is right if the agent uses a sufficiently large language model: the model’s greater capacity makes the agent a better choice than a script.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** Wooldridge and Jennings' framework implies that agent properties — especially reactivity and pro-activeness — are most valuable in environments that are dynamic, partially observable, and non-deterministic. For workflows that are fully deterministic and can be completely specified in advance, a script is often more appropriate: it is predictable, auditable, and carries no additional overhead. This maps directly onto the Module 1 Workflow Decomposition Framework's distinction between rule-based and non-rule-based workflows. The choice between agent and script is a professional judgment, not a categorical hierarchy.
+> ✅ **C is correct.** Wooldridge and Jennings' framework implies that agent properties, especially reactivity and pro-activeness, are most valuable in environments that are dynamic, partially observable, and non-deterministic. For workflows that are fully deterministic and can be completely specified in advance, a script is often more appropriate: it is predictable, auditable, and carries no additional overhead. This maps directly onto the Module 1 Workflow Decomposition Framework's distinction between rule-based and non-rule-based workflows. The choice between agent and script is a professional judgment, not a categorical hierarchy.
 >
 > ❌ **A is incorrect.** The ability to call tools is an architectural feature, not a guarantee of superiority. Scripts can also call APIs and external services. The relevant distinction is whether the system responds to environmental changes and takes goal-directed initiative — not merely whether it can invoke external functions.
 >
 > ❌ **B is incorrect.** This is an overcorrection. Agents are the appropriate architecture for a wide class of professionally important workflows — particularly those involving unstructured input, dynamic conditions, or multi-step reasoning that cannot be fully pre-specified. Dismissing agents in favor of scripts in all cases ignores the substantial class of problems for which scripted automation is inadequate.
 >
-> ❌ **D is incorrect.** Parameter count is a proxy for model capability, not a meaningful threshold for determining when an agent architecture supersedes scripted logic. The choice of agent vs. script is determined by workflow properties (observability, determinism, goal complexity), not by the size of the underlying model. This option conflates model capability with architectural design choice.
+> ❌ **D is incorrect.** Model size alone does not tell us whether a workflow needs an agent. The choice depends on what the system can observe, how predictable the workflow is, and what its goals require. A script can collect figures from several spreadsheets, calculate totals, and email a monthly report using fixed rules. Neither a larger model nor a longer workflow makes an agent the better choice by itself.
 
 ---
 
@@ -509,7 +522,7 @@ D. No-code platforms cannot connect to internal databases, so any workflow requi
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Low-code frameworks are appropriate when a workflow requires orchestrating multiple heterogeneous systems and applying conditional logic that cannot be expressed within the constraint model of a visual no-code builder. The invoice workflow described involves: parsing unstructured PDF content (non-trivial data extraction), querying an internal database (requiring custom API integration or direct DB connection), and routing output conditionally. These requirements push beyond what most no-code tools handle reliably without workarounds. B correctly uses workflow properties — not categorical preferences — to justify the paradigm selection.
+> ✅ **B is correct.** Low-code frameworks are appropriate when a workflow requires orchestrating multiple heterogeneous systems and applying conditional logic that cannot be expressed within the constraint model of a visual no-code builder. The invoice workflow described involves: parsing unstructured PDF content (non-trivial data extraction), querying an internal database (requiring custom API integration or direct DB connection), and routing output conditionally. These requirements push beyond what most no-code tools handle reliably without workarounds. B correctly uses workflow properties, not categorical preferences, to justify the paradigm selection.
 >
 > ❌ **A is incorrect.** Financial sensitivity is a data governance concern, not a paradigm selection criterion in isolation. Data governance issues affect all three paradigms differently (no-code introduces vendor server transmission risk; self-hosted low-code eliminates it), but this concern does not categorically exclude no-code — self-hosted n8n, for example, may satisfy data governance requirements for financial workflows. The paradigm choice should be grounded in the specific data handling architecture, not a blanket rule.
 >
@@ -519,7 +532,7 @@ D. No-code platforms cannot connect to internal databases, so any workflow requi
 
 ---
 
-**Question 2.** A data science team at a mid-sized enterprise builds a no-code workflow using a third-party cloud automation platform to route weekly performance report data from their analytics tool to a shared Slack channel. The security team later raises a compliance concern. What is the most likely source of that concern?
+**Question 2.** A data science team at a mid-sized enterprise builds a no-code workflow using a third-party cloud automation platform to route weekly performance report data from their analytics tool to a shared Slack channel. The organization has approved Slack for sharing these reports, but it has not reviewed the automation vendor. The security team later raises a compliance concern. What is the most likely source of that concern?
 
 A. No-code platforms use visual builders that are not compatible with enterprise security standards.
 
@@ -531,11 +544,11 @@ D. No-code workflows cannot be audited, which violates most enterprise complianc
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The primary data governance risk of cloud-hosted no-code platforms is that organizational data — including potentially sensitive performance metrics — is transmitted to and processed on the vendor's servers. Unless a Data Processing Agreement (DPA) is in place and the vendor's server locations comply with applicable data residency regulations (e.g., GDPR, HIPAA, SOC 2), this transmission may constitute a compliance violation. This is the most commonly underweighted factor in paradigm selection, as the Automation Landscape Overview explicitly notes.
+> ✅ **B is correct.** The primary data governance risk of cloud-hosted no-code platforms is that organizational data, including potentially sensitive performance metrics, is transmitted to and processed on the vendor's servers. Unless a Data Processing Agreement (DPA) is in place and the vendor's server locations comply with applicable data residency regulations (e.g., GDPR, HIPAA, SOC 2), this transmission may constitute a compliance violation. This is the most commonly underweighted factor in paradigm selection, as the Automation Landscape Overview explicitly notes.
 >
 > ❌ **A is incorrect.** Visual builders are interface design choices, not a security vulnerability in themselves. Enterprise-grade no-code platforms are widely used in regulated industries and are compatible with security standards — the concern is data handling, not the interface paradigm.
 >
-> ❌ **C is incorrect** as the primary concern. While Slack data residency may itself be a concern in some regulated environments, the question specifies that the security team is raising a concern about the automation workflow, not the Slack destination. The critical compliance issue is the intermediate routing through the third-party automation vendor's servers, not the final destination.
+> ❌ **C is incorrect** in this scenario because the organization has approved Slack for sharing these reports. The data governance concern is the automation vendor’s processing of the data on its cloud servers. The organization has not yet reviewed those arrangements.
 >
 > ❌ **D is incorrect.** No-code workflows can be audited — most enterprise no-code platforms provide execution logs. The auditability gap is a relative concern compared to code-first approaches (where every decision is in version-controlled code), but it is not a categorical audit impossibility. The more pressing compliance issue is data transmission, not auditability.
 
@@ -553,7 +566,7 @@ D. Organizations should maintain proficiency in all three paradigms simultaneous
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The claim that paradigms are not hierarchically ranked means that professional judgment — informed by workflow properties, team capabilities, and organizational context — determines the appropriate paradigm. A seasoned AI engineer who selects a no-code tool for a repetitive, low-complexity administrative workflow is not compromising quality; they are demonstrating appropriate tool selection. The reverse is equally true: deploying a code-first custom agent for a simple notification workflow that n8n would handle reliably is engineering overreach. The paradigm taxonomy is a decision framework, not a capability hierarchy.
+> ✅ **B is correct.** The claim that paradigms are not hierarchically ranked means that professional judgment, informed by workflow properties, team capabilities, and organizational context, determines the appropriate paradigm. A seasoned AI engineer who selects a no-code tool for a repetitive, low-complexity administrative workflow is not compromising quality; they are demonstrating appropriate tool selection. The reverse is equally true: deploying a code-first custom agent for a simple notification workflow that n8n would handle reliably is engineering overreach. The paradigm taxonomy is a decision framework, not a capability hierarchy.
 >
 > ❌ **A is incorrect.** The claim does not mean the paradigms are equivalent in capability — they clearly differ across the six comparison dimensions. "Not hierarchically ranked" refers to the absence of a universal superiority ordering, not to the absence of meaningful capability differences. Personal preference is an inappropriate primary selection criterion.
 >
@@ -563,25 +576,25 @@ D. Organizations should maintain proficiency in all three paradigms simultaneous
 
 ---
 
-**Question 4.** An independent researcher with strong Python skills wants to build an automated literature review workflow that fetches papers from multiple academic APIs, extracts key concepts using an LLM, and writes structured summaries to a local database. Which paradigm is most appropriate, and why?
+**Question 4.** An independent researcher with strong Python skills wants to automate a literature review. The workflow must fetch papers from multiple academic APIs, extract key concepts using an LLM, and write structured summaries to a local database. The researcher wants to build and maintain the workflow in Python while reusing existing LLM integrations. Which approach best meets these requirements, and why?
 
-A. No-code, because the researcher does not need the full flexibility of code-first for what is essentially a data pipeline.
+A. No-code with n8n: configure the workflow using visual nodes for API calls, LLM extraction and database writes.
 
-B. Low-code (e.g., LangChain), because it provides LLM integration abstractions while allowing custom Python for the API calls and database writes, matching the researcher's skill level and workflow complexity.
+B. Code-first with LangChain: write the workflow in Python, reusing its LLM integrations alongside custom API and database code.
 
-C. Code-first (custom Python agents), because data governance requires that all data remain local, which eliminates cloud-hosted no-code options, and the multi-API orchestration exceeds what low-code frameworks support.
+C. Code-first without an LLM framework: write the workflow in Python and implement the LLM integration layer yourself.
 
-D. No-code (n8n), because the researcher can use n8n's HTTP Request node to call any academic API without writing Python.
+D. Low-code: build the workflow visually, adding Python steps where the API calls or database writes need customization.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Low-code frameworks like LangChain are specifically designed for workflows that combine LLM reasoning with tool integration (API calls, database operations) and require moderate to complex orchestration. The researcher's Python proficiency means the low-code barrier is manageable, and the workflow — multi-API retrieval, LLM extraction, structured output — is a canonical LLM-agent orchestration task. LangChain provides purpose-built abstractions (tool decorators, chain composition, LLM bindings) that reduce engineering effort compared to building from scratch in pure Python while retaining full control over data handling.
+> ✅ **B is correct.** This approach meets both stated priorities: maintaining the workflow in Python and reusing existing LLM integrations. LangChain supplies reusable components for working with models, while the researcher writes the API and database logic in Python. It is code-first because the workflow is built mainly through code. Reusing framework components does not make it low-code.
 >
-> ❌ **A is incorrect.** A no-code platform would likely struggle with the multi-API orchestration, custom LLM prompt engineering, and structured database writes required here. Additionally, cloud-hosted no-code platforms introduce data governance risk for academic data that may be unpublished or proprietary. The researcher's Python skills make low-code or code-first viable and preferable.
+> ❌ **A is not the best fit for the stated requirements.** A visual no-code workflow could support parts or all of this task, depending on its nodes and connections. B better fits the researcher's stated intention to build and maintain the workflow in Python. Data governance and hosting still need checking, but a local output database does not, by itself, require every processing step to run locally.
 >
-> ❌ **C is incorrect as the best answer.** Data governance (local data requirement) is a valid concern, but it does not categorically require code-first — low-code frameworks like LangChain can be run entirely locally (with Ollama for the LLM, for instance). The claim that "multi-API orchestration exceeds what low-code frameworks support" is factually incorrect: multi-API orchestration is precisely what LangChain and similar frameworks are designed for. Code-first is a valid option but not required given the available low-code alternatives.
+> ❌ **C is not the best fit for the stated requirements.** It keeps the workflow in Python, but proposes implementing the LLM integration layer instead of reusing existing integrations. B matches both priorities. Code-first development can use frameworks; it does not require rebuilding every component.
 >
-> ❌ **D is incorrect.** While n8n's HTTP Request node can call any API, building LLM-extraction logic with structured prompt management, dynamic concept extraction, and conditional output routing within n8n's visual builder would require extensive workarounds. For a researcher with strong Python skills, this approach sacrifices capability without gaining accessibility — the primary benefit of no-code.
+> ❌ **D is not the best fit for the stated requirements.** Low-code combines visual workflow construction with code for customization. That can be useful, but adding Python steps to a visual workflow is different from maintaining the workflow itself in Python. B fits the development approach specified here.
 
 ---
 
@@ -597,7 +610,7 @@ D. Code-first automation produces human-readable code that can be independently 
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The data governance advantage of code-first automation is architectural: the entire system — including the AI model, the orchestration logic, and the data processing — can be deployed on the organization's private infrastructure. When a local open-weight model (e.g., via Ollama) handles LLM inference and all computation runs on privately controlled servers, data never transits to third-party vendor systems. This is categorically different from a cloud-hosted no-code platform, where the vendor processes the data by design. No encryption scheme can eliminate the governance risk of third-party data processing, because the third party possesses the decrypted data during processing.
+> ✅ **B is correct.** The data governance advantage of code-first automation is architectural: the entire system, including the AI model, the orchestration logic, and the data processing, can be deployed on the organization's private infrastructure. When a local open-weight model (e.g., via Ollama) handles LLM inference and all computation runs on privately controlled servers, data never transits to third-party vendor systems. This is categorically different from a cloud-hosted no-code platform, where the vendor processes the data by design. No encryption scheme can eliminate the governance risk of third-party data processing, because the third party possesses the decrypted data during processing.
 >
 > ❌ **A is incorrect.** Encryption is a data protection technique available to all paradigms, not a code-first exclusive. Cloud-hosted no-code platforms also use TLS encryption in transit and encryption at rest. The governance issue is not about encryption but about who controls the computational environment where data is processed.
 >
@@ -613,77 +626,77 @@ D. Code-first automation produces human-readable code that can be independently 
 
 ---
 
-**Question 1.** Ng et al.'s (2021) four-pillar AI literacy model places "Know and Understand AI" as the foundational pillar. Which statement best explains why this ordering is not merely pedagogical convenience but reflects a structural dependency?
+**Question 1.** Which statement best explains why Ng et al. (2021) treat knowing and understanding AI as a foundation for using, evaluating, and creating with it?
 
-A. Students must pass a knowledge test before being permitted access to AI tools, which requires foundational knowledge to precede applied skills.
+A. The framework requires learners to pass a knowledge test before they are allowed to use AI tools.
 
-B. Evaluating and creating AI systems presupposes the ability to use and apply them, which in turn presupposes conceptual knowledge of what AI is and how it functions — each pillar depends on the prior one being in place.
+B. Understanding AI’s capabilities and limits supports choosing appropriate uses, evaluating results, and creating AI-based solutions.
 
-C. Foundational knowledge is quickest to teach, so it is placed first to build early learner confidence before introducing more challenging applied skills.
+C. Studying AI concepts first builds confidence because conceptual material is easier to learn than practical skills.
 
-D. Regulatory compliance requirements mandate that practitioners demonstrate conceptual AI knowledge before deploying AI systems in organizational contexts.
+D. The framework follows a regulatory requirement for practitioners to demonstrate AI knowledge before deploying AI systems at work.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Ng et al.'s sequencing reflects a genuine epistemic dependency: you cannot reliably evaluate or critique an AI system if you have no understanding of how it works; you cannot use an AI tool appropriately if you do not understand what it is capable of and where it fails. The hierarchy is not an arbitrary pedagogical sequence but a dependency structure — the higher pillars presuppose the lower ones. This is why practitioners who skip foundational understanding and go directly to tool use often exhibit characteristic failure patterns: they over-trust outputs, fail to recognize errors, and cannot adapt when tools behave unexpectedly.
+> ✅ **B is correct.** Using, evaluating, and creating with AI draw on understanding what it can and cannot do. For example, an AI summary may omit important details. Understanding that limitation helps you decide when to use summaries, check them against the source, and build review into an AI workflow. This relationship does not make ethics a final stage.
 >
-> ❌ **A is incorrect.** Ng et al.'s framework is an analytical model of AI literacy competencies, not a gatekeeping policy. The paper does not recommend barring learners from tools until they pass knowledge assessments; it describes the competency dependencies that educators and practitioners should recognize in designing instruction and professional development.
+> ❌ **A is incorrect.** Ng et al. describe how AI literacy skills support one another, not a rule that learners must pass a test before using tools. Foundational knowledge supports responsible tool use; it is not a permission requirement in this framework.
 >
-> ❌ **C is incorrect.** Ease of teaching is not the organizational principle behind Ng et al.'s hierarchy. Foundational knowledge (the AI landscape, how models are trained, what ML algorithms do) is not necessarily easier to teach than applied skills — in some contexts, hands-on tool use is more accessible as a starting point. The sequencing reflects competency dependencies, not instructional difficulty.
+> ❌ **C is incorrect.** The framework connects skills by how they build on one another, not by how easy the material is to learn. Conceptual topics are not necessarily easier than hands-on activities.
 >
-> ❌ **D is incorrect.** Regulatory compliance requirements for AI practitioners vary widely by jurisdiction, industry, and application domain. Ng et al. do not ground their framework in regulatory mandates; they ground it in a systematic literature review of what competencies practitioners actually need to engage with AI effectively and responsibly.
+> ❌ **D is incorrect.** Ng et al. developed the framework from a review of AI literacy research, not from a regulatory training requirement. B explains how understanding AI supports using, evaluating, and creating with it.
 
 ---
 
-**Question 2.** Long and Magerko (2020) identify "Recognizing AI" as a core AI literacy competency. In a graduate professional context, what is the primary professional significance of this competency?
+**Question 2.** Long and Magerko (2020) identify “Recognizing AI” as a core AI literacy competency. In a graduate professional context, which option best explains its value across workplace systems?
 
-A. It enables practitioners to identify AI-generated content in research publications, protecting academic integrity.
+A. It helps researchers examine how authors used AI in a publication and consider the implications for academic integrity.
 
 B. It enables practitioners to make informed decisions about data handling, accountability, and oversight in systems where AI components may not be visible or explicitly disclosed.
 
-C. It enables practitioners to distinguish AI systems from human workers in automated customer service contexts, satisfying disclosure requirements.
+C. It helps customer-service teams tell customers when they are interacting with an AI system rather than a human worker.
 
 D. It enables practitioners to avoid using AI tools that have not been certified by institutional review processes.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** In professional contexts, AI is frequently embedded in enterprise software, productivity tools, and analytical platforms without explicit disclosure. A practitioner who cannot recognize when AI is making decisions — about credit risk, content moderation, scheduling, or resource allocation — cannot exercise appropriate oversight, assign accountability, or assess the reliability of system outputs. Long and Magerko's "Recognizing AI" competency is professionally significant precisely because AI is pervasive but often invisible, and the consequences of treating AI-generated outputs as if they were rule-based or human-generated outputs can be severe.
+> ✅ **B is correct.** AI can be built into familiar workplace software without being obvious. Recognizing its role helps staff check what data it uses and who reviews its outputs. For example, if an AI-generated schedule overlooks an employee’s availability, staff need to know who can correct it. Recognition alone does not show that a system is reliable or approved.
 >
-> ❌ **A is incorrect.** Identifying AI-generated content in publications is a specific application of the competency, not its primary professional significance at the graduate level. Academic integrity applications are real but narrow relative to the systemic organizational significance of recognizing AI decision-making in enterprise and professional contexts.
+> ❌ **A is incorrect.** This is a relevant research application, but B explains the broader role of recognition in workplace oversight. Recognition does not by itself prove that a particular text was AI-generated.
 >
-> ❌ **C is incorrect.** Disclosure requirements in customer service are a specific regulatory context (primarily consumer protection regulation). The competency has far broader significance across organizational decision-making contexts where no disclosure requirement exists but where AI is making consequential decisions.
+> ❌ **C is incorrect.** This is one customer-service application. B explains why recognition matters across systems, including those that do not use a conversational interface.
 >
-> ❌ **D is incorrect.** Institutional review processes for AI tools vary widely and are not a focus of Long and Magerko's framework. The "Recognizing AI" competency is about perceptual and analytical literacy — identifying AI components in systems — not about navigating certification procedures.
+> ❌ **D is incorrect.** Recognizing AI does not establish whether a tool has passed an institutional review. That requires checking the organization’s approval information.
 
 ---
 
-**Question 3.** Both Ng et al. (2021) and Long & Magerko (2020) argue that AI literacy is not reducible to technical proficiency with AI tools. Which of the following competency descriptions best illustrates the dimension of AI literacy that cannot be reduced to technical skill?
+**Question 3.** Ng et al. (2021) and Long & Magerko (2020) describe AI literacy as more than technical skill. Which example best shows that broader literacy?
 
-A. The ability to write a Python function that calls an LLM API and parses the JSON response.
+A. The ability to write a Python function that sends a request to a large language model and processes its response.
 
-B. The ability to fine-tune a pre-trained language model on a domain-specific dataset using transfer learning.
+B. The ability to fine-tune a pre-trained language model using examples from a particular field.
 
-C. The ability to identify the populations most likely to be adversely affected by a proposed AI-based hiring screening system and articulate why those effects constitute a justice concern.
+C. The ability to identify which groups a proposed AI hiring-screening system is most likely to harm and explain why this is a matter of justice.
 
-D. The ability to configure an n8n workflow to route incoming emails based on NLP-classified intent labels.
+D. The ability to configure an n8n workflow that uses AI to identify an email’s purpose and route it.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** Identifying affected populations and articulating their concerns as justice issues requires sociotechnical literacy — understanding both how the system works technically and how it interacts with social structures, power asymmetries, and historical inequities. This competency draws on Long and Magerko's ethical and societal understanding family and Ng et al.'s AI Ethics pillar. It cannot be reduced to programming skill or tool operation because it requires the practitioner to reason about social consequences, not just technical function. This is precisely the dimension of AI literacy both papers argue is distinct from and irreducible to technical competency.
+> ✅ **C is correct.** This is sociotechnical literacy: understanding both how a system works and how it affects people. In hiring, that includes asking which groups could be disadvantaged, whose interests shape the system, and whether it reinforces existing inequalities. These questions connect with Long and Magerko’s discussion of ethics and Ng et al.’s AI Ethics aspect. Technical skills can help investigate the effects, but judging whether they are fair also requires ethical reasoning.
 >
-> ❌ **A is incorrect.** This is a purely technical skill — API integration and data parsing — with no AI literacy dimension that goes beyond coding competency. It corresponds to the "Use and Apply" pillar, not the ethical or critical evaluation pillars.
+> ❌ **A is incorrect.** This option describes writing code to request and process a model’s response. It does not describe judging the consequences of using that response.
 >
-> ❌ **B is incorrect.** Fine-tuning is a sophisticated technical skill, but it remains within the technical dimension of AI literacy. Understanding that fine-tuning can introduce or amplify biases would be a non-technical dimension, but the competency as stated ("the ability to fine-tune") is entirely technical.
+> ❌ **B is incorrect.** This option describes adapting a model for a particular field. It does not describe checking whether the adaptation introduces or increases bias, or judging who could be harmed.
 >
-> ❌ **D is incorrect.** Configuring an n8n workflow is an applied tool-use competency — important, but technical in nature. Whether the NLP classification is appropriate for the use case, whether it introduces bias in email routing, or who is affected if it fails are the non-technical literacy dimensions; the configuration itself is not.
+> ❌ **D is incorrect.** This option describes configuring email routing, not judging its effects on people. For example, could routing errors cause some people’s requests to be overlooked?
 
 ---
 
-**Question 4.** Ng et al. (2021) distinguish AI literacy from digital literacy and data literacy, arguing that AI-specific competencies are not captured by existing frameworks. Which property of AI systems most directly necessitates a distinct literacy framework?
+**Question 4.** Apply Ng et al.’s (2021) AI literacy framework to a system that learns from data. Which feature most directly calls for AI-specific understanding alongside digital literacy and data literacy?
 
 A. AI systems are more expensive to operate than traditional software, requiring practitioners to understand cost-benefit analysis in a new domain.
 
-B. AI systems make probabilistic, context-sensitive inferences rather than executing deterministic rules, which means that understanding their behavior requires reasoning about uncertainty, training distributions, and failure modes that do not exist in traditional software.
+B. The system’s outputs depend on patterns learned from training data. Users need to judge how reliable those outputs are, especially with unfamiliar tasks or data.
 
 C. AI systems are developed by specialized research teams whose internal methods are not accessible to ordinary practitioners, requiring a specific literacy for interfacing with vendor products.
 
@@ -691,21 +704,21 @@ D. AI systems are regulated differently than traditional software, necessitating
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The fundamental property that distinguishes AI systems from traditional software — and that necessitates a distinct literacy — is their probabilistic, learned behavior. Traditional software executes deterministic rules that can be read and predicted from the code. AI systems (particularly ML-based systems) generate outputs from statistical patterns in training data; their behavior is not directly readable from their parameters, may vary with context, and can fail in ways that have no analogue in rule-based systems (e.g., distributional shift, hallucination, adversarial vulnerability). Understanding these failure modes, reasoning about uncertainty in outputs, and evaluating whether a model's training distribution matches the deployment context are competencies that digital literacy and data literacy frameworks did not anticipate.
+> ✅ **B is correct.** A model trained to sort one department’s requests may struggle with another department’s terminology. The training distribution describes the kinds of examples the model learns from and how common they are. When workplace data differs substantially from those examples, the model may make more errors. Users need to check how well it performs on the tasks and data they actually have.
 >
-> ❌ **A is incorrect.** Cost considerations are a practical matter for any technology adoption decision. They may require economic literacy but do not constitute a distinct literacy framework. Moreover, cost understanding is not what Ng et al. identify as the basis for AI literacy's distinctiveness.
+> ❌ **A is incorrect.** Cost-benefit analysis matters when adopting any technology. A higher operating cost would not explain why users need to understand how a model learns from data.
 >
-> ❌ **C is incorrect.** Vendor opacity is a real challenge, but it characterizes many commercial software categories (enterprise ERP systems, for example) — it is not unique to AI. The distinctiveness of AI literacy derives from the nature of learned, probabilistic systems, not from the organizational opacity of AI vendors.
+> ❌ **C is incorrect.** Limited access to a vendor’s methods is not unique to AI. Even when a model’s methods are public, users still need to understand the limits of what it learned.
 >
-> ❌ **D is incorrect.** Regulatory compliance is domain- and jurisdiction-specific and does not constitute an AI-specific literacy framework. The NIST AI RMF (Chapter 5) addresses AI governance, but this is a compliance instrument, not what Ng et al. identify as the basis for AI literacy's distinctiveness from digital and data literacy.
+> ❌ **D is incorrect.** Regulations can affect how AI is used, but they do not explain the learned behavior described in B. The NIST AI RMF, introduced in Chapter 5, is a voluntary framework for managing AI risks, not a regulation.
 
 ---
 
-**Question 5.** Long and Magerko (2020) define AI literacy as including "the ability to communicate and collaborate effectively with AI." How does this competency differ from the ability to prompt an LLM effectively?
+**Question 5.** Long and Magerko (2020) include the ability to “communicate and collaborate effectively with AI” in their definition of AI literacy. How does this differ from prompting an LLM effectively?
 
 A. It does not differ — effective prompting is the operational definition of communicating with AI.
 
-B. Effective prompting is one technical implementation of communication with AI; the broader competency also includes understanding the model's reasoning process, calibrating trust in outputs, recognizing when AI collaboration is inappropriate, and communicating AI-generated results accurately to non-specialist audiences.
+B. Effective prompting is one part of AI collaboration. Broader skills include understanding a tool’s capabilities and limits, checking its outputs and any explanations, and deciding when not to use it. They also include communicating AI-generated results accurately to non-specialists.
 
 C. Communicating with AI refers specifically to using natural language APIs, whereas prompting is a technique applied to chat interfaces — they address different technical contexts.
 
@@ -713,13 +726,13 @@ D. The ability to communicate with AI is a metacognitive competency about unders
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Long and Magerko's competency encompasses a multi-layered set of practices. Effective prompting — crafting inputs that reliably elicit the desired output — is one technical skill within this competency. But communication and collaboration with AI also requires: understanding why the model responds as it does (interpretability literacy), knowing when to trust versus verify outputs (epistemic calibration), recognizing use cases where AI collaboration introduces risk rather than value (critical evaluation), and translating AI-generated insights accurately to stakeholders who did not participate in the AI interaction (communication to non-specialists). These dimensions go well beyond prompt engineering.
+> ✅ **B is correct.** Long and Magerko describe AI literacy as including both collaboration and critical evaluation. In this course, that means judging whether AI is suitable for a task, checking results, and explaining their limitations to others. For example, a clear prompt may produce a policy summary that leaves out an important exception. You need to compare the summary with the policy before passing it on. An AI-generated explanation does not replace that check.
 >
-> ❌ **A is incorrect.** Reducing "communicate and collaborate with AI" to prompting skill conflates a technical sub-skill with the full competency. Long and Magerko explicitly include critical evaluation, societal awareness, and communication to non-specialists as components of AI literacy — dimensions that cannot be captured by prompt engineering ability alone.
+> ❌ **A is incorrect.** Prompting is part of communication with AI, not the whole competency. Clear instructions alone do not establish whether an answer is accurate or whether AI is suitable for the task.
 >
-> ❌ **C is incorrect.** Long and Magerko do not draw a technical distinction between natural language APIs and chat interfaces in defining this competency. The distinction between prompting and communication is conceptual — about depth and breadth of competency — not a matter of which technical interface is used.
+> ❌ **C is incorrect.** You can send prompts through either a chat interface or an API. The broader competency concerns how you use and evaluate the results, not which interface carries the prompt.
 >
-> ❌ **D is incorrect.** While metacognitive awareness is a valuable professional competency, Long and Magerko's "communicate and collaborate with AI" is not defined primarily as metacognitive. It includes outward-facing communication skills (explaining AI results to stakeholders) and practical collaboration patterns with AI systems — it is not primarily an introspective competency.
+> ❌ **D is incorrect.** Metacognition means reflecting on your own thinking. That can help when using AI, but D leaves out the broader skills in B, including evaluating outputs and communicating results to others.
 
 ---
 
@@ -729,77 +742,77 @@ D. The ability to communicate with AI is a metacognitive competency about unders
 
 ---
 
-**Question 1.** Jeannette Wing (2006) argues that abstraction is the most important cognitive skill in computational thinking. In the context of the Module 1 Workflow Decomposition Framework, which activity best demonstrates abstraction as Wing defines it?
+**Question 1.** Jeannette Wing (2006) discusses abstraction as part of computational thinking. In the Module 1 Workflow Decomposition Framework, which activity best demonstrates abstraction?
 
 A. Listing every click and keyboard shortcut required to complete a workflow step, so that the specification is unambiguous.
 
 B. Identifying the logical input, transformation, and output of each workflow step while omitting implementation-specific details that would change if the tool were replaced.
 
-C. Drawing a visual flowchart of all decision points in the workflow using standardized BPMN notation.
+C. Drawing a flowchart of all decision points in the workflow using BPMN (Business Process Model and Notation).
 
-D. Timing each step of the workflow to establish a quantitative baseline for measuring automation ROI.
+D. Timing each workflow step to establish a baseline for measuring automation's return on investment (ROI).
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Wing defines abstraction as "suppressing irrelevant detail to expose the essential structure of a problem." In workflow decomposition, this means specifying what a step does (its logical function: what goes in, what happens, what comes out) independently of how it is currently implemented (which application, which button, which keyboard shortcut). A specification that abstracts appropriately remains valid even if the underlying tool changes, and it communicates the step's function clearly to a system — human or AI — that might implement it differently. This is what makes a workflow specification generalizable.
+> ✅ **B is correct.** Wing (2006) discusses abstraction as a way to focus on relevant aspects of a problem. B identifies a step's input, what the step does, and its output without tying that logic to a particular tool. For example, checking invoice numbers for duplicates describes the task without specifying which spreadsheet buttons to click. The task's logic can stay the same even when the tool-specific instructions change.
 >
-> ❌ **A is incorrect.** Listing every click and keyboard shortcut is the opposite of abstraction — it is maximal concreteness at the implementation level. While such specificity might be appropriate for a narrow training document, it produces a workflow specification that is brittle (any interface change breaks it) and non-transferable (it cannot guide an agent using a different tool to accomplish the same step).
+> ❌ **A is incorrect.** Click-by-click instructions describe how to use a particular tool. They can help someone carry out the task, but may need updating if the interface or tool changes. B is a better example of abstraction because it separates the step's logic from those tool-specific instructions.
 >
-> ❌ **C is incorrect.** BPMN flowcharting is a useful visualization and formalization tool, but drawing a flowchart is not itself abstraction in Wing's sense. The quality of the abstraction depends on what level of detail is included in the flowchart, not on the notation used.
+> ❌ **C is incorrect.** BPMN is a standard for modeling business processes. A BPMN diagram can express abstraction, but using the notation alone does not show which details are essential. B is the better answer because it explicitly separates a step's logic from tool-specific details.
 >
-> ❌ **D is incorrect.** Timing steps is a measurement activity that produces quantitative data for ROI analysis — it is relevant to the automation assessment but is not an instance of abstraction. Abstraction is a cognitive process of structural reasoning, not measurement.
+> ❌ **D is incorrect.** Timing steps provides a baseline for assessing automation's return on investment (ROI). Timing alone does not identify a step's essential logic. B demonstrates abstraction by separating that logic from tool-specific details.
 
 ---
 
-**Question 2.** In the Module 1 Two-Dimensional Automation Assessment Framework, a workflow step is scored **5 on Dimension 1 (Rule-Based Specification)**. What does this score mean, and what does it imply for that step's contribution to the overall automation potential?
+**Question 2.** In the Module 1 Two-Dimensional Automation Assessment Framework, a workflow step scores **5 on Dimension 1 (Rule-Based Specification)**. What does this score mean? What does it tell you about the step's contribution to automation potential?
 
-A. The step is fully deterministic: every valid input maps to a single correct output by a rule that applies consistently without human judgment. This maximizes the step's contribution to automation potential.
+A. The step can be specified by deterministic rules for every expected input. The rules specify the same action for the same input, without case-by-case human judgment. This maximizes the step's contribution to automation potential on Dimension 1.
 
-B. The step is highly complex and requires five distinct sub-steps, each of which must be handled separately by the automation framework.
+B. The step follows rules for most expected inputs, but some still require case-by-case human judgment. This gives the step the highest contribution to automation potential on Dimension 1 because most inputs are covered.
 
-C. The step has been implemented successfully in five previous automation projects and is therefore low-risk to automate.
+C. The score indicates high consequence severity: an error could cause serious harm or be irreversible. These consequences reduce the step's contribution to automation potential.
 
-D. The step affects five or more downstream steps, making it a high-leverage point in the workflow architecture.
+D. The score indicates that the step is repetitive and time-consuming. This gives it the highest contribution to automation potential on Dimension 1 because automation could reduce staff workload.
 
 > **Correct Answer: A**
 >
-> ✅ **A is correct.** Dimension 1 scores measure how fully a step can be specified as a deterministic rule applicable consistently across all inputs. A score of 5 means the step requires zero human judgment — every valid input maps to a single, unambiguous correct output through a rule the agent can execute reliably. This is the highest possible contribution to automation potential on Dimension 1. For example, "check whether invoice number appears more than once in column A" is fully rule-based: the answer is binary (yes/no) and applies the same logic regardless of the invoice's content.
+> ✅ **A is correct.** A score of 5 means the step can be specified by deterministic rules for every expected input, without case-by-case human judgment. This is the highest contribution to automation potential on Dimension 1. For example, checking whether an invoice number appears more than once in column A uses the same yes/no rule each time. The rating does not guarantee that the automation will work correctly or that errors would be harmless.
 >
-> ❌ **B is incorrect.** The Dimension 1 scale measures judgment-vs.-rule specification, not step complexity or sub-step count. A step with five sub-steps could score anywhere on the 1–5 scale, depending on how rule-specifiable those sub-steps are.
+> ❌ **B is incorrect.** A score of 5 means deterministic rules can specify what to do for every expected input, not just most. B still requires case-by-case human judgment for some expected inputs, so it does not qualify for the highest rating on Dimension 1.
 >
-> ❌ **C is incorrect.** Dimension 1 is a structural assessment of the step's specification properties, not a historical record of past automation attempts. Prior successful implementations are useful empirical evidence but do not define the scale.
+> ❌ **C is incorrect.** C describes Consequence Severity (Dimension 2), not Rule-Based Specification (Dimension 1). A fully rule-based step can still have severe consequences if it goes wrong, but its Dimension 1 score does not tell us how serious an error would be.
 >
-> ❌ **D is incorrect.** The number of downstream steps affected by a given step describes its blast radius — a concept related to Dimension 2 (Consequence Severity), not Dimension 1. The dimensions measure independent properties and should not be conflated.
+> ❌ **D is incorrect.** Repetition and time spent can make a step worth examining for automation. Dimension 1 measures how fully the step can be specified by rules, not how much staff time automation might save.
 
 ---
 
-**Question 3.** A workflow has the following profile: Dimension 1 (Rule-Based) = 5, Dimension 2 (Consequence Severity) = 5. What does the Two-Dimensional Assessment Framework prescribe for this workflow?
+**Question 3.** A workflow scores **5 on Dimension 1 (Rule-Based Specification)** and **5 on Dimension 2 (Consequence Severity)**. What does the Two-Dimensional Assessment Framework require for this workflow?
 
-A. Full automation is contraindicated: high consequence severity always rules out automation regardless of how rule-based the workflow is.
+A. High consequence severity always rules out automation, regardless of how rule-based the workflow is.
 
 B. The workflow can be automated immediately because the high rule-based score eliminates the risk implied by the high consequence severity.
 
-C. Automation is feasible but requires human-oversight checkpoints, extensive testing, and explicit approval gates before any irreversible action is taken.
+C. Automation may be feasible, but it requires human-oversight checkpoints, extensive testing, and explicit approval gates before any irreversible action is taken.
 
 D. The workflow should be redesigned to reduce consequence severity before any automation decision is made.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** The framework produces a two-dimensional profile, not a single go/no-go score. A workflow that is fully rule-based (5) and high-stakes (5) is technically automatable — the steps can be specified precisely — but the severity of errors mandates human oversight. This combination calls for approval gates before irreversible actions, extensive adversarial testing, and monitoring infrastructure. The framework does not categorically prohibit automation in high-stakes domains; it mandates that the risk profile be addressed architecturally through oversight mechanisms.
+> ✅ **C is correct.** The framework produces a two-dimensional profile, not a single go/no-go score. The steps can be specified by rules, but errors could still have serious consequences. Automation is not ruled out, but it requires human-oversight checkpoints, extensive testing, and explicit approval gates before any irreversible action. Ongoing monitoring is also needed to detect problems during use. The ratings alone do not establish that an implementation is feasible or ready to use.
 >
-> ❌ **A is incorrect.** The framework does not contain a categorical "always" prohibition on automating high-consequence workflows. Many high-stakes workflows — medical record routing, financial transaction processing, legal document filing — are automated in practice, precisely because they are also highly rule-based. The key is appropriate risk controls.
+> ❌ **A is incorrect.** The framework does not treat high consequence severity as an automatic ban on automation. Instead, it requires human-oversight checkpoints, extensive testing, and explicit approval gates before any irreversible action.
 >
-> ❌ **B is incorrect.** A high rule-based score does not eliminate consequence severity risk. Automated systems can fail in ways that a rule-based specification does not anticipate (data corruption, edge cases, infrastructure failure). High rule-based specification reduces the probability of certain failure modes; high consequence severity means that when failures do occur, their impact is severe. Both dimensions matter independently.
+> ❌ **B is incorrect.** Having a rule for every step does not guarantee correct results. For example, an incorrect recipient address could cause an automation to send a confidential document to the wrong person. Consequence Severity measures how serious an error would be, not how likely it is. A high Rule-Based Specification score therefore does not cancel the high severity rating or justify immediate automation.
 >
-> ❌ **D is incorrect.** Recommending workflow redesign to reduce consequence severity may be appropriate in some contexts, but the framework does not prescribe redesign as the default response to a high-severity score. Many workflows cannot have their consequence severity reduced — sending an email to a client is inherently a non-trivial action. The framework's response to this combination is human oversight, not redesign.
+> ❌ **D is incorrect.** Redesign may help reduce consequence severity, but these ratings alone do not show that it should come before any automation decision. C states the framework's required safeguards: human-oversight checkpoints, extensive testing, and explicit approval gates before any irreversible action. Redesign can be considered alongside these safeguards.
 
 ---
 
 **Question 4.** Wing (2006) states that computational thinking involves "thinking recursively." In the context of the Workflow Decomposition Framework, which scenario best illustrates recursive workflow structure?
 
-A. A workflow that loops through all items in a list and applies the same processing steps to each item, where each item's output feeds back as a potential trigger for the same loop.
+A. A process lists a folder's files, calls itself for each subfolder, and combines the results. For a folder with no subfolders, it returns that folder's file list without another call.
 
-B. A workflow with more than five sequential steps, where later steps depend on the outputs of earlier steps.
+B. A process uses a loop to apply the same steps to each file in a fixed list, stopping when every file has been processed.
 
 C. A workflow that must be re-run manually if it produces an error, because automation failure returns control to the human operator.
 
@@ -807,35 +820,35 @@ D. A workflow in which the same tool (e.g., an LLM) is used at multiple steps fo
 
 > **Correct Answer: A**
 >
-> ✅ **A is correct.** Recursive workflow structure means a workflow (or a component of it) calls itself — or an instance of the same process is applied to its own output. The scenario described — a loop that processes each item in a list, where processed outputs may feed back as inputs to the same loop — is a canonical recursive pattern. This structure poses specific challenges for the Workflow Decomposition Framework because the number of loop iterations may be indeterminate at design time, and the workflow specification must account for both the base case (list exhausted, no error) and the recursive case (item processed, next item triggered).
+> ✅ **A is correct.** The process calls itself for each subfolder to carry out a smaller version of the same task. This is the **recursive case**. A folder with no subfolders is the **base case**: that call returns its file list without calling itself again. The number of calls depends on the folder structure. In the Workflow Decomposition Framework, the specification needs to show both cases and how the returned file lists are combined.
 >
-> ❌ **B is incorrect.** Sequential dependencies (later steps depending on earlier outputs) describe a directed acyclic workflow, not a recursive one. Sequencing is a universal property of multi-step workflows; recursion specifically involves a structure calling back to itself or applying the same process to its own output.
+> ❌ **B is incorrect.** B describes **iteration**: a loop repeats the same steps for each file in a fixed list. A stopping condition alone does not make a process recursive. Unlike A, B does not describe the process calling itself.
 >
-> ❌ **C is incorrect.** Manual re-run after failure describes a human-in-the-loop error recovery pattern, not recursion. The workflow does not call itself; a human initiates a new execution. Recursion requires the structure to self-reference within the same execution context.
+> ❌ **C is incorrect.** Here, a person starts a new run of the workflow after an error. This is **human-in-the-loop** error recovery, not a case of the workflow calling itself.
 >
-> ❌ **D is incorrect.** Using the same tool at multiple steps is tool reuse, not recursive structure. The workflow steps remain sequential; there is no self-referential call pattern.
+> ❌ **D is incorrect.** Using the same tool at multiple steps is tool reuse, not recursive structure. D does not describe a process calling itself.
 
 ---
 
-**Question 5.** According to Wing (2006), computational thinking is "a fundamental skill for everyone, not just computer scientists." What is the most direct implication of this claim for a professional who does not intend to write code but will be a primary user and commissioner of automated workflows?
+**Question 5.** According to Wing (2006), computational thinking is "a fundamental skill for everyone, not just for computer scientists." A professional will commission automated workflows and be one of their main users, but does not plan to write code. What does Wing's claim most directly imply for this professional?
 
 A. Non-technical professionals do not need computational thinking skills because they can rely on AI engineers to translate their requirements into technical specifications.
 
 B. Non-technical professionals must learn to program in at least one language to participate meaningfully in automation design.
 
-C. Non-technical professionals who can decompose their own workflows into precise, unambiguous specifications will produce dramatically better automation outcomes than those who delegate specification entirely to technical implementers.
+C. Non-technical professionals can contribute to automation design by decomposing their own workflows into precise, unambiguous specifications, even when technical implementers write the code.
 
-D. Non-technical professionals should focus exclusively on the business outcome layer (what the workflow should achieve) and avoid engaging with the technical implementation layer.
+D. Non-technical professionals should define only the desired business outcome and leave the workflow's steps and decision rules entirely to technical implementers.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** Wing's claim implies that the cognitive skills underlying automation — decomposition, abstraction, pattern recognition — are valuable to anyone who interacts with computational systems, including those who commission rather than build them. In practice, the quality of an automated workflow is heavily determined by the quality of the specification provided to the implementer (human or AI). A professional who can decompose their own workflows precisely produces specifications that result in automations that actually match the intended process; one who cannot produces vague requirements that lead to mismatches, rework, and trust failures. The Workflow Audit Project in Module 1 is explicitly designed to develop this capability.
+> ✅ **C is correct.** Wing's claim applies to professionals who commission automated workflows, not just those who build them. Decomposition, abstraction, and pattern recognition help professionals turn knowledge of their work into precise, unambiguous specifications. Those specifications guide what an implementer, human or AI, builds. For example, an invoice-review specification should state what counts as a duplicate and what to do when information is missing. If these rules are unclear, an automation can follow the wrong process, creating rework and undermining trust. The Workflow Audit Project in Module 1 is designed to develop this capability.
 >
-> ❌ **A is incorrect.** Delegating specification entirely to technical implementers systematically produces automations that do not match real workflows, because the practitioner possesses domain knowledge that the engineer lacks and cannot reliably infer. Wing's claim directly challenges the premise that non-technical users can simply "tell the engineer what they want" without engaging in the decomposition process themselves.
+> ❌ **A is incorrect.** Wing's claim still applies when an engineer translates requirements into technical specifications. Professionals need computational thinking to make their domain knowledge explicit: how the work is done, including its rules and exceptions. Decomposition helps them turn that knowledge into clear steps and decision rules. Without that input, an implementer may build on assumptions that do not match the actual workflow.
 >
-> ❌ **B is incorrect.** Wing explicitly argues that computational thinking is not equivalent to computer programming. The skills she identifies — decomposition, abstraction, pattern recognition, algorithmic thinking — can be exercised and applied without writing code. Requiring programming proficiency would contradict the paper's core argument.
+> ❌ **B is incorrect.** Wing distinguishes computational thinking from programming. Professionals can use decomposition, abstraction, pattern recognition, and algorithmic thinking to describe a workflow without writing code. B incorrectly makes programming a requirement for meaningful participation in automation design.
 >
-> ❌ **D is incorrect.** Focusing exclusively on business outcomes while ignoring implementation logic produces specifications with insufficient precision. An outcome-only specification ("automate my invoice review process") leaves critical questions unanswered: what constitutes a valid invoice, what happens when a field is missing, what counts as a duplicate. Wing's framework implies that the professional should engage with the logical structure of the process — not its implementation code, but its decomposed specification.
+> ❌ **D is incorrect.** Stating only the desired business outcome does not specify the workflow's steps and decision rules. For example, "automate my invoice review process" leaves important questions unanswered. It does not define a valid invoice, explain what happens when a field is missing, or say what counts as a duplicate. Wing's claim implies that professionals should help specify this logic, even when technical implementers write the code.
 
 ---
 
@@ -851,27 +864,29 @@ A. Govern — because producing the Workflow Audit requires students to establis
 
 B. Measure — because the two-dimensional automation assessment produces quantitative scores that characterize workflow risk.
 
-C. Map — because the Workflow Audit identifies the context, risk profiles, and stakeholder impacts of specific AI-candidate workflows before any deployment decision is made.
+C. Map — because the Workflow Audit examines the context, risk profiles, and stakeholder impacts of specific workflows being considered for AI automation before deployment decisions.
 
 D. Manage — because completing the Workflow Audit is itself a management action that controls which workflows are considered for automation.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** The NIST AI RMF defines the Map function as identifying the context in which an AI system will operate, the risks it poses, and the stakeholders it affects — prior to deployment. The Workflow Audit Project does precisely this: students identify three real workflows, characterize their properties (rule-based specification, consequence severity, affected parties), and document the potential consequences of automation errors. This is a foundational Map exercise: establishing situational awareness about the risk landscape before any tool is selected or automation is built. The Measure and Manage functions follow from Map, but they presuppose it.
+> ✅ **C is correct.** Map builds an understanding of an AI system's context, risks, and potential impacts on stakeholders. In the Workflow Audit, you describe three real workflows, assess their rule-based specification and consequence severity, and document possible consequences of automation errors, including who could be affected. This is a foundational Map exercise, not a complete application of the function. The mapping and assessment inform the project's later tool recommendation and any future implementation.
 >
-> ❌ **A is incorrect.** The Govern function in the NIST AI RMF refers to organizational-level policies, accountability structures, and culture-setting activities — it is an enterprise governance function, not an individual student activity. While personal accountability is a course value, the Workflow Audit does not constitute governance in the NIST sense.
+> The ratings overlap with Measure, but Map best fits the project's focus on understanding candidate workflows and their risks. Map informs Measure and Manage. All four functions are connected and iterative, not a fixed sequence. Organizations revisit Map as systems and their contexts change.
 >
-> ❌ **B is partially correct but is the weaker answer.** The two-dimensional automation assessment does produce scores that characterize risk properties, which is a Measure-like activity. However, Measure in the NIST framework specifically refers to analyzing and assessing identified risks using defined metrics — it presupposes that the Map function has already identified what to measure. The Workflow Audit's primary function is identification and contextualization (Map), not quantitative risk assessment (Measure), even though scoring is part of it.
+> ❌ **A is incorrect.** Govern covers organizational policies, accountability structures, and a culture of managing AI risk. Individuals help carry out this work. Personal accountability is a course value, but the Workflow Audit does not ask you to establish the personal accountability framework described in A. It asks you to describe workflows and assess automation risks, which makes Map the better match.
 >
-> ❌ **D is incorrect.** The Manage function involves implementing risk treatment plans and monitoring outcomes for deployed AI systems. The Workflow Audit occurs at the pre-deployment stage — no AI system has been deployed yet at this point. Managing implies an ongoing operational relationship with a deployed system, which is not what the Workflow Audit represents.
+> ❌ **B is partially correct but is the weaker answer.** Measure analyzes and assesses identified risks using quantitative or qualitative methods and metrics. The project's scores overlap with that work. But the question asks about the project as a whole. Its main focus is describing candidate workflows, establishing their context, and identifying potential risks and stakeholder impacts, which makes Map the better answer. Map helps determine what to measure. Results from Measure can lead you to revisit Map, so the functions are iterative rather than a fixed sequence.
+>
+> ❌ **D is not the best answer.** Manage includes deciding how to respond to risks, implementing risk-treatment plans, and monitoring outcomes. It also includes deciding whether development or deployment should proceed, so it is not limited to deployed systems. Calling the audit a "management action" is too general to justify D. The audit can inform management decisions, but its main focus is understanding candidate workflows, their context, and their risks. That makes Map the better answer.
 
 ---
 
-**Question 2.** Floridi et al.'s (2018) AI4People framework presents explicability as a "meta-principle" that enables the other four ethical principles. Which of the following best explains this claim?
+**Question 2.** In Floridi et al.'s (2018) AI4People framework, explicability combines intelligibility and accountability. Which statement best explains how explicability enables the other four ethical principles?
 
 A. Explicability is more important than the other four principles and should be prioritized when they conflict.
 
-B. Without the ability to understand why an AI system produced a given output, it is impossible to assess whether the system is beneficial, non-harmful, autonomy-preserving, or just — making explicability a prerequisite for evaluating all other principles.
+B. Understanding a system's decisions and identifying who is accountable enable people to assess whether it is beneficial, non-harmful, autonomy-preserving, and just.
 
 C. Explicability is a legal requirement in most jurisdictions that governs AI deployment, making it the foundational compliance concern from which other requirements follow.
 
@@ -879,13 +894,15 @@ D. Explicability is the principle most requested by end users of AI systems, so 
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Floridi et al. argue that explicability functions as a meta-principle because it is an enabling condition for evaluating all other principles. If you cannot understand why an AI system made a decision, you cannot determine whether that decision was beneficial (beneficence), whether it caused harm (non-maleficence), whether it preserved human choice (autonomy), or whether its effects were equitably distributed (justice). Explicability is not more ethically important than the others — it is epistemically prior: you must be able to understand a system's behavior before you can evaluate it against any ethical criterion.
+> ✅ **B is correct.** Floridi et al. describe explicability as combining intelligibility and accountability. Understanding a system's decisions enables people to assess its benefits (beneficence) and harms (non-maleficence). It also helps them assess whether the system preserves human choice (autonomy) and distributes benefits and harms fairly (justice). Accountability means the people and organizations developing and deploying the system must answer for its consequences.
 >
-> ❌ **A is incorrect.** Floridi et al. do not establish a priority ranking among the five principles in general. Describing explicability as a "meta-principle" does not mean it overrides others in cases of conflict — it means it enables evaluation of the others. The paper treats the five principles as complementary, not hierarchical.
+> Explicability enables evaluation of the other principles; it does not override them. A harmful outcome may be visible before its cause is understood. Understanding why it happened and who is accountable helps people investigate and address it.
 >
-> ❌ **C is incorrect.** Floridi et al.'s argument for explicability as a meta-principle is philosophical and ethical, not legal. While the EU AI Act and GDPR include explainability requirements, the AI4People paper's argument does not rest on regulatory precedent — it rests on the epistemic claim that evaluation requires understanding.
+> ❌ **A is incorrect.** Floridi et al. describe explicability as enabling the other principles. That does not mean it takes priority when they conflict. Even when a decision is understandable and someone is accountable for it, the decision can still cause harm or be unfair.
 >
-> ❌ **D is incorrect.** User acceptance and demand are empirical facts about stakeholder preferences, not the basis for Floridi et al.'s philosophical claim. The meta-principle argument is epistemological — about what is necessary to know whether a system is ethical — not sociological — about what users want.
+> ❌ **C is incorrect.** C treats explicability as a legal requirement from which other requirements follow. Floridi et al.'s argument is philosophical and ethical: intelligibility and accountability enable people to evaluate the other four principles. This enabling role does not depend on explicability's legal status.
+>
+> ❌ **D is incorrect.** D bases explicability's enabling role on user demand and acceptance. Floridi et al. instead argue that intelligibility and accountability enable people to evaluate the other four principles. A system can be popular and still cause harm or treat people unfairly.
 
 ---
 
@@ -893,7 +910,7 @@ D. Explicability is the principle most requested by end users of AI systems, so 
 
 A. Non-maleficence is violated. The appropriate response is to shut down the system immediately until the training data is replaced.
 
-B. Justice is violated, because the benefits (access to credit) and risks (rejection) are being distributed in a way that reflects and reinforces historical inequity. The appropriate design response includes auditing training data for discriminatory patterns, implementing post-hoc fairness metrics, and establishing human review for boundary cases.
+B. Justice is violated because the system reinforces historical discrimination in who receives credit and who is rejected. The response should address ongoing harm, audit the training data and decisions, and use fairness metrics to check for unequal effects across groups. Human review should include affected applications, not only those near the approval cutoff.
 
 C. Autonomy is violated, because applicants cannot appeal the automated decision or choose a human reviewer.
 
@@ -901,13 +918,17 @@ D. Beneficence is violated, because the system is not producing net benefit to s
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The scenario describes a classic algorithmic fairness violation — historically biased training data producing disparate impact by geography (which often correlates with race or ethnicity). This most directly implicates the justice principle: the system distributes a significant benefit (credit access) and risk (rejection) in a pattern that reflects historical inequity rather than creditworthiness. The appropriate response is multi-layered: retrospective data audit, fairness metrics applied at evaluation time (e.g., disparate impact testing), explainability tools to surface which features drive rejections, and human-in-the-loop review for cases near the decision boundary. This response also engages non-maleficence (reducing harm) and explicability (understanding what drives decisions), illustrating the principles' interconnection.
+> ✅ **B is correct.** Justice concerns how benefits and risks are distributed. Here, access to credit reflects historical discrimination rather than creditworthiness, even though the designers did not intend to discriminate. Postal codes can indirectly reflect race, so the audit should check which groups are disadvantaged.
 >
-> ❌ **A is incorrect** as the best answer, though non-maleficence is also implicated. Non-maleficence — AI should not harm people — is violated when discriminatory rejections harm applicants. However, immediate shutdown is not the only available response, and the scenario most precisely fits the justice principle because the harm is distributional: it systematically disadvantages specific populations, not just individual applicants. The justice principle is the more precisely targeted diagnosis.
+> The response should address ongoing harm and audit the training data and decisions. Fairness metrics help compare outcomes across groups. Disparate impact testing examines whether a seemingly neutral rule disproportionately harms a protected group. Explainability tools help identify which inputs drive rejections. Human-in-the-loop review should include affected applications, not only those near the approval cutoff. Pausing automated rejections may be necessary while the discriminatory behavior is investigated and corrected.
 >
-> ❌ **C is incorrect** as the primary violation, though autonomy may also be implicated. Autonomy is most relevant when AI systems constrain human choice or agency. The absence of an appeals process is an autonomy concern, but the primary harm in the scenario is distributional — systematic group-level disadvantage — which is the domain of justice.
+> These steps support non-maleficence (reducing harm) and explicability (understanding decisions and identifying who is accountable).
 >
-> ❌ **D is incorrect** as the primary violation, though beneficence is relevant. Adding a human reviewer is a plausible partial mitigation, but it does not address the systemic data problem, and it may simply move the discriminatory pattern to human decision-making rather than eliminating it. The diagnosis of "beneficence violation" and the remedy of "add a human" are both underpowered for the distributional injustice the scenario describes.
+> ❌ **A is not the best answer.** Non-maleficence means AI should not harm people, so discriminatory rejections violate it too. Pausing automated rejections may be necessary to prevent further harm. But replacing training data alone does not show that the discriminatory pattern has been corrected. Justice is the more direct answer because the scenario concerns unfair access to credit across groups.
+>
+> ❌ **C is not the best answer.** Autonomy concerns human choice and control over decisions. Being unable to appeal or choose human review could raise autonomy concerns, but the scenario does not say whether those options are available. The stated problem is discriminatory access to credit, which most directly concerns justice.
+>
+> ❌ **D is not the best answer.** Beneficence means AI should benefit people and society. Justice more directly addresses the unfair distribution of access to credit in this scenario. A human loan officer may help, but adding a reviewer does not by itself correct biased training data or ensure fair decisions. Reviewers can also repeat discriminatory patterns.
 
 ---
 
@@ -923,35 +944,49 @@ D. An AI agent recommends a suboptimal investment strategy. Because the recommen
 
 > **Correct Answer: A**
 >
-> ✅ **A is correct.** This scenario precisely illustrates the accountability principle: an agent took an autonomous action with real-world legal and financial consequences, and the deploying organization — which chose to deploy an agent with permission to send binding documents without human review — bears accountability for the result. The agent is a tool; the design decision to give it that permission scope, without a human approval gate, is a decision made by humans who are accountable for its consequences. This directly instantiates the principle: "The agent is a tool; the designer, deployer, and operator bear the accountability."
+> ✅ **A is correct.** This scenario precisely illustrates the accountability principle: an agent took an autonomous action with real-world legal and financial consequences, and the deploying organization bears accountability for the result. That organization chose to deploy an agent with permission to send binding documents without human review. The agent is a tool; the design decision to give it that permission scope, without a human approval gate, is a decision made by humans who are accountable for its consequences. This directly instantiates the principle: "The agent is a tool; the designer, deployer, and operator bear the accountability."
 >
 > ❌ **B is incorrect** as the best illustration. Physician reliance on an AI diagnostic tool is a shared accountability situation: the AI developer bears responsibility for the accuracy and disclosed limitations of the tool; the physician bears professional responsibility for the clinical decision, which includes verifying AI recommendations. Describing the AI developer as "solely responsible" misrepresents the distributed accountability structure the course principle addresses.
 >
 > ❌ **C is incorrect.** The student who submits plagiarized work bears primary accountability for the academic integrity violation, regardless of how the text was generated. The AI provider may bear some responsibility for generating the content without appropriate safeguards, but the course principle most precisely applies to organizations deploying agents with action authority — not to AI tool providers whose tools are misused by users.
 >
-> ❌ **D is incorrect.** Labeling a recommendation as "AI-generated" reduces — but does not eliminate — organizational liability. Disclosure is a necessary component of explainability (Floridi et al.) and transparency, but it does not transfer full responsibility to the user. Organizations that deploy AI recommendation systems in financial contexts remain subject to fiduciary and regulatory obligations regardless of disclosure labels.
+> ❌ **D is incorrect.** Labeling a recommendation as "AI-generated" reduces, but does not eliminate, organizational liability. Disclosure is a necessary component of explainability (Floridi et al.) and transparency, but it does not transfer full responsibility to the user. Organizations that deploy AI recommendation systems in financial contexts remain subject to fiduciary and regulatory obligations regardless of disclosure labels.
 
 ---
 
-**Question 5.** The NIST AI RMF identifies seven characteristics of trustworthy AI. A team is deploying an automated workflow that generates and sends personalized outreach emails to prospective clients. Which combination of trustworthy AI characteristics is most critical to address in this deployment, and why?
+**Question 5.** The NIST AI RMF identifies seven characteristics of trustworthy AI. A team is deploying an automated workflow that selects prospective clients, generates personalized outreach emails, and sends them on the organization's behalf. It handles personal contact data. Which combination of characteristics most directly addresses fair recipient selection, personal-data use, and responsibility for the messages, and why?
 
-A. Reliable and Explainable — because the emails must be sent consistently without downtime and the system must be able to explain why each email was generated.
+A. Valid and reliable; explainable and interpretable — because the workflow should generate and send emails consistently as intended. People should understand how it works and what its outputs mean in context.
 
-B. Accountable, Privacy-Enhanced, and Fair — because the system makes autonomous decisions about which individuals to contact (raising fairness concerns), handles personal contact data (raising privacy concerns), and takes real-world actions on behalf of the organization (requiring clear accountability for those communications).
+B. Accountable and transparent; privacy-enhanced; fair with harmful bias managed — because the organization remains responsible for emails sent on its behalf. Using personal contact data raises privacy concerns, and recipient selection could unfairly exclude or over-target particular groups.
 
-C. Safe and Interpretable — because automated email sending could cause system crashes and the email content must be readable by recipients.
+C. Safe; explainable and interpretable — because the workflow should avoid causing harm through its emails. People should understand how it works and what its outputs mean in context.
 
-D. Secure and Reliable — because the email delivery infrastructure must be protected from unauthorized access and must operate without failure.
+D. Secure and resilient; valid and reliable — because the workflow should prevent unauthorized access and recover from disruptions. It should generate and send emails consistently as intended.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** An automated outreach system raises a specific and interrelated set of trustworthy AI concerns. Fairness: if the system selects which individuals to contact based on ML-driven scoring, the selection algorithm may reflect demographic biases that systematically exclude or over-target specific populations. Privacy: the system processes personal contact information — in many jurisdictions this triggers GDPR, CCPA, or similar data protection obligations. Accountability: every email sent by the agent is an organizational communication — if the content is misleading, incorrect, or inappropriate, the organization is accountable for it, not the AI. These three characteristics are most directly implicated by this specific deployment profile.
+> ✅ **B is correct.** Its three characteristic groups address the concerns named in the question:
 >
-> ❌ **A is incorrect** as the best answer. Reliability (uptime) and explainability are both relevant in any AI deployment, but they are not the most precisely critical characteristics for this scenario. Explainability in the NIST sense goes beyond being able to generate email content — it includes accounting for why specific recipients were selected and why specific messages were composed, which connects to the fairness and accountability concerns in option B.
+> - **Fairness:** Recipient selection could unfairly exclude or over-target particular groups. If the workflow uses machine-learning scores, those scores may reflect demographic biases.
 >
-> ❌ **C is incorrect.** "Safe" in the NIST AI RMF refers to preventing unintended harm to people, not to system crashes — though reliability concerns overlap. "Interpretable" in NIST refers to the ability to understand how a model arrived at its outputs, not simply to whether the email text is readable. More importantly, this pair does not address the most salient concerns raised by autonomous outreach: privacy and fairness.
+> - **Privacy:** The workflow processes personal contact data. Data-protection laws such as the EU's General Data Protection Regulation (GDPR) or California Consumer Privacy Act (CCPA) may apply, depending on the organization and its activities.
 >
-> ❌ **D is incorrect** as the best answer. Security (protecting the system from unauthorized access) and reliability (consistent operation) are baseline infrastructure concerns for all deployed systems, not characteristics that are specifically elevated by the autonomous outreach use case. The characteristics that are specifically heightened by this application — personal data handling, autonomous contact decisions, organizational accountability for communications — are privacy, fairness, and accountability.
+> - **Accountability and transparency:** The organization, not the AI, remains accountable for misleading, incorrect, or inappropriate emails sent on its behalf. Information about recipient selection and sent messages supports transparency and review.
+>
+> The other characteristics still matter. A, C, and D do not address all three stated concerns as directly as B.
+>
+> ❌ **A is not the best answer.** Validity and reliability concern whether the workflow fulfills its intended purpose and performs consistently, not just whether it stays online. Explainability and interpretability help people understand how it selects recipients and generates messages, and what its outputs mean in context.
+>
+> That understanding can support fairness and accountability checks. But it does not by itself ensure fair selection, protect personal data, or establish responsibility for messages. B addresses these three concerns more directly.
+>
+> ❌ **C is not the best answer.** Safety includes preventing harm caused by the workflow's emails. Explainability helps people understand how the workflow works. Interpretability concerns what its outputs mean in context, not simply whether the emails are easy to read.
+>
+> These characteristics can help the team assess risks, but they do not replace attention to fair recipient selection, personal-data use, and responsibility for messages. B addresses those three concerns more directly.
+>
+> ❌ **D is not the best answer.** Security helps prevent unauthorized access, while resilience helps the workflow recover from disruptions. Validity and reliability concern whether it fulfills its intended purpose and performs consistently.
+>
+> These characteristics are important, including for protecting contact data. But a secure, reliable workflow could still use that data inappropriately or select recipients unfairly. These characteristics also do not establish who is responsible for its messages. B addresses those concerns more directly.
 
 ---
 

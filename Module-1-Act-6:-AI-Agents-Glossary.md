@@ -1,5 +1,7 @@
 
-## Building a common glossary or terms
+## Building a common glossary of terms
+
+Use the readings to complete the Definition column. Then explain each term in your own words and give one example. If a term has not appeared in your readings yet, mark it to revisit.
 
 | Term     | Definition  &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; | In my own words &emsp; &emsp; &emsp; &emsp; | One example &emsp; &emsp; &emsp; &emsp; &emsp;  |
 | :--      | :--                      | :--                            |  :--       |
