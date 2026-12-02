@@ -509,7 +509,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
      
 4. A chain-of-thought (CoT) trace lets us review the reasoning a model presents. That reasoning may not accurately explain how the model reached its answer. Would a CoT agent deployed in a healthcare setting satisfy Article 13's requirements? What limitations of CoT (from Chapter 1\) create compliance risks?  
      
-5. The EU AI Act defines "operators" as organizations that deploy AI systems. How does the "sufficiently transparent" requirement change the information that a developer must provide to a deploying organization as part of system documentation?
+5. The EU AI Act uses "operator" as a broad term that includes both providers and deployers. For a high-risk AI system, how does Article 13's "sufficiently transparent" requirement shape the information its provider must give the deployer in the instructions for use?
 
 ---
 
