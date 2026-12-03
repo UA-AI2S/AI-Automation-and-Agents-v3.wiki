@@ -606,10 +606,10 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 **Question 4\.** A developer needs to build an agent to solve a complex multi-step planning problem. Early wrong decisions are very costly to recover from, and the agent must explore multiple solution paths before committing. Which reasoning paradigm is most appropriate?
 
-- A. Chain-of-Thought — sufficient for complex multi-step reasoning without external tools  
-- B. ReAct — the Thought/Action/Observation cycle handles multi-step planning efficiently  
+- A. Chain-of-Thought — its step-by-step reasoning is sufficient for this task because it can connect the planning decisions without calling external tools  
+- B. ReAct — its Thought/Action/Observation cycle supports efficient multi-step planning, so responding to tool results is enough to explore alternatives before committing  
 - C. Tree of Thoughts — supports branching exploration of multiple paths with backtracking, suited for problems with large state spaces and costly early commitment  
-- D. LATS — always the correct choice for any planning problem regardless of cost constraints
+- D. LATS — its combination of tree search and tool use avoids the extra model calls needed to compare alternative paths, keeping planning costs low
 
 ---
 
@@ -666,9 +666,9 @@ Tree of Thoughts is designed for problems with large state spaces, multiple poss
 
 *Feedback for incorrect choices:*
 
-- **A (CoT):** CoT produces a single linear reasoning chain and cannot explore multiple paths or backtrack. It is well-suited for well-defined problems where step-by-step reasoning is sufficient, not for planning problems with many possible paths.  
-- **B (ReAct):** ReAct's Thought/Action/Observation cycle is also linear — it commits to one path and cannot backtrack from dead ends. The lesson explicitly identifies this as the fundamental limitation that ToT was designed to address.  
-- **D (LATS always best):** LATS is the most powerful paradigm but incurs the highest computational cost. The lesson explicitly states that LATS is justified only when cost and latency are not primary constraints. Defaulting to LATS for every planning problem is poor architectural practice.
+- **A (CoT):** Basic CoT produces one reasoning chain at a time. It can help with multi-step problems, but a chain alone does not provide a structured search across alternative paths. This task calls for comparing alternatives before committing; the ability to reason without external tools does not meet that requirement by itself.  
+- **B (ReAct):** ReAct can revise its plan after tool results and recover from some errors. Its basic Thought/Action/Observation loop follows a sequence of steps; it does not by itself organize alternative paths into a search tree. ToT adds explicit evaluation and backtracking to explore alternatives before committing.  
+- **D (LATS cost):** LATS still requires model calls to generate and evaluate alternative paths; tool results do not remove that work. Its tree search can add computational cost and latency. It may be useful when those costs are justified by the task, but it is not automatically the best choice for every planning problem.
 
 ---
 
