@@ -590,7 +590,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 - A. CoT improves performance on all models proportionally — larger models benefit slightly more than smaller ones  
 - B. CoT degrades performance on small models and should only be used with models above approximately 100 billion parameters  
-- C. CoT produces a qualitative performance jump only above a scale threshold; below that threshold, adding reasoning steps provides no benefit or may hurt performance  
+- C. The reported CoT gains emerged mainly at larger model scales; a team should compare CoT with standard prompting on its intended task  
 - D. CoT is only emergent in transformer architectures; recurrent neural networks do not exhibit this property
 
 ---
@@ -638,12 +638,12 @@ Chain-of-thought prompting adds intermediate reasoning steps to few-shot exempla
 
 **Question 2 — Correct Answer: C**
 
-Wei et al. report that CoT benefit is absent in smaller models and appears only above a scale threshold, representing a qualitative capability transition rather than a continuous improvement.
+Wei et al. described CoT as an emergent capability because strong gains appeared at larger model scales in their experiments. Smaller models sometimes produced illogical reasoning steps and performed worse than with standard prompting. The results varied by model and task, so they do not establish one size cutoff for every CoT application.
 
 *Feedback for incorrect choices:*
 
-- **A (Proportional improvement):** The paper's key finding is that CoT improvement is *not* proportional — it is absent below a certain scale. A team selecting a model for CoT must verify that the chosen model is above the threshold where emergence occurs.  
-- **B (100 billion parameter threshold):** While Wei et al. identify a scale threshold, stating a precise cutoff of 100B parameters oversimplifies the finding. The threshold varies by task type. More importantly, the key implication is qualitative (present vs. absent), not a linear relationship.  
+- **A (Proportional improvement):** The paper did not find that every model benefited in proportion to its size. Some smaller models performed worse with CoT, while larger models showed substantial gains on several tasks. A team should check whether CoT helps its chosen model on its intended task.  
+- **B (100 billion parameter threshold):** Wei et al. discussed gains around the 100-billion-parameter scale, but their results varied by model and task. That finding does not establish a rule that CoT should only be used above that size. Teams should evaluate CoT on their intended use case.  
 - **D (Architecture type):** Wei et al.'s emergent CoT finding is specific to large-scale models; the paper does not make cross-architecture comparisons involving RNNs. This is outside the scope of the assigned reading.
 
 ---
