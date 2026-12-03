@@ -739,12 +739,12 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 
 **Question 1 — Correct Answer: B**
 
-Tool descriptions embedded within `BaseTool` objects serve as the primary signal for tool selection at inference time. The agent's reasoning step generates a Thought that includes intent, and the LLM selects the tool whose description best matches that intent.
+Tool descriptions in `BaseTool` objects are a primary signal for tool selection at inference time. During a reasoning step, the model uses these descriptions alongside the task, instructions and available tool results to decide which tool to call.
 
 *Feedback for incorrect choices:*
 
 - **A (Lookup table):** There is no intent-to-tool lookup table in `create_agent`. Tool selection is driven by the LLM's inference over tool descriptions at each reasoning step — it is a language understanding problem, not a rule-based lookup.  
-- **C (System prompt enumerates tools):** The system prompt provides persistent behavioral instructions such as role definition and output format constraints. While it may reference tools, it is not the mechanism for tool selection. Tool descriptions embedded in `BaseTool` objects are what the agent uses to select tools during reasoning.  
+- **C (System prompt enumerates tools):** The system prompt provides behavioral instructions, including the agent's role and output format constraints, and can guide tool use. The available tools are supplied through `tools`; the system prompt does not automatically list them or set their calling order. The model uses the tool descriptions and current context to choose a tool.  
 - **D (response\_format specifies tool):** `response_format` constrains the structure of the agent's *final* output. It does not determine which tools are called during the intermediate reasoning steps.
 
 ---
