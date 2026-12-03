@@ -638,13 +638,13 @@ Chain-of-thought prompting adds intermediate reasoning steps to few-shot exempla
 
 **Question 2 — Correct Answer: C**
 
-Wei et al. described CoT as an emergent capability because strong gains appeared at larger model scales in their experiments. Smaller models sometimes produced illogical reasoning steps and performed worse than with standard prompting. The results varied by model and task, so they do not establish one size cutoff for every CoT application.
+Unclear argument specifications can lead the model to invent unsupported values or produce an invalid query. For example, it may use SQL syntax or a clause that the database does not support. The tool or database may reject an invalid query. An invented value can also pass input checks and still be wrong. Missing return-format information creates a separate risk: the agent may misinterpret the result.
 
 *Feedback for incorrect choices:*
 
-- **A (Proportional improvement):** The paper did not find that every model benefited in proportion to its size. Some smaller models performed worse with CoT, while larger models showed substantial gains on several tasks. A team should check whether CoT helps its chosen model on its intended task.  
-- **B (100 billion parameter threshold):** Wei et al. discussed gains around the 100-billion-parameter scale, but their results varied by model and task. That finding does not establish a rule that CoT should only be used above that size. Teams should evaluate CoT on their intended use case.  
-- **D (Architecture type):** Wei et al.'s emergent CoT finding is specific to large-scale models; the paper does not make cross-architecture comparisons involving RNNs. This is outside the scope of the assigned reading.
+- **A (Agent refuses to call tool):** An incomplete description does not guarantee refusal. The agent may still attempt a query using the information available, leaving it to fill in the missing details. That creates a risk of invented or invalid inputs.  
+- **B (Wrong tool selected):** Unclear descriptions of what a tool does or when to use it can lead to tool-selection errors. Here, the tool's database-query purpose is given, while the missing SQL dialect and length limits concern its inputs. C addresses those omissions more directly.  
+- **D (Factory error at initialization):** SQL dialect, length limits and return format describe how to use this tool. Leaving them out does not by itself mean a required `create_agent` field is missing. Invalid tool definitions can cause setup errors, but that is a different issue.
 
 ---
 
@@ -703,7 +703,7 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 
 - A. The agent will refuse to call the tool because the description is incomplete  
 - B. The agent will select the wrong tool because the description is ambiguous  
-- C. The agent may hallucinate argument values (e.g., invalid SQL syntax or unsupported clauses) because argument ambiguity produces fabricated inputs  
+- C. The agent may hallucinate argument values or generate invalid SQL, such as queries with incorrect syntax or unsupported clauses  
 - D. The `create_agent` factory will throw an error at initialization because required fields are missing
 
 ---
