@@ -632,7 +632,7 @@ Chain-of-thought prompting adds intermediate reasoning steps to few-shot exempla
 
 - **A (Fine-tuning):** CoT is a prompting technique applied at inference time — it requires no fine-tuning and does not modify model weights. Fine-tuning is a separate training procedure.  
 - **C (Context window architecture):** CoT does not modify the model's architecture or context window size. It uses the existing context window to inject reasoning steps as text.  
-- **D (Retrieved documents):** Replacing parametric knowledge with retrieved documents describes Retrieval-Augmented Generation (RAG) or ReAct, not CoT. CoT operates entirely within the model's internal parametric knowledge.
+- **D (Retrieved documents):** CoT prompting adds intermediate reasoning steps; it does not itself retrieve documents. Retrieval-Augmented Generation (RAG) adds retrieved information to the model's context rather than replacing its learned (parametric) knowledge. ReAct can retrieve information through tools. A model using CoT can also reason over information supplied in the prompt.
 
 ---
 
