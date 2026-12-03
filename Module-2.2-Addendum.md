@@ -656,7 +656,7 @@ In the ReAct loop, the Observation phase feeds the output of a tool call back in
 
 - **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observation phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observation phase receives the result.  
 - **C (Final answer):** During a Thought step, the model may decide it has enough information to answer. Producing the Final Answer then ends the ReAct loop. The Observation phase supplies a tool result; it does not produce the model's final answer.  
-- **D (System prompt update):** The system prompt is a fixed input set before the ReAct loop begins. It is not updated dynamically during the loop. Observations are appended to the running conversation context, not to the system prompt.
+- **D (System prompt update):** With a fixed system prompt, the wording is set before the ReAct loop begins and stays the same during the loop. Observations are appended to the running conversation context, not to the system prompt.
 
 ---
 
