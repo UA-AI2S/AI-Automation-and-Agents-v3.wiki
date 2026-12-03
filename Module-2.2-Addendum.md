@@ -699,7 +699,7 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 
 ---
 
-**Question 2\.** A developer builds a tool that accepts a database query as a plain text string but does not specify the expected SQL dialect, maximum query length, or what the return format looks like. According to the Chapter 2 lesson, what is the most likely failure mode?
+**Question 2\.** A developer builds a tool that accepts a database query as a plain text string. The tool description does not specify the expected SQL dialect, maximum query length, or return format. According to the Chapter 2 lesson, what is the most likely failure mode?
 
 - A. The agent will refuse to call the tool because the description is incomplete  
 - B. The agent will select the wrong tool because the description is ambiguous  
