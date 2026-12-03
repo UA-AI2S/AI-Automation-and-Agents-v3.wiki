@@ -604,7 +604,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-**Question 4\.** A developer needs to build an agent that must solve a complex multi-step planning problem where early wrong decisions are very costly to recover from, and where multiple solution paths must be explored before committing. Which reasoning paradigm is most appropriate?
+**Question 4\.** A developer needs to build an agent to solve a complex multi-step planning problem. Early wrong decisions are very costly to recover from, and the agent must explore multiple solution paths before committing. Which reasoning paradigm is most appropriate?
 
 - A. Chain-of-Thought — sufficient for complex multi-step reasoning without external tools  
 - B. ReAct — the Thought/Action/Observation cycle handles multi-step planning efficiently  
