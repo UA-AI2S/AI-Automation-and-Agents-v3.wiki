@@ -638,25 +638,25 @@ Chain-of-thought prompting adds intermediate reasoning steps to few-shot exempla
 
 **Question 2 — Correct Answer: C**
 
-Unclear argument specifications can lead the model to invent unsupported values or produce an invalid query. For example, it may use SQL syntax or a clause that the database does not support. The tool or database may reject an invalid query. An invented value can also pass input checks and still be wrong. Missing return-format information creates a separate risk: the agent may misinterpret the result.
+Wei et al. described CoT as an emergent capability because strong gains appeared at larger model scales in their experiments. Smaller models sometimes produced illogical reasoning steps and performed worse than with standard prompting. The results varied by model and task, so they do not establish one size cutoff for every CoT application.
 
 *Feedback for incorrect choices:*
 
-- **A (Agent refuses to call tool):** An incomplete description does not guarantee refusal. The agent may still attempt a query using the information available, leaving it to fill in the missing details. That creates a risk of invented or invalid inputs.  
-- **B (Wrong tool selected):** Unclear descriptions of what a tool does or when to use it can lead to tool-selection errors. Here, the tool's database-query purpose is given, while the missing SQL dialect and length limits concern its inputs. C addresses those omissions more directly.  
-- **D (Factory error at initialization):** SQL dialect, length limits and return format describe how to use this tool. Leaving them out does not by itself mean a required `create_agent` field is missing. Invalid tool definitions can cause setup errors, but that is a different issue.
+- **A (Proportional improvement):** The paper did not find that every model benefited in proportion to its size. Some smaller models performed worse with CoT, while larger models showed substantial gains on several tasks. A team should check whether CoT helps its chosen model on its intended task.  
+- **B (100 billion parameter threshold):** Wei et al. discussed gains around the 100-billion-parameter scale, but their results varied by model and task. That finding does not establish a rule that CoT should only be used above that size. Teams should evaluate CoT on their intended use case.  
+- **D (Architecture type):** Wei et al.'s emergent CoT finding is specific to large-scale models; the paper does not make cross-architecture comparisons involving RNNs. This is outside the scope of the assigned reading.
 
 ---
 
 **Question 3 — Correct Answer: B**
 
-Middleware provides hooks: functions that run at selected points in agent execution, such as before or after a model call. For monitoring, these functions can record model and tool activity without changing the agent's instructions. Middleware can also be configured to change prompts, retry calls or limit tool use; monitoring is one use, not its only role.
+In the ReAct loop, the Observation phase feeds the output of a tool call back into the model's context, allowing the model to update its reasoning with real-world information before generating the next Thought.
 
 *Feedback for incorrect choices:*
 
-- **A (Modifies reasoning logic):** The logging code runs through the middleware hooks; it does not need to add logging instructions to the model's prompt. Middleware can change behavior, but that is not required to observe a run.  
-- **C (Replaces system prompt):** Middleware can modify the system prompt when configured to do so. It does not automatically replace it with a logging-aware prompt at the start of each session. Monitoring hooks can record activity without making that change.  
-- **D (Batch execution at loop end):** The agent normally receives tool results during the loop and uses them to choose its next step. Holding every tool call until the loop ends would remove that feedback. Monitoring hooks can record calls and results as they occur; they do not require this batch-execution scheme.
+- **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observation phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observation phase receives the result.  
+- **C (Final answer):** During a Thought step, the model may decide it has enough information to answer. Producing the Final Answer then ends the ReAct loop. The Observation phase supplies a tool result; it does not produce the model's final answer.  
+- **D (System prompt update):** With a fixed system prompt, the wording is set before the ReAct loop begins and stays the same during the loop. Observations are appended to the running conversation context, not to the system prompt.
 
 ---
 
@@ -751,25 +751,25 @@ Tool descriptions in `BaseTool` objects are a primary signal for tool selection 
 
 **Question 2 — Correct Answer: C**
 
-The lesson explicitly states: "Ambiguous argument specifications produce hallucinated values, especially for structured data types." When the tool description does not specify what arguments are valid, the LLM generates plausible-sounding but potentially invalid inputs rather than producing an error.
+Unclear argument specifications can lead the model to invent unsupported values or produce an invalid query. For example, it may use SQL syntax or a clause that the database does not support. The tool or database may reject an invalid query. An invented value can also pass input checks and still be wrong. Missing return-format information creates a separate risk: the agent may misinterpret the result.
 
 *Feedback for incorrect choices:*
 
-- **A (Agent refuses to call tool):** LLMs do not refuse to call tools due to incomplete descriptions — they attempt to call tools based on whatever information is available. The absence of specification leads to fabricated arguments, not to abstention.  
-- **B (Wrong tool selected):** Tool *selection* errors occur when the description poorly captures what the tool does or when. The failure described here results in incorrect *arguments*, not incorrect tool *selection*.  
-- **D (Factory error at initialization):** `create_agent` does not validate tool description completeness at initialization. Missing specifications produce runtime failures or silent incorrect behavior, not initialization errors.
+- **A (Agent refuses to call tool):** An incomplete description does not guarantee refusal. The agent may still attempt a query using the information available, leaving it to fill in the missing details. That creates a risk of invented or invalid inputs.  
+- **B (Wrong tool selected):** Unclear descriptions of what a tool does or when to use it can lead to tool-selection errors. Here, the tool's database-query purpose is given, while the missing SQL dialect and length limits concern its inputs. C addresses those omissions more directly.  
+- **D (Factory error at initialization):** SQL dialect, length limits and return format describe how to use this tool. Leaving them out does not by itself mean a required `create_agent` field is missing. Invalid tool definitions can cause setup errors, but that is a different issue.
 
 ---
 
 **Question 3 — Correct Answer: B**
 
-Middleware intercepts each reasoning step between the agent's logic and the execution environment, enabling logging, tracing, and monitoring without altering the agent's decision-making process.
+Middleware provides hooks: functions that run at selected points in agent execution, such as before or after a model call. For monitoring, these functions can record model and tool activity without changing the agent's instructions. Middleware can also be configured to change prompts, retry calls or limit tool use; monitoring is one use, not its only role.
 
 *Feedback for incorrect choices:*
 
-- **A (Modifies reasoning logic):** This is the defining property middleware does NOT have. Middleware is explicitly described as intercepting steps "without modifying agent logic." Any instrumentation that modifies agent reasoning would be an architectural change, not middleware.  
-- **C (Replaces system prompt):** The system prompt is a fixed behavioral specification set at initialization. Middleware does not modify it. These are two independent architectural components — system prompt specifies behavior, middleware observes it.  
-- **D (Batch execution at loop end):** Middleware does not buffer tool calls. Each tool call is executed in real time as the ReAct loop iterates. Batching tool calls would fundamentally change the loop's reasoning behavior, which is the opposite of what middleware is designed to do.
+- **A (Modifies reasoning logic):** The logging code runs through the middleware hooks; it does not need to add logging instructions to the model's prompt. Middleware can change behavior, but that is not required to observe a run.  
+- **C (Replaces system prompt):** Middleware can modify the system prompt when configured to do so. It does not automatically replace it with a logging-aware prompt at the start of each session. Monitoring hooks can record activity without making that change.  
+- **D (Batch execution at loop end):** The agent normally receives tool results during the loop and uses them to choose its next step. Holding every tool call until the loop ends would remove that feedback. Monitoring hooks can record calls and results as they occur; they do not require this batch-execution scheme.
 
 ---
 
