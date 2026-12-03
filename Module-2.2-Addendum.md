@@ -650,13 +650,13 @@ Unclear argument specifications can lead the model to invent unsupported values 
 
 **Question 3 — Correct Answer: B**
 
-In the ReAct loop, the Observation phase feeds the output of a tool call back into the model's context, allowing the model to update its reasoning with real-world information before generating the next Thought.
+Middleware provides hooks: functions that run at selected points in agent execution, such as before or after a model call. For monitoring, these functions can record model and tool activity without changing the agent's instructions. Middleware can also be configured to change prompts, retry calls or limit tool use; monitoring is one use, not its only role.
 
 *Feedback for incorrect choices:*
 
-- **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observation phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observation phase receives the result.  
-- **C (Final answer):** During a Thought step, the model may decide it has enough information to answer. Producing the Final Answer then ends the ReAct loop. The Observation phase supplies a tool result; it does not produce the model's final answer.  
-- **D (System prompt update):** With a fixed system prompt, the wording is set before the ReAct loop begins and stays the same during the loop. Observations are appended to the running conversation context, not to the system prompt.
+- **A (Modifies reasoning logic):** The logging code runs through the middleware hooks; it does not need to add logging instructions to the model's prompt. Middleware can change behavior, but that is not required to observe a run.  
+- **C (Replaces system prompt):** Middleware can modify the system prompt when configured to do so. It does not automatically replace it with a logging-aware prompt at the start of each session. Monitoring hooks can record activity without making that change.  
+- **D (Batch execution at loop end):** The agent normally receives tool results during the loop and uses them to choose its next step. Holding every tool call until the loop ends would remove that feedback. Monitoring hooks can record calls and results as they occur; they do not require this batch-execution scheme.
 
 ---
 
@@ -711,7 +711,7 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 **Question 3\.** The `middleware` parameter in `create_agent` is described as enabling "observability, tracing, and logging." Which statement best characterizes how middleware achieves this?
 
 - A. Middleware modifies the agent's reasoning logic to insert logging instructions at each step  
-- B. Middleware intercepts each reasoning step without modifying agent behavior, enabling production monitoring  
+- B. Middleware runs logging functions around model and tool calls, enabling production monitoring without requiring new instructions for the model  
 - C. Middleware replaces the system prompt with a logging-aware version at the start of each session  
 - D. Middleware buffers all tool calls and executes them in batch at the end of the reasoning loop
 
