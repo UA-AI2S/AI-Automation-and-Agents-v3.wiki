@@ -674,13 +674,13 @@ Tree of Thoughts is designed for problems with large state spaces, multiple poss
 
 **Question 5 — Correct Answer: B**
 
-LATS integrates: (1) deliberate tree search over reasoning paths from ToT, (2) grounded tool use from ReAct, and (3) a reinforcement learning-inspired self-reflection mechanism that evaluates node quality based on real-world action outcomes.
+LATS combines deliberate tree search over reasoning paths (ToT), grounded tool use (ReAct), and reinforcement learning-inspired self-reflection. The model uses feedback from actions to help evaluate search nodes. After a failed attempt, the model generates a self-reflection about what went wrong and how to improve later attempts.
 
 *Feedback for incorrect choices:*
 
 - **A (CoT \+ RAG \+ fine-tuning):** This conflates LATS with retrieval-augmented generation and training techniques. LATS builds on ToT and ReAct architecturally; it does not require fine-tuning, and RAG is a separate retrieval mechanism.  
 - **C (Retrieval methods):** Sparse retrieval, dense retrieval, and re-ranking are components of RAG pipeline design (Module 3), not of LATS. LATS is a reasoning architecture, not a retrieval architecture.  
-- **D (Prompt engineering dimensions):** System prompt engineering, tool description design, and output format constraints are the four dimensions of prompt engineering for behavioral control covered in Chapter 4\. They are orthogonal to the LATS framework.
+- **D (Prompt engineering dimensions):** System prompt engineering, tool description design, and output format constraints are three of the four dimensions of behavioral control covered in Chapter 4. The list leaves out few-shot CoT scaffolds. These describe how prompts guide agent behavior; they are not the three elements that LATS combines.
 
 ---
 
