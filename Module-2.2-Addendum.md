@@ -534,7 +534,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 2. The NIST AI RMF is a voluntary framework, while the EU AI Act is binding regulation for EU-market deployments. In what ways do the two frameworks complement each other? Where do they potentially diverge?  
      
-3. The safety/risk dimension of the six-dimension trade-off model asks practitioners to assess AI risk before selecting an architecture. How does the NIST AI RMF's "Map" function operationalize this assessment? What specific risk categories does it identify that are relevant to reasoning architecture selection?
+3. The safety/risk dimension of the six-dimension trade-off model asks practitioners to assess AI risk before selecting an architecture. How does the NIST AI RMF's "Map" function help teams carry out this assessment? Which specific types of risk discussed in the Map section are relevant to choosing a reasoning architecture?
 
 ---
 
