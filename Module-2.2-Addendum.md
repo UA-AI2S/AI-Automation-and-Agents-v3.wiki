@@ -720,7 +720,7 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 **Question 4\.** A production agent's tool set includes a web search tool, a Python REPL, and an email tool. A user asks: "Search for the current price of AAPL stock and email it to my manager." Which statement best describes the professional standard for specifying the email tool in this context?
 
 - A. The email tool description needs only to specify the recipient format; the agent will infer the subject line and body content  
-- B. The email tool should explicitly state when it is NOT appropriate to send an email (e.g., when the retrieved data is unverified or the user has not confirmed the content), in addition to its required arguments and output format  
+- B. The email tool description should specify required arguments, output format and when not to send, including when retrieved data is unverified or the user has not confirmed the content  
 - C. The email tool description is unnecessary because the agent's reasoning capability is sufficient to determine how to use any communication tool  
 - D. The system prompt alone is sufficient to constrain email sending behavior; individual tool descriptions should focus only on technical specifications
 
@@ -775,13 +775,13 @@ Middleware provides hooks: functions that run at selected points in agent execut
 
 **Question 4 — Correct Answer: B**
 
-Professional tool description design requires specifying when a tool should NOT be used — in this case, preventing the agent from sending an email with unverified data or without user confirmation. This negative specification, alongside required argument descriptions and output format, represents the standard described in the lesson.
+The lesson requires negative specification: stating when a tool should not be used. Here, the description should tell the agent not to send unverified data or content the user has not confirmed. These restrictions belong alongside the required arguments and output format. The description guides the agent; it does not by itself enforce those restrictions.
 
 *Feedback for incorrect choices:*
 
-- **A (Agent infers body content):** Allowing the agent to infer email subject and body without specification introduces unpredictable behavior. Unspecified outputs become agent-generated content, which may be incorrect or inappropriate.  
-- **C (Tool description unnecessary):** This option directly contradicts the chapter's core argument. Tool descriptions are the contract between agent and tool; they are not optional. The lesson explicitly states that "undocumented errors produce agents that silently misinterpret failure states."  
-- **D (System prompt alone sufficient):** While the system prompt can establish high-level behavioral constraints, it cannot substitute for tool-level specifications. A general instruction in the system prompt is less precise than tool-level negative specification of appropriate use conditions.
+- **A (Recipient format only):** The subject and body are inputs to the email tool, even when the agent drafts them. Specifying only the recipient format leaves their requirements and the sending conditions unclear, increasing the risk of incorrect or inappropriate messages.  
+- **C (Tool description unnecessary):** Tool descriptions give the agent details about the tool's function, appropriate uses, required arguments, output format and possible errors. Reasoning ability does not replace that information. Without error guidance, the agent may mistake an error response for valid task data.  
+- **D (System prompt alone sufficient):** The system prompt can set rules for the whole agent, including email restrictions. The email tool description still needs its own use conditions, required arguments and output format so the agent can apply those rules when calling it.
 
 ---
 
