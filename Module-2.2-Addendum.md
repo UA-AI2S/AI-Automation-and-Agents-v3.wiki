@@ -846,10 +846,10 @@ Which failure class does Thought 6 represent?
 
 ---
 
-**Question 5\.** Which statement correctly characterizes the primary professional value of reasoning trace analysis?
+**Question 5\.** What is the main professional value of reasoning trace analysis as taught in Chapter 3?
 
 - A. Traces allow developers to measure agent token consumption and optimize inference costs  
-- B. Traces serve as the primary diagnostic artifact for identifying the specific failure class and pipeline component responsible when an agent produces incorrect output, enabling targeted remediation  
+- B. Traces help locate and classify failures in the pipeline, investigate causes and choose a targeted change to test  
 - C. Traces provide a complete audit log for regulatory compliance with the EU AI Act's Article 13 interpretability requirements  
 - D. Traces allow end users to verify that the agent did not access unauthorized data sources during task execution
 
@@ -907,12 +907,12 @@ The repeated searches, similar observations and incomplete answer point to a loo
 
 **Question 5 — Correct Answer: B**
 
-The primary professional value of trace analysis is diagnostic: it is the method by which practitioners identify *which* failure class occurred, *where* in the pipeline it occurred, and *what* targeted change would fix it. This is the core competency Chapter 3 develops.
+Trace analysis helps practitioners identify the failure class and the pipeline component involved. They then use that evidence to investigate possible causes and choose a targeted change to test. This diagnostic process is the core competency developed in Chapter 3.
 
 *Feedback for incorrect choices:*
 
-- **A (Token consumption optimization):** Token consumption is visible in traces but measuring it is not the primary diagnostic purpose. Token optimization is an engineering concern; trace analysis as taught in Chapter 3 is a debugging and quality assurance competency.  
-- **C (EU AI Act compliance):** While reasoning traces can support interpretability requirements under Article 13 of the EU AI Act, this is a secondary application. The primary professional value described in the lesson is diagnostic — understanding and fixing agent failures. Article 13 compliance is covered in depth in Chapter 5\.  
+- **A (Token consumption optimization):** Traces can show token consumption when that information is recorded. This can help developers track and reduce inference costs. Chapter 3 focuses on using traces to diagnose failures and improve agent quality.  
+- **C (EU AI Act compliance):** A reasoning trace can support transparency and auditing, but it does not automatically provide a complete audit log or establish compliance. Article 13 covers transparency and instructions for deployers of high-risk AI systems, including relevant information about logging. Chapter 5 examines Article 13; Chapter 3 focuses on diagnosing failures and identifying changes to test.  
 - **D (User data access verification):** Traces record reasoning steps and tool calls; whether they reveal unauthorized data access depends on what the tools log. Data access security is a system design and auditing concern, not the primary purpose of reasoning trace analysis as introduced in Chapter 3\.
 
 ---
