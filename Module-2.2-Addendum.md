@@ -837,11 +837,11 @@ Which failure class does Thought 6 represent?
 
 ---
 
-**Question 4\.** A developer reviews a trace in which the agent calls the same web search tool four consecutive times with minor variations of the same query, producing similar observations each time, and ultimately submits an incomplete answer. Which failure class is most likely, and what is the most direct fix?
+**Question 4\.** A developer reviews a trace in which the agent calls the same web search tool four times in a row, with small changes to the query. Each call produces similar observations, and the agent ultimately submits an incomplete answer. Which failure class is most likely, and what is a targeted change to test?
 
 - A. Faulty reasoning — the model should be replaced with a larger one capable of better reasoning  
-- B. Observation misinterpretation — the agent misread the search results on all four occasions  
-- C. Loop failure — the agent failed to make progress and did not recognize a stopping condition; the fix is to add a max-iteration limit or improve the agent's self-assessment logic in the Thought steps  
+- B. Observation misinterpretation — the agent misread results from all four calls; clarify how it should interpret them  
+- C. Loop failure — improve self-assessment in the Thought steps and review the max-iteration limit  
 - D. Incorrect tool selection — the agent should have used a different tool from the first step
 
 ---
@@ -895,13 +895,13 @@ The tool returned an explicit error status (403, "Sender not authorized"). Thoug
 
 **Question 4 — Correct Answer: C**
 
-Repeating the same (or near-identical) tool call without making progress and ultimately producing an incomplete answer is the definition of a loop failure. The agent failed to recognize a stopping condition or to update its strategy based on prior observations. Adding a max-iteration limit prevents indefinite loops; improving self-assessment logic addresses the root cause.
+The repeated searches, similar observations and incomplete answer point to a loop failure. Review the stopping conditions and any max-iteration limit already in place. A max-iteration limit caps repetition; it does not by itself produce a complete answer. Better self-assessment in the Thought steps can help the agent recognize a lack of progress and change strategy or stop. The trace does not establish the underlying cause, so these are changes to investigate and test.
 
 *Feedback for incorrect choices:*
 
 - **A (Model replacement):** Model replacement is rarely the most targeted fix for a loop failure. Loop failures often stem from missing stopping conditions or insufficient self-assessment prompting, both of which can be addressed through prompt engineering or system design before resorting to model change.  
-- **B (Observation misinterpretation):** Observation misinterpretation would involve the agent reading the search results incorrectly. In this scenario, the problem is that the agent continues searching without making progress — it is not misinterpreting results but failing to recognize when to stop or change strategy.  
-- **D (Incorrect tool selection from the first step):** If the tool were wrong from the start, the first observation would have been clearly unhelpful. The trace shows the agent making four attempts with the same tool — this suggests the tool is plausibly relevant but the agent is stuck, which is a loop failure rather than an initial selection error.
+- **B (Observation misinterpretation):** Observation misinterpretation means misreading a tool's response. The scenario does not show how the agent interpreted the results from each call. It therefore does not establish B's claim that results were misread on all four occasions. Clarifying how to read the results could help if a misreading were found. Here, the repeated calls and incomplete answer more directly point to a loop failure.  
+- **D (Incorrect tool selection from the first step):** An unsuitable tool can contribute to repeated, unproductive calls. However, the scenario does not state the original task or describe the results closely enough to show that the tool was wrong from the first step. Repetition alone does not establish D's diagnosis. The observed pattern most directly supports investigating why the loop failed to make progress.
 
 ---
 
