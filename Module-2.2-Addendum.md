@@ -726,7 +726,7 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 
 ---
 
-**Question 5\.** `create_agent` replaces the legacy `AgentExecutor` class with a LangGraph-backed execution graph. What specific capability does this architectural change provide that `AgentExecutor` did not offer?
+**Question 5\.** `create_agent` replaces the legacy `AgentExecutor` class with a LangGraph-backed execution graph. Which statement best describes the architectural advantage of this change?
 
 - A. Support for more than three tools in the agent's tool registry  
 - B. The ability to use OpenAI models as the agent backbone  
@@ -787,11 +787,11 @@ The lesson requires negative specification: stating when a tool should not be us
 
 **Question 5 — Correct Answer: C**
 
-The LangGraph-backed execution graph provides state management, checkpointing (saving execution state for resumption), streaming (emitting intermediate outputs in real time), and compatibility with multi-agent orchestration — capabilities that the legacy `AgentExecutor` lacked.
+`create_agent` uses LangGraph to manage state, loop control and tool dispatch. LangGraph supports checkpointing: saving state so a run can resume. It also supports streaming (showing intermediate output as it arrives) and multi-agent orchestration (coordinating multiple agents). `AgentExecutor` already supported streaming; the change is using LangGraph to manage the agent's workflow. These capabilities require the appropriate configuration or execution method.
 
 *Feedback for incorrect choices:*
 
-- **A (More than three tools):** `AgentExecutor` also supported multiple tools — this is not the distinguishing capability. The `create_agent` tool registry can hold as many tools as needed in both architectures.  
+- **A (More than three tools):** `AgentExecutor` already supported a tool registry with more than three tools. That capability does not distinguish the LangGraph-backed architecture.  
 - **B (OpenAI model support):** `AgentExecutor` also supported OpenAI models as backends. LLM backbone compatibility is not the architectural change introduced by `create_agent`'s LangGraph integration.  
 - **D (No system prompt required):** The ability to run without a system prompt is not specific to the LangGraph transition. Both `AgentExecutor` and `create_agent` support optional system prompts. The architectural advantage of LangGraph is stateful execution and orchestration compatibility.
 
