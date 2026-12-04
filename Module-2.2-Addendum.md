@@ -941,11 +941,11 @@ Trace analysis helps practitioners identify the failure class and the pipeline c
 
 ---
 
-**Question 3\.** Which of the four behavioral control dimensions is most directly responsible for ensuring that an agent uses a specific reasoning pattern — for example, always retrieving evidence before forming a conclusion?
+**Question 3\.** Which of the four behavioral control dimensions does Chapter 4 associate with reasoning patterns, such as retrieving evidence before forming a conclusion?
 
 - A. System instructions — specify the reasoning pattern as an explicit behavioral rule  
 - B. Output format constraints — require the output to include an "evidence" field before a "conclusion" field  
-- C. Few-shot chain-of-thought scaffolds — provide example traces demonstrating the desired retrieve-then-reason pattern, which the agent uses as a template for its own reasoning  
+- C. Few-shot chain-of-thought scaffolds — demonstrate the retrieve-then-reason pattern in example traces  
 - D. Tool descriptions — specify that the retrieval tool must be called before the synthesis tool
 
 ---
@@ -996,13 +996,13 @@ Adding a clear instruction can help, but treating it as the whole fix is the pat
 
 **Question 3 — Correct Answer: C**
 
-Few-shot chain-of-thought scaffolds directly specify reasoning *patterns* by providing example traces. When an agent is shown an example trace that retrieves evidence before forming a conclusion, it uses that trace as a template and reproduces the pattern in its own reasoning. The lesson identifies scaffolds as the mechanism for specifying "what patterns of reasoning the agent should follow."
+Few-shot chain-of-thought scaffolds demonstrate reasoning patterns through worked example traces. A trace that retrieves evidence before forming a conclusion gives the model a template to follow. The lesson assigns scaffolds the role of specifying "what patterns of reasoning the agent should follow." The example can guide the agent; its effectiveness still needs to be tested with the intended model and task.
 
 *Feedback for incorrect choices:*
 
-- **A (System instructions):** System instructions can describe a reasoning pattern ("always retrieve evidence before forming conclusions"), but they specify it as a rule rather than demonstrating it. The lesson assigns few-shot CoT scaffolds as the dimension for reasoning pattern specification because they provide the model with a worked example, which is more effective than rule statements alone.  
+- **A (System instructions):** System instructions can state a reasoning rule, such as "always retrieve evidence before forming conclusions." Few-shot CoT scaffolds add a worked example showing how to follow it. Chapter 4 associates that demonstration with reasoning patterns; it does not establish that examples always work better than rules.  
 - **B (Output format constraints):** Requiring an "evidence" field before a "conclusion" field constrains the *output structure*, not the *reasoning process* that produces the output. An agent could still form its conclusion first and then populate the evidence field retroactively.  
-- **D (Tool descriptions):** Tool descriptions specify when and how individual tools should be used. They do not specify the sequence or pattern of reasoning across multiple tools.
+- **D (Tool descriptions):** Tool descriptions specify when and how individual tools should be used. They can include instructions about order, such as calling retrieval before synthesis. This option states that order as a rule; it does not demonstrate the reasoning pattern in a worked trace.
 
 ---
 
