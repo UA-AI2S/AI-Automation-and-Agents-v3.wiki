@@ -1039,7 +1039,7 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 **Question 1\.** The Chapter 5 six-dimension trade-off framework characterizes architectural selection as a "multi-objective optimization problem." What does this mean for a practitioner choosing between ReAct and ToT?
 
 - A. The practitioner should always select the architecture that maximizes accuracy, since accuracy is the primary objective in professional AI deployment  
-- B. The practitioner must evaluate trade-offs across all six dimensions simultaneously — optimizing for one dimension (e.g., accuracy) may require accepting worse performance on another (e.g., cost or interpretability)  
+- B. The practitioner must weigh all six dimensions; higher accuracy may come with greater cost or lower interpretability  
 - C. Multi-objective optimization requires running both architectures in parallel and selecting the one with the better aggregate score  
 - D. The six dimensions are weighted equally, so the architecture that scores highest on average across all six is always the correct choice
 
@@ -1085,13 +1085,13 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 
 **Question 1 — Correct Answer: B**
 
-Multi-objective optimization means that no single dimension dominates all others, and improving performance on one dimension typically requires accepting trade-offs on others. The practitioner must explicitly evaluate all six dimensions and make a context-appropriate choice, not simply optimize for the highest score on the most salient dimension.
+Multi-objective optimization means considering several goals together when making a choice. Here, the practitioner evaluates all six dimensions. Improving one, such as accuracy, may worsen another, such as cost or interpretability. The choice depends on the deployment's priorities and constraints.
 
 *Feedback for incorrect choices:*
 
-- **A (Accuracy always primary):** Accuracy is one of six dimensions in the framework. In some deployment contexts — those with tight latency constraints, regulatory interpretability requirements, or limited computational budgets — accuracy may not be the dominant selection criterion. A framework that always maximizes one dimension is not multi-objective.  
-- **C (Parallel deployment):** The lesson describes the six-dimension framework as a *selection* tool — it guides the choice of architecture before deployment, not a post-hoc comparison. Running both architectures in parallel and selecting the winner is an empirical approach distinct from the framework-based assessment the lesson introduces.  
-- **D (Equal-weight average):** The lesson does not assign equal weights to all six dimensions. The framework is context-sensitive — different deployment contexts make different dimensions dominant. A healthcare deployment heavily weights safety/risk; a real-time consumer product heavily weights latency.
+- **A (Accuracy always primary):** Accuracy is one of the six dimensions, but it is not always the main selection criterion. Tight latency limits, regulatory requirements for interpretability or limited computing budgets may make other dimensions decisive.  
+- **C (Parallel deployment):** The framework guides architecture selection before deployment. Testing ReAct and ToT can provide evidence for that decision, but running them in parallel is not required. A comparison still needs to reflect the deployment's priorities across all six dimensions.  
+- **D (Equal-weight average):** The lesson does not assign equal weights to all six dimensions. Their importance depends on the deployment. For example, a healthcare deployment may prioritize safety/risk, while a real-time consumer product may prioritize latency.
 
 ---
 
