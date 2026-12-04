@@ -1020,13 +1020,13 @@ Few-shot chain-of-thought scaffolds demonstrate reasoning patterns through worke
 
 **Question 5 — Correct Answer: C**
 
-The lesson states: "define behavioral boundaries clearly at design time, test them systematically before deployment, and instrument the agent to detect and log behavioral violations in production." A constraint documentation that identifies the mechanism but does not address testing and monitoring is incomplete from an architectural standpoint.
+The lesson states: "define behavioral boundaries clearly at design time, test them systematically before deployment, and instrument the agent to detect and log behavioral violations in production." Naming a constraint and its mechanism is only the start. The documentation should also explain how the constraint was tested and how violations would be detected and logged.
 
 *Feedback for incorrect choices:*
 
 - **A (Token count):** Token count is an engineering optimization concern, not a test of architectural understanding. Knowing how many tokens the instruction adds does not demonstrate that the student understands how to validate that the constraint works or detect when it fails.  
 - **B (Parameter data type):** Knowing the data type of `system_prompt` is a technical implementation detail. It does not demonstrate understanding of the behavioral control architecture or the principle that behavioral boundaries must be tested and monitored.  
-- **D (response\_format alternative):** Whether the constraint could be implemented differently is a valid design question, but it is secondary to the more fundamental question of whether the implemented constraint has been tested and instrumented.
+- **D (response\_format alternative):** Choosing a suitable mechanism is a valid design question. But `response_format` checks output structure; it does not, by itself, verify the sources the agent uses. C asks how the constraint is tested and how violations are detected.
 
 ---
 
