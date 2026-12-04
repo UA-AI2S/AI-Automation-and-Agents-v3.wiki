@@ -852,13 +852,13 @@ The lesson requires negative specification: stating when a tool should not be us
 
 **Question 1 — Correct Answer: B**
 
-Using a web search tool to perform arithmetic is an incorrect tool selection failure. The web search tool retrieves information from the internet; arithmetic computation should be performed by a Python REPL or calculator tool. The error is at the Act step (wrong tool called), not in the Thought's logical reasoning or in the tool's output.
+Using web search to perform this calculation is an incorrect tool selection, visible at the Act step. Web search retrieves information from the internet; a Python REPL or calculator tool can perform arithmetic. Here, the search returned a page about mathematical methods rather than a computed answer.
 
 *Feedback for incorrect choices:*
 
-- **A (Faulty reasoning):** Faulty reasoning would occur if the Thought step contained an incorrect logical inference — for example, a wrong mathematical formula. If the agent correctly identified that arithmetic was needed but chose the wrong tool to execute it, the root cause is tool selection, not reasoning logic.  
-- **C (Observation misinterpretation):** Observation misinterpretation requires a correct tool call that returns valid data, which the agent then misreads. In this scenario, the web search tool was the wrong tool entirely — retrieving web content about mathematical methods is the expected output of a web search tool; using it for arithmetic is a selection error.  
-- **D (Malformed tool call):** A malformed tool call involves the right tool called with incorrect arguments. This scenario describes the wrong tool being selected, which is distinct from calling the right tool incorrectly.
+- **A (Faulty reasoning):** Faulty reasoning involves an incorrect premise or logical inference, such as using the wrong mathematical formula. An agent can recognize that arithmetic is needed yet choose an unsuitable tool. This scenario shows that tool-selection error; it does not show a faulty formula or calculation in a Thought step.  
+- **C (Observation misinterpretation):** Observation misinterpretation means misreading a tool's response, which can include an error message. Here, the search tool returned a page about mathematical methods. It retrieved information, but the task required a calculation. The scenario identifies an unsuitable tool choice; it does not describe the agent misreading the page.  
+- **D (Malformed tool call):** A malformed tool call contains invalid or incorrectly formatted arguments. This scenario shows an unsuitable tool choice for arithmetic; it gives no evidence that the search query was incorrectly formatted.
 
 ---
 
