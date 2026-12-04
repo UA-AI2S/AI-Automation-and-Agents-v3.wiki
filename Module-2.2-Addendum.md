@@ -926,7 +926,7 @@ Trace analysis helps practitioners identify the failure class and the pipeline c
 **Question 1\.** According to Chapter 4, what is the primary distinction between prompt engineering for chatbots and prompt engineering for agents?
 
 - A. Agent prompt engineering requires knowledge of Python, while chatbot prompt engineering is accessible to non-programmers  
-- B. Agent prompt engineering is a design discipline for specifying behavior across four independently configurable dimensions; chatbot prompting is primarily focused on improving response quality through better phrasing  
+- B. Agent prompt engineering specifies behavior across four independently configurable dimensions; chatbot prompting focuses mainly on improving response quality through better phrasing  
 - C. Agent prompt engineering replaces tool descriptions with system instructions, consolidating behavioral control into a single location  
 - D. Chatbot prompting and agent prompt engineering are equivalent; the lesson uses different terminology for the same underlying practice
 
@@ -972,12 +972,12 @@ Trace analysis helps practitioners identify the failure class and the pipeline c
 
 **Question 1 — Correct Answer: B**
 
-The lesson explicitly frames agent prompt engineering as a four-dimensional design discipline (system instructions, tool descriptions, few-shot scaffolds, output format constraints) rather than a craft of "writing better prompts." Each dimension is independently configurable and contributes independently to agent reliability.
+Chapter 4 treats agent prompt engineering as a design discipline for specifying behavior. Its four dimensions are system instructions, tool descriptions, few-shot CoT scaffolds and output format constraints. Each can be configured separately and can affect reliability, but their effects can interact. For example, system instructions and tool descriptions can give conflicting guidance. These controls need to be tested both separately and together.
 
 *Feedback for incorrect choices:*
 
-- **A (Python requirement):** Technical implementation skill is not the distinction the lesson draws. The lesson contrasts the *scope and purpose* of prompt engineering in agent contexts versus chatbot contexts — not the skill set required to execute it.  
-- **C (Tool descriptions replaced by system instructions):** This directly contradicts the lesson. Tool descriptions remain an independent behavioral control dimension in agent prompt engineering — they are not subsumed by system instructions. Each dimension controls different behavioral aspects.  
+- **A (Python requirement):** The lesson distinguishes the *scope and purpose* of the prompts. It does not define the difference by whether the developer knows Python.  
+- **C (Tool descriptions replaced by system instructions):** Tool descriptions remain one of the four dimensions. They guide when and how the agent uses individual tools. System instructions set the agent's broader role and constraints. Both can influence behavior; one does not replace the other.  
 - **D (Equivalent practices):** The lesson explicitly distinguishes agent prompt engineering from chatbot prompting in terms of scope, purpose, and professional discipline. Treating them as equivalent misses the chapter's central argument.
 
 ---
