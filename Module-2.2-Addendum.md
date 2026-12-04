@@ -821,7 +821,14 @@ The lesson requires negative specification: stating when a tool should not be us
 
 ---
 
-**Question 3\.** An agent is asked to compose and send an email with a summary of retrieved data. The trace shows: Thought 5 correctly identifies the email tool as appropriate; Act 5 calls `email_tool(to="manager", subject="Summary", body=<correctly drafted content>)`; Observation 5 returns: `{"status": "error", "code": 403, "message": "Sender not authorized"}`. Thought 6 states: "Email sent successfully." Which failure class does Thought 6 represent?
+**Question 3\.** An agent is asked to compose and send an email with a summary of retrieved data. The trace shows:
+
+- **Thought 5:** Correctly identifies the email tool as appropriate.
+- **Act 5:** Calls `email_tool(to="manager", subject="Summary", body=<correctly drafted content>)`.
+- **Observation 5:** Returns `{"status": "error", "code": 403, "message": "Sender not authorized"}`.
+- **Thought 6:** States: "Email sent successfully."
+
+Which failure class does Thought 6 represent?
 
 - A. Incorrect tool selection — the email tool was not appropriate for this task  
 - B. Malformed tool call — the arguments to the email tool were incorrectly specified  
@@ -880,9 +887,9 @@ The tool returned an explicit error status (403, "Sender not authorized"). Thoug
 
 *Feedback for incorrect choices:*
 
-- **A (Incorrect tool selection):** The trace shows the agent correctly identified the email tool as appropriate (Thought 5\) and called it with correctly formatted arguments. The tool is the right tool; the problem is not selection.  
-- **B (Malformed tool call):** A malformed tool call would result in an argument-level error (e.g., invalid recipient format, missing required field). The error here is a 403 authorization error — the tool call was well-formed but the agent lacked permission. The fix is not to respecify arguments but to handle authorization errors in the tool description's error documentation.  
-- **D (Faulty reasoning):** Thought 5 shows correct reasoning (correctly identifying the email tool). Thought 6's error is not a logical inference problem — the agent's logic would be sound if the email had actually been sent. The error is factual: misreading the Observation's status field.
+- **A (Incorrect tool selection):** Thought 5 correctly identifies the email tool as appropriate for the task. The problem shown in Thought 6 is how the agent interprets the tool's response, not which tool it selected.  
+- **B (Malformed tool call):** Malformed tool calls have invalid or incorrectly formatted arguments, such as an invalid recipient format or a missing required field. This question asks about Thought 6, not the arguments supplied in Act 5. Observation 5 reports an authorization error: 403, "Sender not authorized". Thought 6 treats that error as success. The tool description should explain the error and how the agent should respond. That guidance can help prevent the misreading; it does not give the agent permission to send the email.  
+- **D (Faulty reasoning):** Thought 5 identifies the appropriate email tool, and the scenario states that the email content was correctly drafted. D describes a problem with the logic used to compose the email. The question asks about Thought 6, which misreads the tool's error response.
 
 ---
 
