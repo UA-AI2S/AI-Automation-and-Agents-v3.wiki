@@ -932,10 +932,10 @@ Trace analysis helps practitioners identify the failure class and the pipeline c
 
 ---
 
-**Question 2\.** A developer discovers that their financial analysis agent occasionally recommends specific investment products, which violates the intended scope of the agent. The developer responds by adding "do not recommend specific investment products" to the system prompt. According to the lesson's architectural principle, what is problematic about this approach?
+**Question 2\.** A developer discovers that their financial analysis agent occasionally recommends specific investment products, which violates the intended scope of the agent. The developer responds by adding "do not recommend specific investment products" to the system prompt. According to the lesson's architectural principle, what is a risk of relying on this change alone?
 
 - A. System prompt modifications require redeployment of the entire agent, making them too costly for behavioral fixes  
-- B. This is a patch — adding isolated constraint sentences accumulates constraints that may interact unpredictably and does not address the root cause in the agent's role specification  
+- B. Adding an isolated constraint is a patch that may conflict with existing instructions or leave the cause unresolved  
 - C. The system prompt cannot override the agent's LLM backbone's tendencies; only fine-tuning can prevent investment recommendations  
 - D. This instruction belongs in the output format constraint dimension, not the system instructions dimension
 
@@ -984,12 +984,12 @@ Chapter 4 treats agent prompt engineering as a design discipline for specifying 
 
 **Question 2 — Correct Answer: B**
 
-Adding isolated constraint sentences to the system prompt is the "patch" approach the lesson warns against. Patches accumulate over time, creating constraints that may interact unpredictably. The architectural approach is to define the agent's role and behavioral boundaries comprehensively at design time.
+Adding a clear instruction can help, but treating it as the whole fix is the patch approach the lesson warns against. As patches accumulate, their instructions can interact unpredictably, and the original problem may remain unresolved. The architectural approach defines the agent's role and behavioral boundaries at design time, tests them systematically and monitors violations in production. For this agent, review those boundaries, investigate the unwanted recommendations and test the correction with the other controls.
 
 *Feedback for incorrect choices:*
 
-- **A (Redeployment cost):** The lesson does not cite redeployment cost as the problem with the patch approach. The problem is *architectural* — accumulated constraints interact unpredictably — not operational cost.  
-- **C (Fine-tuning required):** This overstates the limitation. System prompt instructions do constrain agent behavior effectively when they are part of a coherent behavioral architecture. The lesson's point is that *ad hoc* additions to the system prompt are fragile — not that system prompts cannot control behavior at all.  
+- **A (Redeployment cost):** The lesson's concern is architectural: whether the change fits the agent's role and works with its other controls. It does not identify redeployment cost as the problem.  
+- **C (Fine-tuning required):** System instructions can guide the agent's behavior, so fine-tuning is not the only possible response to this problem. Their effectiveness still needs to be tested. The lesson warns against relying on isolated prompt additions, not against using system instructions as part of a coherent design.  
 - **D (Wrong dimension):** The investment recommendation constraint belongs in the system instructions dimension (role definition and scope constraints). Output format constraints govern response structure, not the content of what the agent may recommend.
 
 ---
