@@ -812,7 +812,7 @@ The lesson requires negative specification: stating when a tool should not be us
 
 ---
 
-**Question 2\.** In a reasoning trace, Observation 3 returns a valid JSON object with a "price" field containing the correct value. Thought 4 states: "The tool returned an error — no price data is available." What failure class does this represent?
+**Question 2\.** In a reasoning trace, Observation 3 returns a valid JSON object with a "price" field containing the correct value. Thought 4 states: "The tool returned an error — no price data is available." Which failure class most specifically describes the mistake in Thought 4?
 
 - A. Malformed tool call — the tool call in Act 3 was incorrectly specified  
 - B. Faulty reasoning — Thought 4 contains an incorrect premise about the state of the world  
@@ -868,8 +868,8 @@ The Observation correctly contains the price data; the failure occurs in the sub
 
 *Feedback for incorrect choices:*
 
-- **A (Malformed tool call):** A malformed tool call error would appear at the Act step — the tool would either fail to execute or return an error. In this trace, the tool executed correctly and returned valid JSON. The error occurs only in Thought 4's interpretation.  
-- **B (Faulty reasoning):** Faulty reasoning involves an incorrect logical inference. Thought 4 does not make a logical error — it makes a factual error about what the Observation contained. The distinction matters for remediation: faulty reasoning suggests a prompt or model issue; observation misinterpretation suggests the tool output format may need clearer documentation.  
+- **A (Malformed tool call):** A malformed tool call has invalid or incorrectly formatted arguments at the Act step. Such a call may fail to execute or return an error. Here, the tool returned the correct price data; the mistake described is Thought 4's claim that no data was returned.  
+- **B (Faulty reasoning):** Thought 4 does contain an incorrect premise, so B describes a broader reasoning problem. C is more specific: Thought 4 misrepresents the price data returned in Observation 3. This points the investigation toward how the agent interprets tool output. Its format or documentation may need clarification; prompt instructions or model behavior may also contribute. The trace does not establish which caused the mistake.  
 - **D (Incorrect tool selection):** Incorrect tool selection would mean the wrong tool was called. The scenario specifies that the tool returned valid price data — it was the right tool, correctly selected and correctly executed. The failure is entirely in the interpretation step.
 
 ---
