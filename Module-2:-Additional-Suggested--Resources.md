@@ -86,7 +86,7 @@ A tool-calling agent can be described by four functional components. The table s
 | **Model (LLM backbone)** | Interprets the request, reasons, and decides which tool to call or when to answer. | The `model` argument: a chat model instance or a provider string such as `"openai:gpt-4o-mini"`. The model must support tool calling. |
 | **Tool registry** | The set of available tools, each with a name, a description and an argument schema that tell the model what it can do. | The `tools` argument: functions decorated with `@tool`, `BaseTool` objects, or tool schemas. The docstring becomes the tool description. |
 | **Tool executor** | Runs the tool the model selected, with the arguments the model generated, and returns the result. | Built in. The agent's tool node executes each tool call and adds the result to the conversation as a `ToolMessage`. |
-| **Memory** | Keeps track of the conversation, tool calls and observations so the model has context at each step. | The agent's **state**, a list of messages, provides short-term memory within a run. Adding a `checkpointer` persists that state across separate invocations (Section 8). |
+| **Memory** | Keeps track of the conversation, tool calls and observations so the model has context at each step. | The agent's **state** includes a `messages` list that provides short-term memory within a run. A `checkpointer` saves that state so later invocations with the same conversation identifier (`thread_id`) can continue the conversation (Section 8.3). |
 
 **Information flow during one task**
 
