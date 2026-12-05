@@ -1045,10 +1045,10 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 
 ---
 
-**Question 2\.** The EU AI Act's Article 13 requires that high-risk AI systems be "sufficiently transparent" to enable operators to understand and interpret the system's outputs. A team is deploying a legal document review agent. Which architectural choice most directly supports Article 13 compliance?
+**Question 2\.** Article 13 of the EU AI Act requires high-risk AI systems to operate transparently enough for deployers to interpret their outputs and use them appropriately. Suppose a legal document review agent is subject to these requirements. Which architectural choice most directly supports this transparency goal?
 
 - A. LATS, because its branching search produces the most accurate results in legal document analysis  
-- B. ReAct, because its linear Thought/Action/Observation trace is more auditable than LATS's branching trace, making it easier for operators to understand and interpret each reasoning step  
+- B. ReAct, because its sequential Thought/Action/Observation trace can be easier to follow than LATS's branching trace  
 - C. CoT, because it produces no tool calls and therefore has no external data sources that would require disclosure  
 - D. Tree of Thoughts, because its evaluation of multiple reasoning paths ensures higher accuracy for legal reasoning tasks
 
@@ -1097,13 +1097,13 @@ Multi-objective optimization means considering several goals together when makin
 
 **Question 2 — Correct Answer: B**
 
-ReAct's linear Thought/Action/Observation trace is more auditable than LATS's branching structure because operators and auditors can follow a single, sequential reasoning chain to understand how each step led to the next. Article 13 requires that operators can understand and interpret the system's outputs — linear traces more readily satisfy this requirement in legal document analysis.
+ReAct's sequential Thought/Action/Observation trace can help reviewers follow the recorded steps, including tool calls and results. LATS's branching trace can require additional review of alternatives and how a path was selected. This makes B the best answer about support for transparency. A readable trace alone does not establish compliance: Article 13 also addresses instructions for use, including capabilities and limitations. Recorded Thoughts may not accurately explain how the model reached its answer.
 
 *Feedback for incorrect choices:*
 
-- **A (LATS for accuracy):** LATS may produce more accurate results, but Article 13 imposes an interpretability constraint that is legally binding for high-risk systems. In a high-risk legal context, a more accurate but less auditable architecture may not satisfy regulatory requirements. The lesson explicitly notes this tension.  
-- **C (CoT for minimal disclosure):** CoT's lack of tool calls is not a compliance advantage — it is a capability limitation. CoT cannot access live documents, current legal databases, or real-time information, making it insufficient for legal document review. Article 13 compliance is about interpretability of reasoning, not minimizing external data use.  
-- **D (ToT for accuracy):** ToT, like LATS, explores branching reasoning paths. Its evaluation of multiple alternatives produces a trace that is harder to audit than ReAct's linear trace, creating the same Article 13 compliance challenge as LATS.
+- **A (LATS for accuracy):** A focuses on accuracy. Even if LATS improves accuracy, deployers still need to interpret its outputs and use them appropriately. Higher accuracy does not remove that transparency requirement.  
+- **C (CoT for minimal disclosure):** A model using CoT can work with documents supplied in its prompt. Those documents can come from external sources even without tool calls. CoT alone does not retrieve current documents or legal data. Avoiding tool calls does not remove Article 13's transparency and information requirements.  
+- **D (ToT for accuracy):** ToT also explores branching reasoning paths. Reviewing alternatives can add work, but a branching structure does not itself make a system noncompliant. D is wrong because it claims assured accuracy rather than explaining support for transparency.
 
 ---
 
