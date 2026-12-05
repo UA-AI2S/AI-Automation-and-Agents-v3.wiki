@@ -102,7 +102,17 @@ Because the model returns tool calls as structured data rather than as text, `cr
 
 ## 6. Building a ReAct Agent with `create_agent`
 
-The example below builds a project-assistant agent with two tools. Notice how much of the specification work is in the tool docstrings: they follow the five-question discipline from the Chapter 2 lesson (what the tool does, when to use it and when not to, its arguments, its output, and its error state).
+The example below builds a project-assistant agent with two tools. Both use fixed sample data: `get_task_status` looks up a sample task, while `search_docs` returns the same passage for every query.
+
+Notice how much of the specification work is in the tool docstrings. Chapter 2's five-question discipline covers:
+
+1. What the tool does.
+2. When to use it and when not to.
+3. Its arguments.
+4. Its output.
+5. Its error states.
+
+The task tool documents `NOT_FOUND` for a missing task. The simplified search example does not demonstrate a failed search. Section 8.2 introduces tool-error handling.
 
 ```python
 # pip install -U langchain langchain-openai
