@@ -1063,11 +1063,11 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 
 ---
 
-**Question 4\.** The NIST AI Risk Management Framework (AI RMF 1.0) defines four core functions: Govern, Map, Measure, and Manage. Which function most directly corresponds to the activity of "selecting a reasoning architecture based on explicit evaluation of risk across the six dimensions"?
+**Question 4\.** Before choosing a reasoning architecture, a team examines the intended deployment and identifies possible harms using the course's six-dimension framework. Which NIST AI Risk Management Framework (AI RMF 1.0) function most directly supports this work?
 
 - A. Govern — establishes the organizational policies under which AI risk decisions are made  
-- B. Map — identifies and classifies AI risks in the context of the specific deployment, which provides the risk evidence that informs architecture selection  
-- C. Measure — quantifies AI risks using defined metrics, producing the data that confirms the selected architecture meets risk thresholds  
+- B. Map — identifies and classifies AI risks in the deployment context to inform architecture selection  
+- C. Measure — evaluates AI risks using methods and metrics to assess whether a proposed architecture meets risk thresholds  
 - D. Manage — implements risk mitigation controls, of which architecture selection is one example
 
 ---
@@ -1121,13 +1121,13 @@ LATS searches across alternative reasoning and action paths. A reviewer may need
 
 **Question 4 — Correct Answer: B**
 
-The NIST AI RMF's "Map" function involves identifying and categorizing AI risks in the specific organizational and deployment context. Selecting an architecture based on explicit risk evaluation across the six dimensions is a mapping activity — it identifies which risks are present, which dimensions are most sensitive, and which architectural choice best addresses the risk profile.
+Map helps a team understand its deployment context and identify risks and potential impacts. The course's six dimensions help structure that assessment. It informs architecture selection alongside work under Govern, Measure and Manage.
 
 *Feedback for incorrect choices:*
 
-- **A (Govern):** Govern establishes organizational policies, accountabilities, and cultures for AI risk management — the institutional framework within which individual decisions like architecture selection are made. It is a prerequisite for the mapping activity but is not the function that corresponds to the specific activity of architecture selection.  
-- **C (Measure):** Measure involves quantifying and analyzing AI risks using defined metrics. This function applies *after* the architecture has been selected and deployed — it evaluates whether the implemented system meets risk thresholds. Architecture selection precedes measurement.  
-- **D (Manage):** Manage implements risk mitigation plans based on measured risks. While architecture selection is a form of risk management, it more precisely fits the Map function's identification and classification activity. Manage typically involves ongoing controls, monitoring, and incident response after deployment.
+- **A (Govern):** Govern provides organizational policies, responsibilities and a culture for managing AI risk. It supports the other functions throughout the AI lifecycle. This question focuses on identifying risks in a particular deployment, which is the role of Map.  
+- **C (Measure):** Measure uses qualitative and quantitative methods to assess AI risks and evaluate whether a system meets risk thresholds. This work can happen before deployment and continue during operation. It can inform architecture selection; the activity described here focuses on identifying risks in context.  
+- **D (Manage):** Manage uses mapped and measured risks to prioritize responses and put risk controls into practice. Choosing an architecture to reduce a risk can be part of that work. Here, the team is establishing the risk context that informs its choice. Manage also covers ongoing monitoring and incident response.
 
 ---
 
