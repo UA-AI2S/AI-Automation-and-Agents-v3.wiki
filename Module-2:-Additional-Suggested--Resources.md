@@ -59,7 +59,9 @@ The main difference is how each paradigm explores solutions.
 * **ReAct** follows one path. The agent thinks, acts, observes the result and continues. It is fast and practical, and it is the default for tool-using agents in production.
 * **Tree of Thoughts** explores several paths. It branches into alternative reasoning steps, scores each branch and pursues the most promising ones, backtracking when a branch fails.
 
-**The trade-off.** ReAct is cheaper and faster, but because it commits to a single path, an early wrong assumption can carry through to the final answer. ToT can recover from wrong turns and weigh alternative strategies, but it may require dozens of model calls for a single problem. LATS extends ToT by grounding each branch in real tool results, at even higher cost.
+**The trade-off.** Basic ReAct avoids the extra work of searching multiple branches. It can revise its plan after tool results, but an early wrong assumption may still carry through to the final answer. ToT evaluates alternative reasoning paths and can backtrack, but it may require dozens of model calls for a single problem.
+
+LATS combines branching search with tool use and self-reflection. It uses both model evaluations and feedback from the environment to guide the search. These steps add work. Actual cost and response time depend on the task, model, number of steps, search settings and tools used.
 
 ---
 
