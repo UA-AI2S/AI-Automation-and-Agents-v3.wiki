@@ -69,11 +69,11 @@ LATS combines branching search with tool use and self-reflection. It uses both m
 
 The BDI architecture is a classic model from agent research that describes an agent's decision-making in terms of three mental states:
 
-* **Beliefs.** What the agent holds to be true about its environment. For an LLM agent, this is its pre-trained knowledge plus everything it has observed during the task.
-* **Desires.** The goals the agent wants to achieve, which usually correspond to the user's request and the objectives in the system prompt.
-* **Intentions.** The plans the agent has committed to, expressed in an LLM agent as the sequence of tool calls it decides to execute.
+* **Beliefs.** Information the agent treats as true about its environment, such as a retrieved record showing that a task is in progress. This information may be incomplete or wrong.
+* **Desires.** Outcomes the agent would like to achieve, such as giving the user an accurate task-status report. The user's request and system prompt can supply objectives, but the agent may have several objectives that cannot all be met.
+* **Intentions.** The specific plans and action sequences the agent commits to carrying out to pursue its objectives. For example, checking the task's current status with a tool before reporting back.
 
-BDI is useful as a lens for analyzing modern agents. In a `create_agent` agent, beliefs correspond to the message history (Section 5), desires to the system prompt and user message, and intentions to the tool calls the model emits.
+BDI is useful as a lens for analyzing modern agents. In `create_agent`, the message history (Section 5) records the conversation, including tool calls and results. Information in that history, the prompt and the model's learned knowledge can inform its beliefs. The user's request and system prompt can supply objectives (desires). Selected tool calls can express steps in a committed plan (intentions). These examples use BDI vocabulary; they do not establish that the agent implements a formal BDI architecture.
 
 ---
 
