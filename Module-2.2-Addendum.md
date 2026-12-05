@@ -1072,11 +1072,18 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 
 ---
 
-**Question 5\.** A team is building an e-commerce product recommendation agent with the following constraints: (a) response time must be under 500ms, (b) accuracy requirements are moderate — imprecise recommendations reduce user satisfaction but carry no safety risk, (c) interpretability is not a regulatory requirement, and (d) the task involves retrieving live inventory data. Applying the six-dimension framework, which architecture is most appropriate?
+**Question 5\.** A team is building an e-commerce product recommendation agent with these requirements:
+
+- Responses must take less than 500 ms.
+- Moderate accuracy is acceptable. In this scenario, imprecise recommendations reduce user satisfaction but create no safety risk.
+- Interpretability is not a regulatory requirement.
+- The agent must retrieve live inventory data.
+
+Using the six-dimension framework, which of these four architectures is the best starting point to evaluate?
 
 - A. LATS — maximizes accuracy and handles complex product relationships better than simpler paradigms  
 - B. Tree of Thoughts — explores multiple recommendation paths to select the best option  
-- C. ReAct — meets the latency constraint, supports live tool use for inventory retrieval, satisfies moderate accuracy requirements at reasonable cost, and requires no regulatory interpretability compliance  
+- C. ReAct — supports live inventory retrieval through tools and avoids the branching search of ToT and LATS  
 - D. Chain-of-Thought — produces the most interpretable traces, which would be useful if the team later needs to explain its recommendations
 
 ---
@@ -1133,13 +1140,13 @@ Map helps a team understand its deployment context and identify risks and potent
 
 **Question 5 — Correct Answer: C**
 
-ReAct satisfies all four stated constraints: (a) its linear loop has lower latency than ToT or LATS; (b) its accuracy is sufficient for moderate-risk recommendation tasks; (c) interpretability is not a regulatory factor in this context; and (d) it supports tool use for live inventory retrieval. The six-dimension framework identifies ReAct as the appropriate choice when cost and latency are binding constraints and accuracy/interpretability requirements are moderate.
+ReAct is the best starting point among these four options because it supports live inventory retrieval without adding a branching search. That makes it a reasonable candidate when latency and cost matter. The scenario accepts moderate accuracy and does not impose a regulatory interpretability requirement. However, ReAct does not guarantee either responses under 500 ms or acceptable recommendation quality. The team would need to measure both with its chosen model, tools and workload.
 
 *Feedback for incorrect choices:*
 
-- **A (LATS):** LATS is ruled out by constraint (a) — its multiple LLM calls per step and branching search structure make it unlikely to meet a 500ms latency requirement. The lesson explicitly notes that LATS is appropriate "when cost and latency constraints permit."  
-- **B (Tree of Thoughts):** ToT also incurs higher computational cost than ReAct due to multi-branch generation and evaluation. The lesson identifies four conditions that justify ToT's cost — none of which apply here: the state space for product recommendations is not exceptionally large, backtracking is not necessary, and computational budget is constrained by latency requirements.  
-- **D (Chain-of-Thought):** CoT does not support tool use — it operates entirely within the model's parametric knowledge. Constraint (d) requires retrieving live inventory data, which CoT cannot perform. Selecting CoT for its interpretability in a context where the team has no current interpretability requirement and tool use is mandatory misapplies the six-dimension framework.
+- **A (LATS):** LATS adds generation and evaluation of search branches, which can increase cost and response time. A possible accuracy benefit does not show that it can meet the 500 ms deadline. The lesson recommends LATS "when cost and latency constraints permit."  
+- **B (Tree of Thoughts):** ToT generates and evaluates alternative reasoning paths, adding computation. The scenario does not establish a large search space or a need for backtracking. It also does not explain how intermediate states could be meaningfully evaluated. The strict latency requirement weighs against adding this search without evidence of a benefit.  
+- **D (Chain-of-Thought):** CoT can reason over inventory data supplied in its prompt, but CoT alone does not retrieve current inventory. Another component would have to supply it. Interpretability may still be useful without a regulatory requirement, but a reasoning trace does not guarantee a faithful explanation or provide the missing retrieval capability.
 
 ---
 
