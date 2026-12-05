@@ -1054,10 +1054,10 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 
 ---
 
-**Question 3\.** The lesson states that a LATS agent in a high-risk domain "may face regulatory scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit." What specific property of the LATS trace creates this auditing challenge?
+**Question 3\.** When reviewing a LATS agent in a high-risk deployment, what can make its trace harder to audit than a ReAct trace?
 
 - A. LATS traces are encrypted by default for security, preventing auditors from reading the reasoning steps  
-- B. LATS generates and evaluates multiple branching reasoning paths with action-observation pairs at each node; auditing requires reviewing all explored branches, not just the final path chosen  
+- B. LATS explores multiple paths with actions and observations; review may include alternatives, their evaluations and why the final path was selected  
 - C. LATS traces are stored in a proprietary format that regulatory agencies cannot currently parse  
 - D. LATS requires more LLM calls, producing a longer trace than ReAct that takes more time to review but is not substantively harder to audit
 
@@ -1109,13 +1109,13 @@ ReAct's sequential Thought/Action/Observation trace can help reviewers follow th
 
 **Question 3 — Correct Answer: B**
 
-LATS generates multiple reasoning branches, with each branch including action-observation pairs at every node. An auditor reviewing a LATS trace must review not only the final selected path but all explored branches to understand why alternative paths were rejected. This is substantively more complex than auditing a single linear ReAct trace.
+LATS searches across alternative reasoning and action paths. A reviewer may need to examine the actions and observations on other paths, the scores used to evaluate them, and why paths were continued or set aside. This can add work beyond following one sequence of steps. The final path alone may not show how the search arrived at its choice.
 
 *Feedback for incorrect choices:*
 
-- **A (Encrypted by default):** LATS traces are not encrypted by default. This is not a documented property of LATS and has no basis in the chapter materials. The auditing challenge is structural — branching complexity — not a security or access issue.  
-- **C (Proprietary format):** LATS traces in LangChain implementations are produced in standard formats. The audit challenge is the quantity and complexity of information to review, not a format incompatibility with regulatory tools.  
-- **D (Longer but not harder):** This option incorrectly characterizes the challenge as purely one of volume. The difficulty is qualitative: branching traces require understanding why each branch was evaluated, what the node-quality heuristics produced at each step, and how the final path was selected from among alternatives.
+- **A (Encrypted by default):** The LATS method does not require traces to be encrypted. Encryption and access controls depend on how a system is implemented. The challenge described here is reviewing branching search, even when the trace is readable.  
+- **C (Proprietary format):** LATS does not require a proprietary trace format. Storage formats depend on the implementation. Even with a readable format, reviewers may need to compare branches and understand how a path was selected.  
+- **D (Longer but not harder):** More LLM calls can increase reading time. Branching also adds decisions to examine: how candidate states were scored by the node-quality heuristics, why some paths were explored further, and how the final path was selected.
 
 ---
 
