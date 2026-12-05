@@ -48,7 +48,7 @@ ReAct (Yao et al., 2023) runs a repeated cycle of three phases:
 After each Observation, the model decides whether it has enough information. If it does, the loop ends and the agent produces its **final answer**. If not, the cycle repeats with a new Thought. In practice, a framework also enforces a maximum number of steps, so an agent that never reaches an answer is stopped rather than looping indefinitely.
 
 > [!TIP]
-> **One loop, three sets of names.** The ReAct paper uses Thought / Action / Observation. Some lessons shorten these to Thought / Act / Observe. In `create_agent`, the same phases appear as an assistant message (Thought), a *tool call* inside that message (Action), and a *tool message* containing the result (Observation). Section 7 shows how to read them.
+> **One loop, three sets of names.** The ReAct paper uses Thought / Action / Observation. Some lessons shorten these to Thought / Act / Observe. In `create_agent`, an assistant message can include a written reasoning step (Thought) and a *tool call* (Action). A *tool message* contains the tool's result (Observation). A tool call may appear without a written Thought. Section 7 shows how to read these messages.
 
 ---
 
