@@ -137,13 +137,17 @@ def get_task_status(task_id: str) -> str:
 
 @tool
 def search_docs(query: str) -> str:
-    """Search the project documentation and return the most relevant passage.
+    """Simulate a search of the project documentation using a fixed sample passage.
 
     Use this tool for questions about procedures, definitions, or policies.
     Do not use it to check the status of a task.
 
     Args:
         query: A short plain-English search phrase (3-10 words).
+
+    Returns:
+        The same one-line sample passage for every query. This example
+        does not search a document collection.
     """
     return "Tasks move from 'In progress' to 'Review' when the owner opens a pull request."
 
