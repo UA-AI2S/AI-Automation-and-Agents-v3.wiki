@@ -14,7 +14,7 @@ coherent. This module builds that model.
 
 We begin by defining what an AI agent is — precisely, not loosely — and distinguishing it from a chatbot, a script,
 or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
-system you will build in this course, from a simple Cowork file-organization task to a multi-agent LangGraph
+system you will build in this course, from a simple OpenWork file-organization task to a multi-agent LangGraph
 workflow. We then survey the full automation landscape — from no-code tools like n8n to orchestration
 frameworks like LangChain and CrewAI — so that you can see the whole map before we begin exploring
 individual territories.
@@ -39,7 +39,7 @@ and refining the workflows you identify here. Begin it thoughtfully.
 and when to use it
 * What agents can and cannot do: setting realistic expectations and avoiding common over-automation
 mistakes
-* Introduction to the Claude Desktop app: Chat, Cowork, and Code tabs explained
+* Using Ollama for three prompts and OpenWork for a local file task
 * Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
 
@@ -59,8 +59,8 @@ before proceeding to lab activities.
 | **LO 1.1:** Define an AI agent and accurately distinguish it from a chatbot, an API call, a rule-based automation script, and a search engine; diagram the four-stage agent loop (perceive → plan → act → observe) with correctly labeled components and brief explanations of each stage's function. |
 | **LO 1.2**: Describe the three major automation paradigms — no-code (Claude Cowork, n8n), low-code (LangChain, CrewAI), and code-first (Claude Code, custom Python agents) — naming at least two representative tools per paradigm and explaining the primary trade-offs between paradigms on the dimensions of accessibility, flexibility, cost, and data governance. |
 | **Tier II — Units 3–4  (~4.5 Hours)** |
-| **LO 1.3:**  Operate the Claude Desktop application (or n8n Community Edition on the free-tier path) to complete a basic agentic task — including locating the Chat and Cowork interfaces, granting folder access, submitting a structured task instruction, and reviewing the agent's output — producing a documented Lab Log with screenshots as evidence of each completed step. |
-| **LO 1.4:** Install Ollama on a local machine and run three structured LLM interactions — a direct factual question, a multi-step reasoning prompt, and a question where the model should acknowledge uncertainty — completing a Model Behavior Observation form for each interaction that records the prompt, the model's response, an accuracy judgment, and a comparison to what an agent with tool access would do differently. |
+| **LO 1.3:** Give OpenWork a structured instruction, grant access to the practice folder, and verify the file it creates. Try one instruction of your own. If you already have Claude Cowork, you may use it for this file task. |
+| **LO 1.4:** Run three prompts in Ollama: a factual question, a planning task, and a question about information that may have changed. Record the outcomes and your short reflection in the same formative lab log as the file task. Screenshots are optional. Follow [Module 1 Activities](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1:-Activities#b-guided-lab-exercise-2-hrs). |
 | **LO 1.5:** Decompose two real workflows from personal professional or academic practice using the provided Workflow Mapping Template — specifying trigger, minimum four sequential steps, tools and resources at each step, conditional branches where applicable, and the final output — producing workflow maps legible enough for another person to execute without requesting clarification. |
 | **LO 1.6:** Evaluate each of the two mapped workflows using the two-dimensional automation assessment framework — scoring each on rule-based specification degree (1–5) and consequence severity of errors (1–5) — to produce a scored assessment matrix, rank the workflows by automation potential with a written justification (minimum 100 words per workflow), and identify one workflow that is a poor automation candidate with an explanation of why. |
 | **Tier III — Unit 5  (~1 Hour)** |

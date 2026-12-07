@@ -51,8 +51,8 @@ terms
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
-3. Operate Ollama and OpenWork (similar to Claude Cowork) on a basic agentic task.
-4. Complete two structured interactions with a large language model (LLM), and record how it responds.
+3. Give OpenWork a file task and verify the result in the practice folder. Claude Cowork is an optional alternative for this task.
+4. Run three prompts in Ollama and record how the model handles a factual question, planning, and uncertainty.
 5. Decompose two real workflows using the Workflow Mapping Template.
 6. Evaluate two workflows using the two-dimensional assessment framework.
 7. Compare automation paradigms across six dimensions.
@@ -66,8 +66,7 @@ dimensions.
 + Workflow Audit Project : PRIMARY MODULE GRADE — see rubric
 + Discussion Forum Post + Peer Reply : Completion grade (graded for participation, not
 content quality)
-+ Lab Submissions: Formative only — required for portfolio, not graded
-numerically
++ Submit one formative lab log for [Labs A and B](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1:-Activities#b-guided-lab-exercise-2-hrs) and keep a copy for your portfolio. Screenshots are optional. The log has no numerical grade.
 + Concept Quiz: Formative only — two attempts; best score retained
 
 ## f. Diagnostic Self-survey (~7 min)

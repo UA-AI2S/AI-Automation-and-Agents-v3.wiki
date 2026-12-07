@@ -34,17 +34,13 @@ If Prompt 3 reveals uncertainty, re-read the Automation Landscape Overview.
 
 ## b. Guided Lab Exercise (~2 hrs)
 
-In these two labs you will run an LLM on your computer with Ollama, then connect it to OpenWork for a local file task. Use only non-sensitive practice files. For local processing, both the selected model and the tools used by the agent must run locally. OpenWork is an open-source alternative to Claude Cowork.
+Complete Lab A first, then Lab B. Use one lab log for both. In Lab A you’ll see how a model responds to three prompts. In Lab B you’ll give an agent access to a practice folder and check what it actually creates.
 
-+ **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
-+ **Lab B** sets up [OpenWork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model. This gives you experience delegating a structured task to an AI agent.
-
-> **Alternative:** If you have access to Claude Cowork or another LLM API provider and prefer to use that, you can substitute it for OpenWork in Lab B.
-
+Submit your log in the Module 1 lab assignment in the LMS and keep a copy for your portfolio. This is formative work. Screenshots are optional.
 
 ### Lab A - Run models locally with Ollama [~40 minutes]
 
-Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
+Use Ollama to run the model on your computer. For each prompt in A2–A4, record the prompt, what the model returned, and your observations in the lab log. Finish with the short reflection.
 
 #### A1.  Install Ollama and Pull the Llama3.2 Model [~20 minutes]
 
@@ -93,18 +89,20 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 ### Lab B - OpenWork Setup and Agent Orientation (~45 minutes)
 
-Lab B sets up OpenWork, a free, open-source agent interface that runs locally, and connects it to the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
+Use OpenWork with the Ollama model from Lab A. Keep the model and file tools local on this route. Use only invented, non-sensitive text in your practice files.
+
+**Optional:** If you already have access to Claude Cowork, you may use it for Lab B. Open Cowork, grant it access to a new practice folder, and complete B2 and B3 with the same instructions and lab log. The Ollama prompts in Lab A are the same for everyone.
 
 #### B1. Install OpenWork [~20 minutes]
 
-1. Visit [openworklabs.com](https://openworklabs.com/) and follow the installation instructions for your operating system.
-2. Launch OpenWork. On first run it will prompt you to select a model backend. Choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
-3. Confirm the interface loads and you can see the main chat/agent panel.
+1. Install the desktop app from [OpenWork](https://openworklabs.com/). Create a new practice folder and open it as your workspace.
+2. Start Ollama and open OpenWork. In **Settings → Ollama**, confirm that Ollama is running. Select the `llama3.2` model you downloaded in Lab A, then choose **Add to workspace**.
+3. In your practice workspace, start a chat and select that local model. [OpenWork’s Ollama setup guide](https://openworklabs.com/guides/ollama)
 
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
 
-Before submitting the instruction, create a practice folder containing two .txt files with invented, non-sensitive text. Use one or two sentences in each file. Select this folder in OpenWork and limit file access to it. Make sure the folder does not already contain summary.md. Then submit the instruction below exactly as written.
+In your practice folder, create two `.txt` files with one or two invented sentences in each. Give your agent access only to this folder. Check that it has no `summary.md` yet, then submit this instruction exactly as written.
 
 > 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
 
@@ -113,7 +111,7 @@ Watch the agent's response in real time and note:
 - Does the summary.md output match the instruction?
 - Did the agent take any action you did not expect?
 
-Open the generated summary.md file and verify its contents.
+Open `summary.md` and compare it with both source files. In your lab log, record whether it lists each filename with the correct first sentence. If the file is missing or incorrect, record what you found.
 
 | HINT |
 | :-- |
@@ -123,7 +121,7 @@ Open the generated summary.md file and verify its contents.
 
 Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').
 
-Reflect on three things:
+In the same lab log, record:
 1. The exact instruction you submitted.
 2. What the agent produced — be specific, not general.
 3. One revision you would make to the instruction if you ran it again, and why.
