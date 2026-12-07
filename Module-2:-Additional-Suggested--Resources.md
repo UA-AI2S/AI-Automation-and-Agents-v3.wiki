@@ -244,7 +244,13 @@ for step in agent.stream(
 >
 > In production, a tracing tool such as LangSmith can show what each model or tool call received, what it returned, and how long it took. LangSmith can also estimate model costs from token counts and pricing.
 
-The Chapter 3 failure classes map directly onto these messages: incorrect tool selection appears in the tool call's `name`, a malformed call in its `args`, observation misinterpretation in the assistant message that follows a tool message, and loop failures in repeated, unproductive tool calls.
+When a run goes wrong, use its trace to check for the five failure classes from Chapter 3:
+
+- **Faulty reasoning:** If a written Thought is available, check its assumptions and whether its conclusion follows from the evidence.
+- **Incorrect tool selection:** Check the tool call’s `name` to see whether the agent chose a tool suited to the task at that step.
+- **Malformed tool call:** If the agent chose the right tool, check its `args` for missing arguments, wrong or invented values, and formatting errors.
+- **Observation misinterpretation:** Compare the tool’s result with the assistant’s next message to see whether the assistant misread it.
+- **Loop failure:** Look for repeated calls that make no progress, or a final answer given before the agent had enough information.
 
 ---
 
