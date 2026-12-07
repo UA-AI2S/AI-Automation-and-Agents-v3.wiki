@@ -4,33 +4,13 @@
 
 ## Foundational Concepts for Module (~7 min)
 
-Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
-for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
-an Automation Designer — signals the module’s central cognitive shift: moving from viewing
-AI as a conversational tool you prompt to viewing it as an autonomous agent you design
-workflows for.
+In Module 1, you move from prompting a model for a response to designing a workflow an agent can carry out.
 
-**Three critical takeaways define the module’s contribution to your professional
-development:**
+- An agent can work toward a goal across several steps. It observes what happens after an action and can pause for human approval when the workflow calls for it.
+- No-code, low-code, and code-first tools suit different people and workflows. Choosing among them means weighing technical skill, risk, and organizational requirements.
+- Your Workflow Audit will guide later projects. Document two workflows from your own practice and assess their automation potential. Keep your first self-assessment so you can compare it with your reflections in Module 5.
 
-- AI agents are not chatbots. They perceive their environment, plan actions, use tools, and observe outcomes across a structured loop. They work toward a goal without a new instruction at every step, while pausing for human approval where the workflow requires it. Understanding this distinction is a non-
-negotiable prerequisite for all subsequent course modules.
-- The automation landscape is a spectrum, not a binary choice. Three paradigms (no-code, low-code, and code-first) address different user profiles, risk tolerances, and organizational requirements. Exercising professional judgment about which
-paradigm to select for a given workflow is a high-value skill.
-- Your own professional practice is the course’s primary raw material. The Workflow Audit Project you produce in this module is not a homework exercise. It is the foundational portfolio artifact that every subsequent module will build upon. The
-quality and specificity of your workflow documentation here determines the quality of
-your subsequent applied work.
-
-By the end of this module, you will have completed your first hands-on AI agent interactions,
-mapped two real workflows from your professional practice, assessed their automation
-potential using a structured framework, and produced your first reflective self-assessment —
-a metacognitive baseline you will revisit in Module 5 to observe your growth.
-
-The sources assigned in Module 1 establish five interconnected conceptual
-frameworks that serve as the analytical vocabulary for the entire course. Each framework
-addresses a distinct dimension of the AI automation landscape: what agents are, how the tool
-ecosystem is structured, what AI literacy requires of professionals, how to think computationally
-about workflows, and what responsible deployment requires from the first day of practice.
+The five chapters cover what agents do, how automation tools differ, what AI literacy involves, how to break down workflows, and how to account for risk from the start.
 
 ### Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 

@@ -104,7 +104,7 @@ Lab B sets up OpenWork, a free, open-source agent interface that runs locally, a
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
 
-Before submitting the instruction, create a practice folder containing two .txt files with invented, non-sensitive text. Use one or two sentences in each file. Select this folder in Openwork and limit file access to it. Make sure the folder does not already contain summary.md. Then submit the instruction below exactly as written.
+Before submitting the instruction, create a practice folder containing two .txt files with invented, non-sensitive text. Use one or two sentences in each file. Select this folder in OpenWork and limit file access to it. Make sure the folder does not already contain summary.md. Then submit the instruction below exactly as written.
 
 > 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
 
