@@ -258,7 +258,11 @@ When a run goes wrong, use its trace to check for the five failure classes from 
 
 ### 8.1 Structured output
 
-Pass a Pydantic model as `response_format` to receive a validated object in addition to the message history. With `ToolStrategy`, the schema is offered to the model as a final "answer" tool, and invalid responses are sent back to the model to correct. With `ProviderStrategy`, the model provider's native structured output is used, where available. Passing the Pydantic model directly lets LangChain choose.
+The project assistant can return a task report alongside its message history. The Pydantic model `TaskReport` defines the report’s format. It requires a task ID, the status from the tracker, and a confidence rating of `Low`, `Medium`, or `High` for how current that status is.
+
+In the example, `ToolStrategy(TaskReport)` gives the model a tool for submitting its final report. By default, if the report fails the format check, LangChain asks the model to correct it. The last line prints the validated report from `result["structured_response"]`.
+
+You can also use `ProviderStrategy` if the provider supports structured output directly. To let LangChain choose the strategy, pass `response_format=TaskReport`.
 
 ```python
 from typing import Literal
