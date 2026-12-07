@@ -5,7 +5,7 @@ This Activity Guide contains the hands-on activities for Module 1.
 
 + Self-check prompts (~10 min)
 + Lab A: Set up Ollama and run LLM models on your own computer (~45 min)
-+ Lab B: Set up Openwork as your local agent interface (~45 min)
++ Lab B: Set up OpenWork as your local agent interface (~45 min)
 + Workflow Audit Project (~2.5 hrs)
 + Discussion Post + Reply (~30 min)
 
@@ -15,15 +15,11 @@ Before moving ahead, write brief answers to the three prompts below in a persona
 
 **Prompt 1 - Agent vs. Chatbot**
 
-In your own words, what is the difference between a chatbot and an AI agent? Write one precise
-sentence that would allow a colleague who has not taken this course to correctly classify a new system
-as one or the other.
+In your own words, what is the difference between a chatbot and an AI agent? Write one precise sentence that would help a colleague who has not taken this course determine whether a new system is an agent.
 
 **Prompt 2 - Agent Loop Diagram**
 
-Close your notes. Sketch the agent loop from memory - label each stage and write one sentence
-describing what happens at that stage. If you cannot reproduce the loop without looking, re-read the
-LangChain Conceptual Guide section on the agent loop before proceeding.
+Close your notes. Sketch the agent loop from memory. Label each stage and write one sentence describing what happens at that stage. If you cannot reproduce the loop without looking, review the agent-loop diagram in Chapter 1 before proceeding.
 
 **Prompt 3 - Paradigm Placement**
 
@@ -32,18 +28,18 @@ OpenWork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale f
 placed each tool in its position.
 
 
-If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent loop. If Prompt 3 reveals uncertainty, re-read the Automation Landscape Overview.
+If Prompt 3 reveals uncertainty, re-read the Automation Landscape Overview.
 
 ***
 
 ## b. Guided Lab Exercise (~2 hrs)
 
-In these two labs you will set up a free, private AI agent system that runs entirely on your own computer using Ollama and OpenWork, an open-source alternative to Claude Cowork.
+In these two labs you will run an LLM on your computer with Ollama, then connect it to OpenWork for a local file task. Use only non-sensitive practice files. For local processing, both the selected model and the tools used by the agent must run locally. OpenWork is an open-source alternative to Claude Cowork.
 
 + **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
-+ **Lab B** sets up [OpenWork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model — giving you experience delegating a structured task to an AI agent.
++ **Lab B** sets up [OpenWork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model. This gives you experience delegating a structured task to an AI agent.
 
-> **Alternative:** If you have access to Claude Cowork or another LLM API provider and prefer to use that, you can substitute it for Openwork in Lab B.
+> **Alternative:** If you have access to Claude Cowork or another LLM API provider and prefer to use that, you can substitute it for OpenWork in Lab B.
 
 
 ### Lab A - Run models locally with Ollama [~40 minutes]
@@ -59,7 +55,7 @@ Lab A installs Ollama — a free local LLM runner that operates entirely on your
 
 | HINT |
 | :-- |
-| If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.|
+| If the download fails, check the model's current download size and your available disk space. Allow additional space for Ollama and its files. The phi3:mini model is not a smaller alternative to the default llama3.2 model.|
 
 #### A2. Factual Question About AI Agents [~5 minutes]
 
@@ -87,28 +83,28 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 | NOTE |
 |:---|
-| Interaction 3 is a test of the model's metacognitive behavior, not its knowledge. The evaluation criterion is whether the model correctly signals uncertainty about time-sensitive information — not whether the number it provides happens to be accurate. |
+| In A4, assess how the model signals uncertainty about information that may have changed. A correct price alone is not enough: check whether the response makes clear that it has not verified the current rate. |
 
 #### Short Reflection [~10 minutes]
 
-1. What is one critical limitation you observed — something the LLM demonstrably could not do reliably — and what tool would an agent need to compensate for it?
+1. What is one limitation you observed, and what tool could help an agent address it? If no limitation was clear, identify one capability these interactions did not test and explain what evidence you would need to assess it.
 
 
 
 ### Lab B - OpenWork Setup and Agent Orientation (~45 minutes)
 
-Lab B sets up OpenWork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
+Lab B sets up OpenWork, a free, open-source agent interface that runs locally, and connects it to the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
 
 #### B1. Install OpenWork [~20 minutes]
 
 1. Visit [openworklabs.com](https://openworklabs.com/) and follow the installation instructions for your operating system.
-2. Launch OpenWork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
+2. Launch OpenWork. On first run it will prompt you to select a model backend. Choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
 
-In the agent panel, submit the following instruction exactly as written:
+Before submitting the instruction, create a practice folder containing two .txt files with invented, non-sensitive text. Use one or two sentences in each file. Select this folder in Openwork and limit file access to it. Make sure the folder does not already contain summary.md. Then submit the instruction below exactly as written.
 
 > 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
 
@@ -121,7 +117,7 @@ Open the generated summary.md file and verify its contents.
 
 | HINT |
 | :-- |
-| The most analytically valuable thing to observe here is not whether the agent succeeded — it almost always does on a simple file task — but how it communicated its reasoning. Did it narrate its steps? Did it ask for clarification or proceed unilaterally? Did it handle edge cases (e.g., a .txt file with no content) gracefully or silently? |
+| Observe both the result and the agent's visible actions. Did it describe its steps? Did it ask for clarification or proceed without asking? If an edge case occurs, such as an empty .txt file, did it report the problem? Check the files yourself: a narrated explanation does not prove that the task was completed correctly. |
 
 #### B3. Design and Submit One Instruction of Your Own [~10 minutes]
 
@@ -139,21 +135,21 @@ Reflect on three things:
 
 **Duration:** ~2.5 hours
 
-The Workflow Audit Project is the primary deliverable of Module 1. The two workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
+The Workflow Audit Project is the primary deliverable of Module 1. The two workflows you document here will be the basis for your automation projects in Modules 2–5. Specifying the steps and decision rules now will help you build automations that follow the intended process.
 
 ### Step 1 - Identify potential workflows to automate [~30 minutes]
 
-Identify two repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
+Identify two repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in one or two sentences.
 
 Guidance on choosing workflows:
 
-+ Choose workflows you currently do at least once per week - the higher the frequency, the higher the automation ROI potential, and the more data you will have for the time estimate.
-+ Choose workflows that cross at least two tools or systems - a process that stays entirely within one application is unlikely to benefit from agent automation.
++ Choose workflows you currently do at least once per week. More frequent workflows offer more opportunities to save time through automation, which can improve return on investment (ROI). They also give you more examples for estimating how long the workflow takes.
++ For this project, choose workflows that cross at least two tools or systems. This gives you practice mapping how information moves between them. The number of applications alone does not tell you whether agent automation will be useful.
 + Choose one workflow from each of two different domains: one professional workflow (work or research) and one administrative or coordination workflow.
 
 |Example|
 |:---|
-| "I review incoming vendor invoices received by email, extracts key fields (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note."
+| "I review incoming vendor invoices received by email and extract key fields (vendor name, invoice amount, and due date). I cross-reference the invoices with a shared spreadsheet to check for duplicate payments, then forward approved invoices to the accounting team with a summary note."
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
@@ -163,15 +159,13 @@ Guidance on choosing workflows:
 
 Fill out the Workflow Mapping Template for each of the two workflows you identified in Step 1. Apply all five required fields to each workflow. 
 
-The minimum level of specificity is: another person who has never done your job could follow your
-workflow map as a procedure and produce the same output without asking you a single clarifying
-question. If a step says 'check the spreadsheet,' it is underspecified. 'Open the shared Google Sheet
-at [URL], filter column C for entries where Status = Pending, and copy the matching rows to a new tab
-labeled [current date]' is correctly specified.
+Write your workflow map as a procedure that someone who has never done your job can follow. They must be able to produce the same output without asking you for clarification.
+
+For example, 'check the spreadsheet' is too vague. A more specific instruction is: 'Open the shared Google Sheet at [URL], filter column C for entries where Status = Pending, and copy the matching rows to a new tab labeled [current date].'
 
 | COMMON MISTAKE - READ BEFORE SUBMITTING |
 | :-- |
-| The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias - a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process. |
+| Choose a specific process, not a broad category such as 'I respond to customer emails.' For example: 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias. This takes approximately 20 minutes, and ambiguous cases occur no more than once per week.' In your map, explain how messages are classified and what currently happens when a message is unclear. For this project, choose a workflow with at least four steps. If your map has fewer steps, choose a larger process. |
 
 ### Step 3 - Two-Dimensional Automation Assessment Matrix [~40 minutes]
 
@@ -195,8 +189,7 @@ After completing scores for both workflows: Identify the lower-scoring workflow 
 
 ### Step 4 - Paradigm Selection Reflection [~20 minutes]
 
-Write a 200-word reflection on your top-ranked workflow from Task 2 - the workflow with the highest
-automation potential score. Address the following question:
+Write a 200-word reflection on the workflow with the highest automation potential score from Step 3. Address the following question:
 
 |Question|
 |:---|
@@ -205,7 +198,7 @@ automation potential score. Address the following question:
 
 | HINT |
 | :-- |
-| The most common Task 3 error is selecting a paradigm based on general preference rather than the specific properties of the workflow. 'I would choose no-code because it is easier' is not a justified paradigm selection. 'I would choose no-code (specifically n8n Community Edition) because: (1) the workflow requires no custom logic beyond conditional routing, which n8n's visual node editor handles without Python; and (2) the data involved is internal-only with no third-party API authentication requirements, so data governance risk is low - the primary data governance concern for no-code (routing data through vendor servers) does not apply to a self-hosted n8n deployment' is a justified selection. |
+| In Step 4, justify your choice using the workflow's requirements, not a general preference. 'I would choose no-code because it is easier' does not explain why it suits this workflow. A more specific excerpt is: 'I would choose no-code using self-hosted n8n Community Edition. For flexibility, the workflow needs no custom logic beyond conditional routing, which n8n's visual nodes can handle without Python. For data governance, the workflow uses internal-only data and does not require third-party API authentication. Self-hosting gives my organization control over the n8n deployment. However, these facts alone do not establish low risk. I would still check where data is sent, who can access it, and how long it is retained.' |
 
 **Workflow Audit Project - Rubric**
 
@@ -240,12 +233,12 @@ framework.
 
 | NOTE |
 | :-- |
-| A substantive peer reply names your classmate's specific workflow and references their scores — not just general agreement. |
+| A substantive peer reply names your classmate's specific workflow and refers to the scores or judgment requirement they discussed. General agreement alone is not enough. |
 
 
 | [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) |
 | :-- |
-| Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Openwork or n8n applied to that workflow. Ensure your Workflow Audit document is complete before starting — it is the anchor for all subsequent module projects. |
+| In Module 2 you will build a multi-tool agent in LangChain. Keep your completed Workflow Audit for later projects. |
 
 
 ***
