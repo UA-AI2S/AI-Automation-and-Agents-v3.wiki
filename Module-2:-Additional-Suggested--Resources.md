@@ -339,7 +339,11 @@ result = agent.invoke(
 )
 ```
 
-The `recursion_limit` setting replaces `max_iterations` from `AgentExecutor`. It counts every step of the underlying graph, so a value of about twice the number of tool calls you expect, plus a margin, is a reasonable starting point. The call-limit middleware gives finer control and lets the agent finish gracefully instead of raising an error. These mechanisms address the *loop failure* class in Chapter 3 and the *undocumented error* problem in Chapter 2.
+In this example, the tool limiter blocks a sixth tool call and returns an error message to the model, and the model can still respond. If the run needs an eleventh model call, the model limiter ends the run.
+
+The older `AgentExecutor` used `max_iterations` to limit its loop. Here, `recursion_limit=25` sets a limit on steps across the whole graph. In a simple loop, a model step followed by a tool step uses two steps. Allow extra steps for middleware and the final response. If the graph exceeds its limit, LangGraph raises `GraphRecursionError`.
+
+These limits prevent the agent from repeating steps indefinitely, addressing *loop failure* in Chapter 3. The wrapper tells the model what went wrong when a tool fails, addressing the *undocumented error* problem in Chapter 2.
 
 ### 8.3 Memory across turns
 
