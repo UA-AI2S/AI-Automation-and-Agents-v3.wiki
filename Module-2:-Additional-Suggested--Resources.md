@@ -217,7 +217,10 @@ OBSERVATION: In progress (owner: Ana, due Oct 15)
 FINAL:       task1 is in progress, owned by Ana and due October 15.
 ```
 
-To watch the loop as it runs, stream the agent's updates. Each update shows which part of the agent produced the new message: `model` for Thought and Action, `tools` for Observation.
+To watch the loop as it runs, stream the agent's updates. In the code below, `node` identifies which part of the agent produced each update:
+
+- `model`: tool calls (Actions), any accompanying written Thought, or the final answer.
+- `tools`: tool results (Observations).
 
 ```python
 for step in agent.stream(
