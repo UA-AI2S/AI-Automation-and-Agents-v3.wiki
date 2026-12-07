@@ -236,7 +236,11 @@ for step in agent.stream(
 ```
 
 > [!IMPORTANT]
-> **The Thought may be empty.** With native tool calling, many models return a tool call without any accompanying reasoning text. When you need visible reasoning for trace analysis (Chapter 3), add an instruction to the system prompt such as *"Before each tool call, state in one sentence what you need and why."* For production systems, tracing tools such as LangSmith record the same messages with timing and cost.
+> **The Thought may be empty.** With native tool calling, many models return a tool call without any accompanying reasoning text. For Chapter 3 trace analysis, you can ask for a written Thought by adding this sentence to the system prompt in Section 6.
+>
+> *"Before each tool call, state in one sentence what you need and why."*
+>
+> Check the tool name and its arguments against the user’s request. If the model includes a written Thought, check whether the tool call also matches what the model said it needed. For production systems, tracing tools such as LangSmith record the same messages with timing and cost.
 
 The Chapter 3 failure classes map directly onto these messages: incorrect tool selection appears in the tool call's `name`, a malformed call in its `args`, observation misinterpretation in the assistant message that follows a tool message, and loop failures in repeated, unproductive tool calls.
 
