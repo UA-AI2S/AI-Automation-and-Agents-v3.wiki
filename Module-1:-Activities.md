@@ -95,7 +95,7 @@ Leave Ollama running and switch to the OpenWork desktop app. Ollama supplies the
 
 #### B1. Install OpenWork [~20 minutes]
 
-1. Install the desktop app from [OpenWork](https://openworklabs.com/). Create a new practice folder and open it as your workspace.
+1. Create a new practice folder on your computer. Open the [OpenWork desktop app](https://openworklabs.com/). Press **⌘K** on Mac or **Ctrl+K** on Windows to open the command palette. Search for **New workspace**, select **New workspace…**, then choose **Local workspace → Select folder**. Select your practice folder and click **Create Workspace**. If the folder picker is unavailable, check that you opened the installed app. If the app says additional workspaces are restricted, ask your instructor for help before starting B2.
 2. Start Ollama and open OpenWork. In **Settings → Ollama**, confirm that Ollama is running. Select the `llama3.2` model you downloaded in Lab A, then choose **Add to workspace**.
 3. In your practice workspace, start a chat and select that local model. [OpenWork’s Ollama setup guide](https://openworklabs.com/guides/ollama)
 
