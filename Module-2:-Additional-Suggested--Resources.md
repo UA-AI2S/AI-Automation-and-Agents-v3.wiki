@@ -228,7 +228,11 @@ for step in agent.stream(
     stream_mode="updates",
 ):
     for node, update in step.items():
-        update["messages"][-1].pretty_print()
+        if update is None:
+            continue
+        for message in update.get("messages", []):
+            print(f"Source: {node}")
+            message.pretty_print()
 ```
 
 > [!IMPORTANT]
