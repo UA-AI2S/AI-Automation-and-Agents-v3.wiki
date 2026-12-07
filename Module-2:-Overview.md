@@ -44,12 +44,12 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 | **5** | Architectural Trade-off Assessment | 1.0 hr | LO 5 | Chapter 5 Quiz |
 | **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |
 | **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Add your own tool |
-| **Discussion** | Project Proposal and Peer Review | 0.5 hr | LO 5 | Discussion Post + 2 Peer Feedback |
+| **Discussion** | Project Proposal and Peer Review | 0.5 hr | LO 5 | Discussion post and two peer replies |
 
 
 ## e. Grade Weight Summary
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
-| Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |
+| Chapter Quizzes (Units 1–5): 100% of the module grade (20% each) |
+| Discussion Post + Peer Reply: required for the certificate. Graded for completion. Give meaningful feedback to your classmates. |
