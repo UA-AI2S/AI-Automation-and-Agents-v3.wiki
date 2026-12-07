@@ -47,7 +47,7 @@ Use Ollama to run the model on your computer. For each prompt in A2–A4, record
 1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
 2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
 3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.
-4. Verify installation by running the model: `ollama run llama3.2`
+4. Run `ollama run llama3.2`. When the chat prompt appears in your terminal, enter A2, A3, and A4 there. In this exercise, the chat has no web lookup or file tools attached.
 
 | HINT |
 | :-- |
@@ -79,7 +79,7 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 | NOTE |
 |:---|
-| In A4, assess how the model signals uncertainty about information that may have changed. A correct price alone is not enough: check whether the response makes clear that it has not verified the current rate. |
+| If the model says it cannot verify current pricing, record that response. If it gives a price, note whether it acknowledges that the figure could be outdated. The exercise asks you to assess how it handles uncertainty. |
 
 #### Short Reflection [~10 minutes]
 
@@ -89,7 +89,7 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 ### Lab B - OpenWork Setup and Agent Orientation (~45 minutes)
 
-Use OpenWork with the Ollama model from Lab A. Keep the model and file tools local on this route. Use only invented, non-sensitive text in your practice files.
+Leave Ollama running and switch to the OpenWork desktop app. Ollama supplies the model. OpenWork gives the agent tools to read and write files in the workspace you select. Keep the model and file tools local on this route. Use only invented, non-sensitive text in your practice files.
 
 **Optional:** If you already have access to Claude Cowork, you may use it for Lab B. Open Cowork, grant it access to a new practice folder, and complete B2 and B3 with the same instructions and lab log. The Ollama prompts in Lab A are the same for everyone.
 
@@ -102,7 +102,7 @@ Use OpenWork with the Ollama model from Lab A. Keep the model and file tools loc
 
 #### B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
 
-In your practice folder, create two `.txt` files with one or two invented sentences in each. Give your agent access only to this folder. Check that it has no `summary.md` yet, then submit this instruction exactly as written.
+In your practice folder, create two `.txt` files with one or two invented sentences in each. Give your agent access only to this folder. Check that the folder has no `summary.md` yet. Paste the instruction below into **the chat in your OpenWork practice workspace** (or into Cowork if you chose that option).
 
 > 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
 
