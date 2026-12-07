@@ -188,14 +188,16 @@ The model setting above assumes Python and Ollama run on the same computer. If P
 
 ## 7. Reading the Reasoning Trace
 
-In the legacy `AgentExecutor`, `verbose=True` printed text lines labeled `Thought:`, `Action:`, `Action Input:` and `Observation:`. `create_agent` has no verbose mode. Instead, the complete trace is the list of messages the agent returns, and you can label it yourself:
+In the legacy `AgentExecutor`, `verbose=True` printed intermediate execution logs. With `create_agent`, inspect `result["messages"]` to follow the user's request, model responses, tool calls and tool results. The code below adds familiar ReAct labels: `ACTION` includes the tool name and its arguments (Action Input), `OBSERVATION` shows the tool result, and `FINAL` shows the final answer.
+
+Here, `THOUGHT` labels model content returned alongside a tool call. That content may include a written reasoning step. A tool call can also appear without it. These messages help you diagnose failures, but they do not guarantee a complete or faithful record of the model's internal reasoning.
 
 ```python
 for msg in result["messages"]:
     if msg.type == "human":
         print(f"USER:        {msg.content}")
     elif msg.type == "ai" and msg.tool_calls:
-        if msg.content:                                  # reasoning text, if any
+        if msg.content:                                  # optional model content
             print(f"THOUGHT:     {msg.content}")
         for call in msg.tool_calls:
             print(f"ACTION:      {call['name']}({call['args']})")
@@ -205,7 +207,7 @@ for msg in result["messages"]:
         print(f"FINAL:       {msg.content}")
 ```
 
-A typical output:
+Illustrative output with a written Thought (actual output may differ):
 
 ```text
 USER:        What's the status of task1?
