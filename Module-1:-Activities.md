@@ -153,7 +153,13 @@ Guidance on choosing workflows:
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowMapping-Template.png" width=700>
+| Required field | What to record for each workflow |
+|---|---|
+| Trigger | Name the specific external event that starts the workflow. Examples include an email with a particular subject or sender, a recurring calendar event or time, or a file arriving in a designated folder. “Someone sends me a request” is too vague. |
+| Sequential steps | List at least four steps. For each, name the specific tool or system, describe the input and output formats, and say whether the step requires judgment or follows a fixed rule. |
+| Conditional branches | Give at least one decision point in each workflow. State the condition and both paths. For example, if an invoice exceeds $5,000, route it to the VP for approval. Otherwise, forward it directly to accounts payable. |
+| Output | Name the deliverable or state change that marks completion. “A PDF report emailed to three recipients” is more specific than “a report.” |
+| Time estimate | Give the minutes or hours spent on the workflow each week. Explain whether you measured, estimated, or calculated the time. This is your baseline for estimating the return on automation. |
 
 ### Step 2 - Two Workflow Maps [~60 minutes]
 
@@ -173,7 +179,12 @@ For each of your two mapped workflows, complete the two-dimensional automation p
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
 analysis introduced in the Automation Landscape Overview reading.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
+| Dimension | Score of 1 | Score of 5 |
+|---|---|---|
+| Rule-based specification | Every step requires human judgment that cannot be written as a rule, such as a decision that depends on expertise, ethics, or context. | Every step can be specified in advance. You can list every conditional branch, and no decision point requires human judgment. |
+| Consequence severity | An error is easy to detect, immediately reversible, and has no external impact. Its blast radius is narrow and recovery is straightforward. | An error has significant, irreversible financial, legal, or reputational consequences. Its blast radius is wide and recovery is costly. |
+
+**Automation potential = rule-based specification score ÷ (consequence severity score + 1).** A lower score indicates a poorer candidate. Even a workflow with clear rules can score low if an error would have serious consequences.
 
 For each workflow, write a minimum 100-word justification explaining your rule-based and
 consequence severity scores. The justification must use at minimum four of the following course-
@@ -202,7 +213,12 @@ Write a 200-word reflection on the workflow with the highest automation potentia
 
 **Workflow Audit Project - Rubric**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
+| Criterion | Weight | 4 — Distinguished | 3 — Proficient | 2 — Developing |
+|---|---:|---|---|---|
+| Completeness | 25% | All 10 fields are specific (five per workflow). All conditional branches are identified. | All 10 fields are present, with one or two missing conditional branches or incomplete time estimates. | One or two fields are missing or too vague across the two workflows (for example, “uses email”). |
+| Accuracy and specificity of workflow mapping | 25% | Both workflows come from actual practice. Each step specifies the tool or system, input and output formats, and whether judgment is required. | Steps name the tools, but two or three steps omit the input or output format. One workflow may be partly generic. | Steps name categories instead of specific tools. The workflows appear hypothetical or generic. |
+| Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and four course terms. The formula is applied correctly, and the choice of the lower-ranked candidate is persuasive. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. Lower-ranked candidate unidentified. |
+| Paradigm selection reflection (Step 4) | 20% | The 200-word reflection names at least two diagram criteria, links the paradigm to workflow properties, and justifies one specific tool. | The reflection is at least 150 words, cites one criterion, and names a tool without justifying it. | Under 100 words. No diagram criteria cited. Paradigm choice unsupported. |
 
 
 ## e. Peer Discussion (~ 30 min)

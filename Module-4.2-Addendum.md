@@ -371,7 +371,7 @@ Chapter 5 asks an empirical question: for a given task, does a multi-agent syste
 # Module 4.2 Chapter Quizzes
 ## Multi-Agent Systems: Design, Coordination, and Evidence-Based Evaluation
 
-These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option so you can diagnose your reasoning, not just verify your answer. Each quiz counts 20% of the Module 4 grade.
+Submit your answers in D2L Brightspace. Your instructor controls when feedback is released. See the [Module 4 grading summary](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-4:-Overview#e-grade-weight-summary) for the published weights.
 
 Each quiz has **5 questions**. Two attempts are permitted; your best score is retained.
 
@@ -393,17 +393,6 @@ C. A multi-agent system is appropriate because the briefing involves multiple do
 
 D. The decision cannot be made without knowing the underlying LLM's context window size, since context window capacity is the primary criterion for MAS selection.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Guo et al. are explicit that MAS "should only be considered when the task has specific requirements that a single agent cannot handle well." A one-page executive briefing satisfies none of the five justification conditions: (1) it does not exceed any modern LLM's context window; (2) while writing involves multiple skills, a capable LLM can handle drafting and self-critique in a single pass; (3) there are no independent sub-tasks that would benefit from parallelization; (4) cross-agent quality control adds value only when the single-agent critique mechanism is demonstrably insufficient; and (5) the scale does not exceed single-agent capability. Adding a MAS for this task introduces coordination overhead — additional token cost, latency, and engineering complexity — for no measurable quality return.
->
-> ❌ **A is incorrect.** The claim that "specialized agents are always better than a single generalist" directly contradicts Guo et al.'s position. The paper explicitly states that "a well-designed single agent will often outperform a poorly designed multi-agent system." Role division is beneficial only when the task structure makes specialization necessary — not as a default architectural preference.
->
-> ❌ **C is incorrect.** Involving multiple knowledge domains is not itself a justification for MAS. A capable LLM integrates knowledge across domains by design. Task specialization is justified when sub-tasks require "different expertise, prompting strategies, or tool sets" that a generalist cannot handle reliably — not merely when a task involves more than one topic.
->
-> ❌ **D is incorrect.** Context-window capacity is one of the five justification conditions, but it is neither the only one nor the primary criterion. A task must be assessed against all five. This task meets none of them, whatever the context size.
-
-
 ---
 
 **Question 2.** Wooldridge and Jennings (1995) identify sociability as one of the four defining properties of an intelligent agent. In an LLM-based multi-agent system, which mechanism most directly implements sociability?
@@ -415,16 +404,6 @@ B. The agent's capacity to exchange structured messages, shared state updates, o
 C. The agent's access to the internet and external APIs, which allows it to gather information on behalf of the multi-agent system.
 
 D. The agent's instruction-following capability — the ability to execute tasks specified by a supervisor agent without requiring clarification.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Wooldridge and Jennings define sociability as the capacity to interact with other agents "using an agent communication language" — a formal or structured mechanism that enables agents to exchange information, coordinate actions, and work toward shared goals. In LLM-based MAS, sociability is implemented through: shared state schemas (LangGraph, where agents read from and write to a typed state object), natural language message exchange (AutoGen, where agents communicate via conversational messages), or structured role handoffs (MetaGPT and CrewAI, where agents pass structured outputs to the next stage). The defining feature is not the communication medium but the capacity for inter-agent coordination toward shared objectives.
->
-> ❌ **A is incorrect.** Generating fluent natural language is a property of the underlying LLM — it is present in any LLM-based system, including single-agent systems, regardless of whether the system is multi-agent. Sociability is specifically about inter-agent communication, not communication with human users, and is not reducible to language generation capability.
->
-> ❌ **C is incorrect.** External API access is a tool-use capability — it relates to what Wooldridge and Jennings call "pro-activeness" (taking initiative to gather information) or the agent's action repertoire. It is not sociability. An agent can have extensive tool access without any capacity for inter-agent communication, and vice versa.
->
-> ❌ **D is incorrect.** Instruction-following describes the agent's responsiveness to a supervisor's directives — a property that partially overlaps with reactivity (responding to environmental inputs) but is not sociability. Sociability requires bidirectional communication and coordination capability, not merely the ability to follow instructions received from above.
 
 ---
 
@@ -439,16 +418,6 @@ C. Scale beyond single-agent capability only, because 500 papers is simply a lar
 D. Context window limitation only, because parallelism is a convenience rather than a justification.
 
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The corpus cannot fit in one context, and the per-paper work is independent, which is what makes distribution and concurrency possible. A single agent could in principle work through the papers sequentially or with retrieval, so the case for a multi-agent design rests on both conditions together: the context limit forces division of the work, and independence makes parallel processing effective.
->
-> ❌ **A Specialization and critic review might improve quality but are not what makes the task unmanageable for one agent.
->
-> ❌ **C "Scale" is too general. Here the specific constraints are the context limit and independence. 
->
-> ❌ **D Independence of sub-tasks is a legitimate condition in its own right (parallel execution.
-
 ---
 
 **Question 4.** Hutchins (1995) argues in *Cognition in the Wild* that complex cognitive work in human organizations is routinely distributed across individuals and artifacts, with no single participant holding all relevant information. Which structural property of a LangGraph supervisor-worker system most directly instantiates Hutchins' distributed cognition model?
@@ -461,16 +430,6 @@ C. The LangGraph framework itself distributes computation across multiple CPU co
 
 D. The conditional edge routing function distributes decision-making between the supervisor agent and the Python runtime — a form of human-machine cognitive distribution.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Hutchins' key insight is that cognition is distributed across participants and artifacts — no single participant holds all the information needed for the task; knowledge is partitioned across roles, documents, and tools. In a LangGraph supervisor-worker system, this maps precisely to the state schema: the supervisor holds the decomposed task structure but not the specialist knowledge; each worker holds deep knowledge in its domain but not the global task context; the final response is synthesized from all agents' contributions. No single agent holds the complete picture at any point — the "intelligence" of the system is distributed across the state object and the agents that read from and write to it. This structural parallel is why Hutchins' 30-year-old organizational theory remains analytically relevant to contemporary MAS design.
->
-> ❌ **A is incorrect.** Hutchins' distributed cognition refers to knowledge distributed across distinct cognitive actors and artifacts in a social system — not to internal distributed representation within a single computational device. The distribution of information across LLM parameters is a model architecture property, not an instantiation of distributed cognition in Hutchins' sense.
->
-> ❌ **C is incorrect.** Parallel CPU execution is a hardware-level computational property, not a cognitive or organizational distribution in Hutchins' sense. Hutchins is analyzing how knowledge and cognitive work are divided across socially distinct agents — not how computation is parallelized within a single machine.
->
-> ❌ **D is incorrect.** The conditional edge routing function distributes control flow between the supervisor's LLM output and the Python runtime's routing logic — this is a software architecture property, not a cognitive distribution in Hutchins' sense. The division of decision-making between an LLM and a Python function is not analogous to the organizational distribution of knowledge across individuals with distinct roles and information access.
-
 ---
 
 **Question 5.** Guo et al. (2024) state that "coordination adds cost and complexity, so it should only be considered when the task has specific requirements that a single agent cannot handle well." A practitioner implements a four-agent system for a task that a single ReAct agent handles with 92% accuracy. The multi-agent system achieves 94% accuracy but requires 340% more tokens. Which response most correctly applies Guo et al.'s framework to this result?
@@ -482,16 +441,6 @@ B. The result is ambiguous and requires additional context: the 2-percentage-poi
 C. The multi-agent system should be rejected because any coordination overhead ratio above 100% is economically unjustifiable in professional deployment.
 
 D. The multi-agent system is clearly inferior because the 340% token increase exceeds the 2-point accuracy gain on any reasonable cost-benefit metric.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Guo et al.'s framework does not provide a universal threshold at which coordination overhead is or is not justified — it requires contextual analysis. A 2-point accuracy improvement (92% → 94%) with 340% coordination overhead might be justified in a high-stakes domain where every accuracy point has significant monetary or safety value (e.g., medical diagnosis, legal document review), but unjustified in a low-stakes context where the token cost directly translates to prohibitive API expense. The qualified recommendation the module requires must state the conditions under which the conclusion holds and the threshold values that would shift it — not simply compare raw numbers. This is what Guo et al. mean by evidence-based evaluation: context determines value, not absolute metric values.
->
-> ❌ **A is incorrect.** Treating accuracy as the sole criterion ignores the coordination overhead ratio entirely. Guo et al. explicitly frame MAS evaluation as a cost-benefit analysis where token cost, latency, and engineering complexity are legitimate production constraints that must be weighed against accuracy gains.
->
-> ❌ **C is incorrect.** There is no universal coordination overhead threshold in Guo et al.'s framework. A 340% overhead might be completely acceptable in a use case where the task runs once per week and the single-agent cost is trivially small. The threshold for acceptability is deployment-context-specific, not architecturally universal.
->
-> ❌ **D is incorrect** as a categorical claim. Declaring the system "clearly inferior" requires a cost-benefit conclusion that is necessarily context-dependent. In a domain where a 2-point accuracy gain prevents costly errors — a medical screening system, a fraud detection pipeline — the economics may clearly favor the multi-agent approach. "Clearly inferior" is the kind of unqualified conclusion that Guo et al.'s critical evaluation framework is designed to prevent.
 
 ---
 
@@ -511,17 +460,6 @@ C. Market-Mechanism Allocation. It scales best, but the broker is a single point
 
 D. Hierarchical Supervisor-Worker. It is the only pattern that supports centralized quality control.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The task has a natural sequential structure with clearly defined stage outputs, which is the pipeline pattern's fit condition. Its characteristic weakness is propagation: a bad stage output corrupts everything downstream, so each handoff needs a defined condition or check. 
-> 
-> ❌ A — Peer networks suit interdependencies that are complex or unknown at design time. Here the dependencies are known and linear. 
->
-> ❌ C — Market allocation suits heterogeneous tasks with fluctuating worker availability, not a fixed sequence. 
->
-> ❌ D — A supervisor could coordinate this, but the task does not require central decomposition, and the claim that it is "the only" pattern with quality control is false (a critic stage can provide it in a pipeline).
-
-
 ---
 
 **Question 2.** Hong et al. (2024) describe MetaGPT's design principle of defining explicit input-output schemas for each agent role. A practitioner argues: "If we use capable LLMs, we don't need to specify schemas — the agents will figure out the format from context." Which response most precisely refutes this argument using Hong et al.'s framework?
@@ -533,16 +471,6 @@ B. Schema specification is not about LLM capability — it is about making inter
 C. Schemas are required by the LangGraph API — add_conditional_edges() cannot route correctly without typed schema fields to inspect.
 
 D. The practitioner is correct — with GPT-4 class models, implicit schemas are sufficient for most production use cases; explicit schemas are only necessary for smaller, less capable models.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Hong et al.'s schema specification principle is not a compensation for LLM capability limitations — it is an architectural discipline that provides determinism and detectability. Even a highly capable LLM will produce format variations across runs (especially for complex structured outputs), and those variations propagate silently through a pipeline without explicit validation. More importantly, explicit schemas make inter-agent interfaces a contractual design artifact: when a schema mismatch occurs, the system can detect and report it rather than passing malformed data forward. This is analogous to function signatures in software engineering — strongly typed interfaces catch errors at design time, not after they have corrupted production data. The principle applies regardless of model capability.
->
-> ❌ **A is incorrect** as the primary argument. While LLM output inconsistency is real, framing the schema argument primarily around model unreliability is weaker than the architectural argument. Even a perfectly consistent LLM that always produces valid output would benefit from explicit schemas because they make inter-agent contracts explicit, auditable, and verifiable — not because the LLM might fail.
->
-> ❌ **C is incorrect.** LangGraph's `add_conditional_edges()` does not require typed schema fields in a strict API sense — it routes based on the return value of a Python routing function that can inspect any state field. The argument for schema specification is architectural (Hong et al.'s design principle), not a framework API requirement.
->
-> ❌ **D is incorrect.** This option contradicts Hong et al.'s design philosophy and mischaracterizes the purpose of schemas. Schema specification is a professional discipline for reliable systems engineering — it is more important, not less important, in production deployments with high-capability models, where the costs of silent failures are higher. The practitioner's argument is the kind of "we'll handle it with better prompting" reasoning that the chapter lesson explicitly identifies as insufficient for structural problems.
 
 ---
 
@@ -556,16 +484,6 @@ C. Modern systems run on cloud infrastructure rather than distributed robotics s
 
 D. Modern systems do not use a broker — the task queue is managed by the orchestration framework's scheduler, which assigns tasks randomly rather than based on agent capabilities.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The defining feature of the contract net protocol is dynamic, per-task competitive bidding: for each task, agents evaluate it, determine their capability and availability, submit a bid, and the broker selects the best-fit agent. Modern LLM-based systems that implement market-mechanism allocation typically do not support this dynamic bidding process — LLMs cannot reliably evaluate a task specification and produce a structured, comparable bid. Instead, capability declaration is done at system initialization through system prompts that describe each agent's specialization, and assignment is based on matching task type to declared capability rather than competitive per-task evaluation. This departures from the classical protocol in a way that reduces dynamic adaptability — a key property of the contract net — while retaining the queue-based task distribution structure.
->
-> ❌ **A is incorrect.** The distinction between probabilistic and deterministic reasoning is a real property of LLM-based systems, but it is not the most significant departure from the contract net protocol. Probabilistic reasoning affects bid quality; the more fundamental departure is the absence of structured bidding altogether — without formal bids, there is nothing to evaluate probabilistically.
->
-> ❌ **C is incorrect.** Infrastructure (cloud vs. distributed robotics) affects latency and deployment context but does not change the coordination mechanism. The contract net protocol could, in principle, be implemented on cloud infrastructure with the same competitive bidding properties. The departure is in the protocol design, not the deployment environment.
->
-> ❌ **D is incorrect.** Modern market-mechanism systems do use a broker (or equivalent task dispatcher) — the departure from the classical protocol is in the bidding process, not the broker's role. The chapter lesson explicitly describes the broker as "assigning tasks to the appropriate agent" in the modern pattern; the departure is that assignment is based on static capability declarations rather than dynamic per-task competitive bids.
-
 ---
 
 **Question 4.** The chapter lesson states that the Peer Collaboration Network pattern is appropriate for "tasks where interdependencies are complex, non-linear, or not fully known at design time." A practitioner is designing a system to coordinate three LLM agents working on an open-ended strategic planning problem where the agents' conclusions may influence each other's reasoning. Which specific failure risk of the Peer Collaboration Network pattern must the practitioner address before deployment?
@@ -577,16 +495,6 @@ B. Supervisor overload — without a central coordinator, no agent can decompose
 C. Emergent contradictory outputs — without explicit conflict resolution mechanisms, agents in a peer network may reach conclusions that contradict each other, and no architectural component exists to arbitrate; the system may present conflicting recommendations without a synthesis mechanism.
 
 D. Context window saturation — peer collaboration networks share all messages across all agents, rapidly filling each agent's context window and degrading performance.
-
-> **Correct Answer: C**
->
-> ✅ **C is correct.** The chapter lesson explicitly identifies "contradictory outputs arising without explicit conflict resolution" as the key failure point of the Peer Collaboration Network pattern. When agents communicate horizontally without a central arbiter, each agent may develop reasoning that logically contradicts another agent's conclusions — and the peer network provides no architectural mechanism to detect, arbitrate, or synthesize these contradictions. The practitioner must either: (1) add an explicit synthesis agent whose role is to identify and resolve contradictions across peer outputs before producing a final recommendation; (2) define conflict resolution rules in each agent's system prompt (though this is a partial fix, not a structural one); or (3) consider whether a hierarchical pattern with a supervisor responsible for synthesis is more appropriate for a task where conclusions must be integrated into a coherent final output.
->
-> ❌ **A is incorrect.** Sequential bottleneck is a failure mode of the Role-Based Sequential Pipeline pattern — not the Peer Collaboration Network. In a peer network, agents communicate in all directions and do not have a strict sequential execution order; there is no pipeline stage to bottleneck.
->
-> ❌ **B is incorrect.** Supervisor overload is a failure mode of the Hierarchical Supervisor-Worker pattern, where the central supervisor becomes a processing bottleneck. The Peer Collaboration Network has no supervisor; its failure modes arise from the absence of centralized coordination, not from overloading a coordinator.
->
-> ❌ **D is incorrect.** While context window management is a real concern in any multi-agent system, it is not the defining structural failure risk of the peer collaboration pattern. Message flooding can be managed architecturally through selective message routing. The more fundamental and architecturally distinctive failure risk is contradictory outputs without resolution — which is inherent to the pattern's distributed, non-hierarchical structure and cannot be managed through context window optimization.
 
 ---
 
@@ -601,17 +509,6 @@ B. MetaGPT uses a shared message pool that stores all agents' outputs, allowing 
 C. MetaGPT uses human-in-the-loop checkpoints at each stage transition — a human reviewer approves each stage's output before it is passed forward; the limitation is that this eliminates the automation benefit that makes MAS valuable.
 
 D. MetaGPT caps the number of revision cycles at each stage; the limitation is that the cap may stop the pipeline before a correctable error is fixed.
-
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** MetaGPT's shared message pool is the specific architectural mechanism that partially mitigates linear propagation risk. In a strict sequential pipeline, the analyst only receives the researcher's output — if the researcher's output is flawed, the analyst has no access to the original task specification or earlier context. MetaGPT's shared pool makes all prior stages' outputs available to all subsequent agents, allowing a downstream agent to reference the original specification and detect divergence from it even if the intermediate stage corrupted its output. The limitation is structural: the shared message pool introduces cross-stage dependencies that are not explicit in the pipeline's directed graph, making the system's behavior harder to reason about, and the pool grows with each message, consuming context window space.
->
-> ❌ **A is incorrect.** MetaGPT does not implement LLM self-correction as its primary propagation mitigation — self-correction is an optional prompting strategy, not a structural mechanism of the MetaGPT architecture. While self-correction can be added to any pipeline, it is not the specific mechanism Hong et al. describe as addressing propagation risk.
->
-> ❌ **C is incorrect.** MetaGPT is designed as an automated system — it does not implement mandatory human-in-the-loop stage checkpoints as its primary reliability mechanism. Human review is available as an optional override but is not the architectural mechanism that addresses propagation.
->
-> ❌ D is incorrect. A cap on revision cycles addresses endless revision loops, not the propagation of an error from one stage to the next. Those are different failure types.
 
 
 ---
@@ -632,17 +529,6 @@ C. compile() sometimes fails to pass state between nodes. Re-run compile().
 
 D. The worker starts before the supervisor finishes. Add a delay.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The failure is a missing contract between nodes. Declaring the field, defaulting it, and validating it before use turns a silent failure into a detectable one. This is a structural fix. 
->
-> ❌ A — Teaching the worker to tolerate None hides the symptom, and the worker still has no sub-task. 
->
-> ❌ C — State passing between nodes is deterministic. 
-> 
-> ❌ D — Nodes in a graph run in order; a delay does not address a missing value.
-
-
 ---
 
 **Question 2.** The LangGraph documentation distinguishes between `add_edge()` (deterministic routing) and `add_conditional_edges()` (dynamic routing). A practitioner building the the Guided Lab (Phase 2, logging step) system must route to either the specialist node or END depending on whether the specialist has completed its task. Which statement correctly explains why `add_conditional_edges()` is architecturally necessary rather than merely convenient for this routing decision?
@@ -654,16 +540,6 @@ B. The routing decision depends on the runtime value of a state field (`state['s
 C. `add_conditional_edges()` is more efficient than `add_edge()` because it avoids unnecessary node invocations — a deterministic edge would always invoke both the specialist and END nodes, doubling the execution cost.
 
 D. The LangGraph compiler cannot validate `add_edge()` routing for graphs with cycles, so `add_conditional_edges()` must be used whenever the graph contains a loop back to an earlier node.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The routing decision — whether to proceed to the specialist or terminate — depends on whether `state['specialist_output']` has been populated. This value is only known at runtime, after the supervisor node has executed and the specialist has (or has not) produced output. `add_edge()` creates a static, compile-time routing rule: "always go from node A to node B." It cannot inspect runtime state. `add_conditional_edges()` creates a runtime routing function: "call this Python function with the current state and use its return value to determine the next node." For any routing decision that depends on what happened during execution — the content of a state field, the output of an LLM call, the count of prior revisions — conditional routing is architecturally required, not merely preferable.
->
-> ❌ **A is incorrect.** The LangGraph API does not require `add_conditional_edges()` for graphs with more than two nodes. Graphs with deterministic linear flow can use `add_edge()` throughout, regardless of node count. The distinction is about routing logic, not graph size.
->
-> ❌ **C is incorrect.** `add_conditional_edges()` does not improve efficiency by avoiding node invocations — it routes to exactly one node per invocation (the one returned by the routing function). It does not execute multiple nodes or avoid any execution that `add_edge()` would have triggered. The efficiency argument is factually incorrect.
->
-> ❌ D is incorrect. Cycles can be built with either edge type. Conditional edges are needed when the next node depends on the runtime state. compile() checks graph structure (for example, that edges refer to defined nodes), not whether a loop will terminate.
 
 ---
 
@@ -677,16 +553,6 @@ C. Logging overhead is negligible for LLM-based systems because LLM inference la
 
 D. Guo et al. recommend logging because multi-agent systems are inherently unreliable, so practitioners should always expect failures and treat logging as a mandatory incident response mechanism.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Guo et al.'s recommendation is grounded in a specific diagnostic necessity: coordination failures and generation failures produce similar observable symptoms (incorrect final output) but require fundamentally different remediation. A coordination failure (e.g., an agent receiving a malformed handoff) requires architectural intervention; a generation failure (e.g., an LLM producing an incorrect answer despite correct input) requires prompt or model-level intervention. Without execution logs showing what each agent received as input and produced as output, it is impossible to determine which type of failure occurred. This diagnostic necessity applies to well-tested systems encountering novel inputs, not only to unreliable systems. The argument is analytical — about the information needed for correct diagnosis — not regulatory or performance-based.
->
-> ❌ **A is incorrect.** While compliance requirements may mandate logging in some regulated industries, Guo et al.'s argument is architectural and diagnostic — it is not primarily a regulatory compliance argument. The recommendation applies to all production MAS deployments regardless of regulatory context.
->
-> ❌ **C is incorrect.** The latency argument may be empirically true for many systems, but it does not address the developer's core concern about storage overhead and is not Guo et al.'s argument for logging. Even if logging had significant overhead, the diagnostic necessity (B) would still apply. Dismissing the overhead concern empirically without addressing the analytical reason for logging misses the more important argument.
->
-> ❌ **D is incorrect.** Guo et al. do not characterize multi-agent systems as "inherently unreliable" — they characterize them as systems whose failures require specific diagnostic capabilities that final-output inspection cannot provide. The recommendation is about diagnostic precision, not about pessimistic reliability assumptions.
-
 ---
 
 **Question 4.** A team must choose between CrewAI and LangGraph for a pipeline whose revision loop must be capped and whose every handoff must be logged for later review. Which assessment best applies the observability and customization dimensions?
@@ -699,17 +565,6 @@ C. They are equivalent, since both can call Python's logging module.
 
 D. CrewAI, because it needs fewer lines of code and verbosity is the most important criterion.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The requirements (capped revisions, per-handoff logging) are about control and visibility. LangGraph exposes them directly. CrewAI trades some of that control for speed of development, which is the right choice in other contexts (for example, quick prototypes). 
->
-> ❌ A — Readability of role definitions is not the same as an inspectable execution trace. 
-> 
-> ❌ C — Logging can be added to either, but the amount of effort and the granularity of what is captured differ. 
->
-> ❌ D — Fewer lines of code help development speed but do not satisfy the stated requirements.
-
-
 ---
 
 **Question 5.** The LangChain video demonstrates two multi-agent architectures — swarm and supervisor — using LangGraph with Ollama. The supervisor architecture uses a routing LLM call to decide which specialist to invoke next. What is the specific architectural risk of using an LLM to make routing decisions, and what is the most robust structural mitigation?
@@ -721,16 +576,6 @@ B. LLM-based routing is non-deterministic: the same state may produce different 
 C. LLM-based routing may route to agents that do not exist in the StateGraph, causing a KeyError at runtime; the mitigation is to add a try-except block around the routing function call.
 
 D. LLM-based routing requires a more capable and expensive model than the specialist agents, increasing the cost of the supervisor node disproportionately; the mitigation is to use a smaller, faster model for routing decisions only.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The Reading Guide identifies LLM-based routing non-determinism as the specific risk: the supervisor LLM inspects the current state and produces a routing decision as natural language output (e.g., "route to the research specialist"), but this output may vary across runs for identical inputs due to the LLM's temperature setting and sampling stochasticity. In a system where routing correctness is a reliability requirement, non-deterministic routing makes the system behavior difficult to test (test results may not reproduce), audit (the execution trace may differ from previous runs for the same input), and debug (a routing failure may not reproduce in a debug run). The mitigations are: (1) implement routing as a deterministic Python function that inspects state fields (e.g., `if state['subtask_type'] == 'research': return 'researcher'`); or (2) constrain the routing LLM to structured output and validate the output against the set of valid node names before acting on it — a partial mitigation that retains LLM flexibility while reducing the risk of invalid or inconsistent routing decisions.
->
-> ❌ **A is incorrect.** Routing latency from an additional LLM inference call is a real cost, but caching routing decisions is not the appropriate mitigation — routing decisions are state-dependent, and the same query state may legitimately require different routing at different points in a conversation or task. Caching a routing decision from a prior run and applying it to a different state is architecturally incorrect.
->
-> ❌ **C is incorrect.** A KeyError from routing to a non-existent node is a real implementation risk, but it is not the primary architectural risk of LLM-based routing. This error would occur only if the routing LLM produces a node name not registered in the StateGraph — a specific implementation failure that would manifest on the first test run and is easily caught. The more significant and persistent risk is non-determinism, which may not be obvious from initial testing.
->
-> ❌ **D is incorrect.** Model cost differential is a valid engineering consideration for production deployments, but it is a resource optimization concern, not the primary architectural risk of LLM-based routing. The primary architectural risk — non-determinism and its implications for reproducibility and auditability — exists regardless of whether the routing model is expensive or cheap.
 
 ---
 
@@ -750,16 +595,6 @@ C. "Disobey Task Specification" — use structured output schemas that enforce t
 
 D. "Reasoning-Action Mismatch" — add a step comparing the critic's stated plan to its executed action.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** This is "Incorrect Verification" (9.1%) — the verifier accepts flawed output as correct. The critic performs its evaluation but produces a wrong judgment because its criteria don't include factual consistency. The mitigation: use multiple independent verifiers and verify against all criteria in a structured checklist cross-referencing the research output.
->
-> ❌ **A is incorrect.** "Ignored Other Agent's Input" describes an agent disregarding another's information during execution. Here the critic evaluates the analyst's work — it isn't ignoring input, it's verifying incorrectly.
->
-> ❌ **C is incorrect.** "Disobey Task Specification" means the agent deviates from its instructions. The critic may be following its instructions — the instructions themselves are incomplete (missing a factual check criterion).
->
-> ❌ **D is incorrect.** "Reasoning-Action Mismatch" means an agent says one thing but does another. The scenario describes incorrect judgment, not a disconnect between plan and action.
-
 ---
 
 **Question 2.** A pipeline enters an infinite revision loop. The critic never approves the analyst's output. A practitioner proposes telling the critic to "be less strict" in its prompt. Which diagnosis and fix are correct?
@@ -771,18 +606,6 @@ B. Unaware of Termination Conditions. The routing logic has no exit other than a
 C. Loss of Conversation History. Add external memory. 
 
 D. Disobey Role Specification. Narrow the critic's tools.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** The system has no explicit termination criterion beyond approval. A structural stop (a revision cap) guarantees termination. A prompt nudge only changes probabilities. 
->
-> 
-> ❌ A — Step Repetition means repeating the same action without progress. Here each revision differs, and the loop persists because nothing ends it. 
->
-> ❌ C — The problem is not lost context. 
-> 
-> ❌ D — The critic is not acting outside its role.
-
 
 ---
 
@@ -796,16 +619,6 @@ C. MAST applies only to LangGraph-based systems.
 
 D. MAST's three categories map one-to-one to the three frameworks (LangGraph, AutoGen, CrewAI).
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** MAST is empirically grounded — derived from coding real failures, validated for inter-rater reliability, and scoped to the observed dataset. The authors do not claim exhaustiveness for all future systems.
->
-> ❌ **A is incorrect.** Proving a taxonomy is exhaustive would require demonstrating no other failure modes exist — the paper does not claim this.
->
-> ❌ **C is incorrect.** MAST is framework-agnostic, analyzing failures across six different frameworks.
->
-> ❌ **D is incorrect.** The three categories are failure types, not framework labels. Any framework can exhibit any failure category.
-
 ---
 
 **Question 4.** An analyst agent states in its reasoning trace: "I will focus on the three key findings from the research." It then produces output covering five unrelated topics. Under MAST, which failure mode is this, and what mitigation addresses it?
@@ -818,16 +631,6 @@ C. "Disobey Task Specification" — use structured output schemas that enforce t
 
 D. "Information Withholding" — design agents with explicit output schemas that mandate passing all relevant context forward.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** "Reasoning-Action Mismatch" (13.2%) — the second most prevalent failure mode overall — describes exactly this: the agent's stated reasoning ("focus on three findings") does not match its action (covers five unrelated topics). The mitigation: add a verification step comparing plan to output before handoff.
->
-> ❌ **A is incorrect.** "Task Derailment" is collective drift away from the objective across multiple agents. This scenario is a single agent's internal disconnect between plan and action.
->
-> ❌ **C is incorrect.** "Disobey Task Specification" means deviating from assigned instructions. Here the agent's own reasoning is correct — it's the action that diverges from its own plan, not from external instructions.
->
-> ❌ **D is incorrect.** "Information Withholding" is about failing to share relevant information with other agents, not about internal plan-action inconsistency.
-
 ---
 
 **Question 5.** A pipeline completes a research task successfully, but the researcher agent continues executing — generating additional summaries, re-querying sources, and appending redundant content to the output. Which MAST failure mode is this, and what is the correct mitigation?
@@ -839,16 +642,6 @@ B. "Premature Termination" — add a high-level objective verifier that checks w
 C. "Unaware of Termination Conditions" — define explicit completion criteria in the task prompt and add a post-step check that evaluates whether those criteria have been met.
 
 D. "Task Derailment" — insert objective-check gates to prevent drift from the original goal.
-
-> **Correct Answer: C**
->
-> ✅ **C is correct.** "Unaware of Termination Conditions" (12.4%) — the third most prevalent failure mode — describes an agent continuing after the task is complete because it lacks explicit criteria for recognizing when to stop. The mitigation: define completion criteria and add a post-step evaluation gate.
->
-> ❌ **A is incorrect.** "Step Repetition" is repeating the same action without progress. This agent is doing different things (summaries, re-queries, appending) — it's not stuck in a loop, it simply doesn't know when to stop.
->
-> ❌ **B is incorrect.** "Premature Termination" is the opposite problem — stopping too early. This agent stops too late.
->
-> ❌ **D is incorrect.** "Task Derailment" is collective drift from the objective. This agent stays on-topic (still doing research) — it just doesn't recognize the task is already done.
 
 ---
 
@@ -868,16 +661,6 @@ C. (4.2 − 3.9) / 4.2 = 7.1%. This measures accuracy improvement, not token ove
 
 D. 47 / 12 = 3.9. Latency ratio is the correct metric because users care about speed more than cost.
 
-> **Correct Answer: A**
->
-> ✅ **A is correct.** (18,400 − 4,200) ÷ 4,200 = 338% relative token cost. The pipeline used about 4.4× the tokens for a 0.3-point (7.7%) accuracy gain. Whether this is justified depends on the deployment context. This is the relative token cost. The coordination share (tokens spent on agent-to-agent messages ÷ total tokens) needs the per-message token counts, which are not given here.
->
-> ❌ **B is incorrect.** The formula is wrong (must subtract before dividing), and "always too expensive" is the kind of unqualified claim the module rejects. Context determines whether overhead is justified.
->
-> ❌ **C is incorrect.** This formula calculates accuracy improvement, not coordination overhead. They are separate metrics.
->
-> ❌ **D is incorrect.** Latency is a separate evaluation dimension, not the coordination overhead ratio. The overhead ratio specifically measures token cost.
-
 ---
 
 **Question 2.** Wu et al.'s AutoGen paper shows MAS outperforms single-agent GPT-4 on code generation. What is the main limitation when generalizing these results to other tasks?
@@ -889,16 +672,6 @@ B. Code generation naturally decomposes into stages (spec → design → code �
 C. The evaluation is biased because single-agent GPT-4 is weaker than the multi-agent ensemble.
 
 D. All published MAS benchmarks are unreliable, so practitioners must always run their own evaluations.
-
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Code generation decomposes naturally into stages with well-defined outputs, which favors multi-agent designs, as MetaGPT's spec → design → code → test pipeline shows. Tasks that need holistic reasoning may not show the same advantage. 
->
-> ❌ **A is incorrect.** Selection bias is about task selection, not author affiliation. The critique is that the chosen task happens to favor MAS, not that the authors are biased.
->
-> ❌ **C is incorrect.** Wu et al. use the same underlying model for both conditions, so the comparison is fair. Performance differences are attributable to architecture, not model capability.
->
-> ❌ **D is incorrect.** The critique is more targeted: results from easily decomposable tasks should not be assumed to generalize to all tasks. Published results are still informative within their scope.
 
 ---
 
@@ -912,16 +685,6 @@ C. It fails to calculate the coordination overhead ratio, which is required befo
 
 D. It needs to be longer — at least 300 words of analysis.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** A formal recommendation requires three things: (1) a clear position — is MAS warranted or not; (2) the conditions under which that position holds (e.g., "when accuracy gain > 0.3 points AND cost per query < $X"); (3) what would change the recommendation. "Both have trade-offs" delivers none of these — it is a description of results, not a recommendation a decision-maker can act on.
->
-> ❌ **A is incorrect.** Acknowledging trade-offs is necessary context, but a recommendation must go further and commit to a course of action with stated conditions.
->
-> ❌ **C is partially valid** but not the main issue. Calculating the ratio is required, but the primary failure is the absence of a committed position.
->
-> ❌ **D is incorrect.** Quality is defined by analytical rigor, not word count. A concise recommendation with clear boundary conditions is better than a long description without a conclusion.
-
 ---
 
 **Question 4.** MetaGPT benchmarks against both single-agent GPT-4 and another MAS framework (ChatDev). Why is comparing against another MAS framework valuable?
@@ -934,16 +697,6 @@ C. It validates that the benchmark task is suitable for multi-agent systems.
 
 D. More experimental conditions increase statistical power.
 
-> **Correct Answer: B**
->
-> ✅ **B is correct.** Comparing against a single agent only shows that MAS helps. Comparing against another MAS shows that MetaGPT's specific choices (role specification, shared message pool, sequential pipeline) are better than alternative MAS designs — a more precise and useful conclusion.
->
-> ❌ **A is incorrect.** The advantage is analytical insight, not compliance with publication requirements.
->
-> ❌ **C is incorrect.** Comparing two MAS on the same task doesn't address selection bias, which is about task choice.
->
-> ❌ **D is incorrect.** Statistical power comes from more trials per condition, not more conditions.
-
 ---
 
 **Question 5.** A practitioner benchmarks a document classification system (10,000 docs/day): single-agent 91% accuracy, multi-agent 93%, coordination overhead 180%. Which recommendation is most appropriate?
@@ -955,17 +708,6 @@ B. MAS is not warranted — 180% overhead exceeds the 40% threshold, so the arch
 C. MAS may be warranted if the 2-point accuracy gain translates to enough business value to justify the token cost at 10,000 docs/day. Calculate cost-per-classification, check latency requirements, and test whether single-agent prompt optimization could close the accuracy gap before committing to MAS.
 
 D. The benchmark is insufficient — at least 30 trials are needed before any recommendation is possible.
-
-> **Correct Answer: C**
->
-> ✅ **C is correct.** This is a qualified recommendation: it takes a conditional position, specifies what evidence would confirm it, and identifies a prerequisite (test prompt optimization first). At scale, 180% overhead is a specific dollar amount that must be weighed against what 2% more accurate classification is worth to the business.
->
-> ❌ **A is incorrect.** "Always justifies" is an unqualified claim. A 2-point gain may matter little in low-stakes routing but matter greatly in high-stakes classification. Context determines value.
->
-> ❌ **B is incorrect.** The 40% guideline applies to coordination share, not to relative token cost, and it is a signal to investigate simplification, not a veto. A 180% relative token cost may still be worthwhile if the accuracy gain has enough business value.
-
->
-> ❌ **D is incorrect.** Statistical limitations should be noted as a qualifying condition, but "no recommendation possible" is too strong. A qualified recommendation can be made while acknowledging limited sample size.
 
 ---
 

@@ -567,13 +567,13 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 ---
 --> 
 
-# PART II — QUIZZES AND ANSWER KEYS
+# PART II — QUIZZES
 
 ---
 
 ## Chapter 1 Quiz: Reasoning Paradigms
 
-**Instructions:** Select the single best answer for each question. The answer key with instructor feedback follows immediately after the quiz.
+**Instructions:** Select the single best answer for each question. Submit your answers in D2L Brightspace. Your instructor controls when feedback is released.
 
 ---
 
@@ -622,71 +622,9 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-### Answer Key — Chapter 1 Quiz
-
-**Question 1 — Correct Answer: B**
-
-Chain-of-thought prompting adds intermediate reasoning steps to few-shot exemplars, prompting the model to produce its own step-by-step reasoning trace before arriving at an answer.
-
-*Feedback for incorrect choices:*
-
-- **A (Fine-tuning):** CoT is a prompting technique applied at inference time — it requires no fine-tuning and does not modify model weights. Fine-tuning is a separate training procedure.  
-- **C (Context window architecture):** CoT does not modify the model's architecture or context window size. It uses the existing context window to inject reasoning steps as text.  
-- **D (Retrieved documents):** CoT prompting adds intermediate reasoning steps; it does not itself retrieve documents. Retrieval-Augmented Generation (RAG) adds retrieved information to the model's context rather than replacing its learned (parametric) knowledge. ReAct can retrieve information through tools. A model using CoT can also reason over information supplied in the prompt.
-
----
-
-**Question 2 — Correct Answer: C**
-
-Wei et al. described CoT as an emergent capability because strong gains appeared at larger model scales in their experiments. Smaller models sometimes produced illogical reasoning steps and performed worse than with standard prompting. The results varied by model and task, so they do not establish one size cutoff for every CoT application.
-
-*Feedback for incorrect choices:*
-
-- **A (Proportional improvement):** The paper did not find that every model benefited in proportion to its size. Some smaller models performed worse with CoT, while larger models showed substantial gains on several tasks. A team should check whether CoT helps its chosen model on its intended task.  
-- **B (100 billion parameter threshold):** Wei et al. discussed gains around the 100-billion-parameter scale, but their results varied by model and task. That finding does not establish a rule that CoT should only be used above that size. Teams should evaluate CoT on their intended use case.  
-- **D (Architecture type):** Wei et al.'s emergent CoT finding is specific to large-scale models; the paper does not make cross-architecture comparisons involving RNNs. This is outside the scope of the assigned reading.
-
----
-
-**Question 3 — Correct Answer: B**
-
-In the ReAct loop, the Observation phase feeds the output of a tool call back into the model's context, allowing the model to update its reasoning with real-world information before generating the next Thought.
-
-*Feedback for incorrect choices:*
-
-- **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observation phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observation phase receives the result.  
-- **C (Final answer):** During a Thought step, the model may decide it has enough information to answer. Producing the Final Answer then ends the ReAct loop. The Observation phase supplies a tool result; it does not produce the model's final answer.  
-- **D (System prompt update):** With a fixed system prompt, the wording is set before the ReAct loop begins and stays the same during the loop. Observations are appended to the running conversation context, not to the system prompt.
-
----
-
-**Question 4 — Correct Answer: C**
-
-Tree of Thoughts is designed for problems with large state spaces, multiple possible solution paths, and costly early commitment — it explicitly supports branching, evaluation of intermediate states, and backtracking.
-
-*Feedback for incorrect choices:*
-
-- **A (CoT):** Basic CoT produces one reasoning chain at a time. It can help with multi-step problems, but a chain alone does not provide a structured search across alternative paths. This task calls for comparing alternatives before committing; the ability to reason without external tools does not meet that requirement by itself.  
-- **B (ReAct):** ReAct can revise its plan after tool results and recover from some errors. Its basic Thought/Action/Observation loop follows a sequence of steps; it does not by itself organize alternative paths into a search tree. ToT adds explicit evaluation and backtracking to explore alternatives before committing.  
-- **D (LATS cost):** LATS still requires model calls to generate and evaluate alternative paths; tool results do not remove that work. Its tree search can add computational cost and latency. It may be useful when those costs are justified by the task, but it is not automatically the best choice for every planning problem.
-
----
-
-**Question 5 — Correct Answer: B**
-
-LATS combines deliberate tree search over reasoning paths (ToT), grounded tool use (ReAct), and reinforcement learning-inspired self-reflection. The model uses feedback from actions to help evaluate search nodes. After a failed attempt, the model generates a self-reflection about what went wrong and how to improve later attempts.
-
-*Feedback for incorrect choices:*
-
-- **A (CoT \+ RAG \+ fine-tuning):** This conflates LATS with retrieval-augmented generation and training techniques. LATS builds on ToT and ReAct architecturally; it does not require fine-tuning, and RAG is a separate retrieval mechanism.  
-- **C (Retrieval methods):** Sparse retrieval, dense retrieval, and re-ranking are components of RAG pipeline design (Module 3), not of LATS. LATS is a reasoning architecture, not a retrieval architecture.  
-- **D (Prompt engineering dimensions):** System prompt engineering, tool description design, and output format constraints are three of the four dimensions of behavioral control covered in Chapter 4. The list leaves out few-shot CoT scaffolds. These describe how prompts guide agent behavior; they are not the three elements that LATS combines.
-
----
-
 ## Chapter 2 Quiz: Tool Integration Architecture
 
-**Instructions:** Select the single best answer for each question. The answer key with instructor feedback follows immediately after the quiz.
+**Instructions:** Select the single best answer for each question. Submit your answers in D2L Brightspace. Your instructor controls when feedback is released.
 
 ---
 
@@ -735,71 +673,9 @@ LATS combines deliberate tree search over reasoning paths (ToT), grounded tool u
 
 ---
 
-### Answer Key — Chapter 2 Quiz
-
-**Question 1 — Correct Answer: B**
-
-Tool descriptions in `BaseTool` objects are a primary signal for tool selection at inference time. During a reasoning step, the model uses these descriptions alongside the task, instructions and available tool results to decide which tool to call.
-
-*Feedback for incorrect choices:*
-
-- **A (Lookup table):** There is no intent-to-tool lookup table in `create_agent`. Tool selection is driven by the LLM's inference over tool descriptions at each reasoning step — it is a language understanding problem, not a rule-based lookup.  
-- **C (System prompt enumerates tools):** The system prompt provides behavioral instructions, including the agent's role and output format constraints, and can guide tool use. The available tools are supplied through `tools`; the system prompt does not automatically list them or set their calling order. The model uses the tool descriptions and current context to choose a tool.  
-- **D (response\_format specifies tool):** `response_format` constrains the structure of the agent's *final* output. It does not determine which tools are called during the intermediate reasoning steps.
-
----
-
-**Question 2 — Correct Answer: C**
-
-Unclear argument specifications can lead the model to invent unsupported values or produce an invalid query. For example, it may use SQL syntax or a clause that the database does not support. The tool or database may reject an invalid query. An invented value can also pass input checks and still be wrong. Missing return-format information creates a separate risk: the agent may misinterpret the result.
-
-*Feedback for incorrect choices:*
-
-- **A (Agent refuses to call tool):** An incomplete description does not guarantee refusal. The agent may still attempt a query using the information available, leaving it to fill in the missing details. That creates a risk of invented or invalid inputs.  
-- **B (Wrong tool selected):** Unclear descriptions of what a tool does or when to use it can lead to tool-selection errors. Here, the tool's database-query purpose is given, while the missing SQL dialect and length limits concern its inputs. C addresses those omissions more directly.  
-- **D (Factory error at initialization):** SQL dialect, length limits and return format describe how to use this tool. Leaving them out does not by itself mean a required `create_agent` field is missing. Invalid tool definitions can cause setup errors, but that is a different issue.
-
----
-
-**Question 3 — Correct Answer: B**
-
-Middleware provides hooks: functions that run at selected points in agent execution, such as before or after a model call. For monitoring, these functions can record model and tool activity without changing the agent's instructions. Middleware can also be configured to change prompts, retry calls or limit tool use; monitoring is one use, not its only role.
-
-*Feedback for incorrect choices:*
-
-- **A (Modifies reasoning logic):** The logging code runs through the middleware hooks; it does not need to add logging instructions to the model's prompt. Middleware can change behavior, but that is not required to observe a run.  
-- **C (Replaces system prompt):** Middleware can modify the system prompt when configured to do so. It does not automatically replace it with a logging-aware prompt at the start of each session. Monitoring hooks can record activity without making that change.  
-- **D (Batch execution at loop end):** The agent normally receives tool results during the loop and uses them to choose its next step. Holding every tool call until the loop ends would remove that feedback. Monitoring hooks can record calls and results as they occur; they do not require this batch-execution scheme.
-
----
-
-**Question 4 — Correct Answer: B**
-
-The lesson requires negative specification: stating when a tool should not be used. Here, the description should tell the agent not to send unverified data or content the user has not confirmed. These restrictions belong alongside the required arguments and output format. The description guides the agent; it does not by itself enforce those restrictions.
-
-*Feedback for incorrect choices:*
-
-- **A (Recipient format only):** The subject and body are inputs to the email tool, even when the agent drafts them. Specifying only the recipient format leaves their requirements and the sending conditions unclear, increasing the risk of incorrect or inappropriate messages.  
-- **C (Tool description unnecessary):** Tool descriptions give the agent details about the tool's function, appropriate uses, required arguments, output format and possible errors. Reasoning ability does not replace that information. Without error guidance, the agent may mistake an error response for valid task data.  
-- **D (System prompt alone sufficient):** The system prompt can set rules for the whole agent, including email restrictions. The email tool description still needs its own use conditions, required arguments and output format so the agent can apply those rules when calling it.
-
----
-
-**Question 5 — Correct Answer: C**
-
-`create_agent` uses LangGraph to manage state, loop control and tool dispatch. LangGraph supports checkpointing: saving state so a run can resume. It also supports streaming (showing intermediate output as it arrives) and multi-agent orchestration (coordinating multiple agents). `AgentExecutor` already supported streaming; the change is using LangGraph to manage the agent's workflow. These capabilities require the appropriate configuration or execution method.
-
-*Feedback for incorrect choices:*
-
-- **A (More than three tools):** `AgentExecutor` already supported a tool registry with more than three tools. That capability does not distinguish the LangGraph-backed architecture.  
-- **B (OpenAI model support):** `AgentExecutor` also supported OpenAI models as backends. LLM backbone compatibility is not the architectural change introduced by `create_agent`'s LangGraph integration.  
-- **D (No system prompt required):** The ability to run without a system prompt is not specific to the LangGraph transition. Both `AgentExecutor` and `create_agent` support optional system prompts. The architectural advantage of LangGraph is stateful execution and orchestration compatibility.
-
----
-
 ## Chapter 3 Quiz: Reasoning Trace Interpretation and Critique
 
-**Instructions:** Select the single best answer for each question. The answer key with instructor feedback follows immediately after the quiz.
+**Instructions:** Select the single best answer for each question. Submit your answers in D2L Brightspace. Your instructor controls when feedback is released.
 
 ---
 
@@ -855,71 +731,9 @@ Which failure class does Thought 6 represent?
 
 ---
 
-### Answer Key — Chapter 3 Quiz
-
-**Question 1 — Correct Answer: B**
-
-Using web search to perform this calculation is an incorrect tool selection, visible at the Act step. Web search retrieves information from the internet; a Python REPL or calculator tool can perform arithmetic. Here, the search returned a page about mathematical methods rather than a computed answer.
-
-*Feedback for incorrect choices:*
-
-- **A (Faulty reasoning):** Faulty reasoning involves an incorrect premise or logical inference, such as using the wrong mathematical formula. An agent can recognize that arithmetic is needed yet choose an unsuitable tool. This scenario shows that tool-selection error; it does not show a faulty formula or calculation in a Thought step.  
-- **C (Observation misinterpretation):** Observation misinterpretation means misreading a tool's response, which can include an error message. Here, the search tool returned a page about mathematical methods. It retrieved information, but the task required a calculation. The scenario identifies an unsuitable tool choice; it does not describe the agent misreading the page.  
-- **D (Malformed tool call):** A malformed tool call contains invalid or incorrectly formatted arguments. This scenario shows an unsuitable tool choice for arithmetic; it gives no evidence that the search query was incorrectly formatted.
-
----
-
-**Question 2 — Correct Answer: C**
-
-The Observation correctly contains the price data; the failure occurs in the subsequent Thought step, where the agent generates an incorrect description of what the Observation contained. This is observation misinterpretation: the tool performed correctly, but the agent's reading of its output was wrong.
-
-*Feedback for incorrect choices:*
-
-- **A (Malformed tool call):** A malformed tool call has invalid or incorrectly formatted arguments at the Act step. Such a call may fail to execute or return an error. Here, the tool returned the correct price data; the mistake described is Thought 4's claim that no data was returned.  
-- **B (Faulty reasoning):** Thought 4 does contain an incorrect premise, so B describes a broader reasoning problem. C is more specific: Thought 4 misrepresents the price data returned in Observation 3. This points the investigation toward how the agent interprets tool output. Its format or documentation may need clarification; prompt instructions or model behavior may also contribute. The trace does not establish which caused the mistake.  
-- **D (Incorrect tool selection):** Incorrect tool selection would mean the wrong tool was called. The scenario specifies that the tool returned valid price data — it was the right tool, correctly selected and correctly executed. The failure is entirely in the interpretation step.
-
----
-
-**Question 3 — Correct Answer: C**
-
-The tool returned an explicit error status (403, "Sender not authorized"). Thought 6's claim that the email was "sent successfully" directly contradicts the Observation. This is a clear case of observation misinterpretation — the agent failed to parse the error status correctly.
-
-*Feedback for incorrect choices:*
-
-- **A (Incorrect tool selection):** Thought 5 correctly identifies the email tool as appropriate for the task. The problem shown in Thought 6 is how the agent interprets the tool's response, not which tool it selected.  
-- **B (Malformed tool call):** Malformed tool calls have invalid or incorrectly formatted arguments, such as an invalid recipient format or a missing required field. This question asks about Thought 6, not the arguments supplied in Act 5. Observation 5 reports an authorization error: 403, "Sender not authorized". Thought 6 treats that error as success. The tool description should explain the error and how the agent should respond. That guidance can help prevent the misreading; it does not give the agent permission to send the email.  
-- **D (Faulty reasoning):** Thought 5 identifies the appropriate email tool, and the scenario states that the email content was correctly drafted. D describes a problem with the logic used to compose the email. The question asks about Thought 6, which misreads the tool's error response.
-
----
-
-**Question 4 — Correct Answer: C**
-
-The repeated searches, similar observations and incomplete answer point to a loop failure. Review the stopping conditions and any max-iteration limit already in place. A max-iteration limit caps repetition; it does not by itself produce a complete answer. Better self-assessment in the Thought steps can help the agent recognize a lack of progress and change strategy or stop. The trace does not establish the underlying cause, so these are changes to investigate and test.
-
-*Feedback for incorrect choices:*
-
-- **A (Model replacement):** Model replacement is rarely the most targeted fix for a loop failure. Loop failures often stem from missing stopping conditions or insufficient self-assessment prompting, both of which can be addressed through prompt engineering or system design before resorting to model change.  
-- **B (Observation misinterpretation):** Observation misinterpretation means misreading a tool's response. The scenario does not show how the agent interpreted the results from each call. It therefore does not establish B's claim that results were misread on all four occasions. Clarifying how to read the results could help if a misreading were found. Here, the repeated calls and incomplete answer more directly point to a loop failure.  
-- **D (Incorrect tool selection from the first step):** An unsuitable tool can contribute to repeated, unproductive calls. However, the scenario does not state the original task or describe the results closely enough to show that the tool was wrong from the first step. Repetition alone does not establish D's diagnosis. The observed pattern most directly supports investigating why the loop failed to make progress.
-
----
-
-**Question 5 — Correct Answer: B**
-
-Trace analysis helps practitioners identify the failure class and the pipeline component involved. They then use that evidence to investigate possible causes and choose a targeted change to test. This diagnostic process is the core competency developed in Chapter 3.
-
-*Feedback for incorrect choices:*
-
-- **A (Token consumption optimization):** Traces can show token consumption when that information is recorded. This can help developers track and reduce inference costs. Chapter 3 focuses on using traces to diagnose failures and improve agent quality.  
-- **C (EU AI Act compliance):** A reasoning trace can support transparency and auditing, but it does not automatically provide a complete audit log or establish compliance. Article 13 covers transparency and instructions for deployers of high-risk AI systems, including relevant information about logging. Chapter 5 examines Article 13; Chapter 3 focuses on diagnosing failures and identifying changes to test.  
-- **D (User data access verification):** Traces record reasoning steps and tool calls; whether they reveal unauthorized data access depends on what the tools log. Data access security is a system design and auditing concern, not the primary purpose of reasoning trace analysis as introduced in Chapter 3\.
-
----
-
 ## Chapter 4 Quiz: Prompt Engineering for Agent Behavioral Control
 
-**Instructions:** Select the single best answer for each question. The answer key with instructor feedback follows immediately after the quiz.
+**Instructions:** Select the single best answer for each question. Submit your answers in D2L Brightspace. Your instructor controls when feedback is released.
 
 ---
 
@@ -968,71 +782,9 @@ Trace analysis helps practitioners identify the failure class and the pipeline c
 
 ---
 
-### Answer Key — Chapter 4 Quiz
-
-**Question 1 — Correct Answer: B**
-
-Chapter 4 treats agent prompt engineering as a design discipline for specifying behavior. Its four dimensions are system instructions, tool descriptions, few-shot CoT scaffolds and output format constraints. Each can be configured separately and can affect reliability, but their effects can interact. For example, system instructions and tool descriptions can give conflicting guidance. These controls need to be tested both separately and together.
-
-*Feedback for incorrect choices:*
-
-- **A (Python requirement):** The lesson distinguishes the *scope and purpose* of the prompts. It does not define the difference by whether the developer knows Python.  
-- **C (Tool descriptions replaced by system instructions):** Tool descriptions remain one of the four dimensions. They guide when and how the agent uses individual tools. System instructions set the agent's broader role and constraints. Both can influence behavior; one does not replace the other.  
-- **D (Equivalent practices):** The lesson explicitly distinguishes agent prompt engineering from chatbot prompting in terms of scope, purpose, and professional discipline. Treating them as equivalent misses the chapter's central argument.
-
----
-
-**Question 2 — Correct Answer: B**
-
-Adding a clear instruction can help, but treating it as the whole fix is the patch approach the lesson warns against. As patches accumulate, their instructions can interact unpredictably, and the original problem may remain unresolved. The architectural approach defines the agent's role and behavioral boundaries at design time, tests them systematically and monitors violations in production. For this agent, review those boundaries, investigate the unwanted recommendations and test the correction with the other controls.
-
-*Feedback for incorrect choices:*
-
-- **A (Redeployment cost):** The lesson's concern is architectural: whether the change fits the agent's role and works with its other controls. It does not identify redeployment cost as the problem.  
-- **C (Fine-tuning required):** System instructions can guide the agent's behavior, so fine-tuning is not the only possible response to this problem. Their effectiveness still needs to be tested. The lesson warns against relying on isolated prompt additions, not against using system instructions as part of a coherent design.  
-- **D (Wrong dimension):** The investment recommendation constraint belongs in the system instructions dimension (role definition and scope constraints). Output format constraints govern response structure, not the content of what the agent may recommend.
-
----
-
-**Question 3 — Correct Answer: C**
-
-Few-shot chain-of-thought scaffolds demonstrate reasoning patterns through worked example traces. A trace that retrieves evidence before forming a conclusion gives the model a template to follow. The lesson assigns scaffolds the role of specifying "what patterns of reasoning the agent should follow." The example can guide the agent; its effectiveness still needs to be tested with the intended model and task.
-
-*Feedback for incorrect choices:*
-
-- **A (System instructions):** System instructions can state a reasoning rule, such as "always retrieve evidence before forming conclusions." Few-shot CoT scaffolds add a worked example showing how to follow it. Chapter 4 associates that demonstration with reasoning patterns; it does not establish that examples always work better than rules.  
-- **B (Output format constraints):** Requiring an "evidence" field before a "conclusion" field constrains the *output structure*, not the *reasoning process* that produces the output. An agent could still form its conclusion first and then populate the evidence field retroactively.  
-- **D (Tool descriptions):** Tool descriptions specify when and how individual tools should be used. They can include instructions about order, such as calling retrieval before synthesis. This option states that order as a rule; it does not demonstrate the reasoning pattern in a worked trace.
-
----
-
-**Question 4 — Correct Answer: B**
-
-`response_format` uses the Pydantic model as a schema defining the expected fields and data types. LangChain uses the provider's structured-output support or tool calling and validates the result against that schema. Validation is a hard constraint: output that fails the schema check is not accepted as a valid structured response. A format instruction in the system prompt is a soft constraint: it asks the model to comply but adds no validation by itself. Invalid output can lead to a correction attempt or an error, depending on the strategy and settings. Valid structure does not guarantee factually correct content.
-
-*Feedback for incorrect choices:*
-
-- **A (Backend compatibility):** Structured output needs support from the chosen model and provider for the selected strategy. That matters during setup, but the example describes a working structured-output path. The difference here is validation versus a prompt-only formatting request.  
-- **C (Timing difference):** The system prompt is included in model calls, including those that lead to tool use. `response_format` configures structured output during the agent's run. The relevant difference is schema validation, not the ordering claimed in C.  
-- **D (Token compression):** A Pydantic model defines the output schema. It does not automatically compress the JSON schema or reduce token count. The relevant difference here is that the response is checked against the schema.
-
----
-
-**Question 5 — Correct Answer: C**
-
-The lesson states: "define behavioral boundaries clearly at design time, test them systematically before deployment, and instrument the agent to detect and log behavioral violations in production." Naming a constraint and its mechanism is only the start. The documentation should also explain how the constraint was tested and how violations would be detected and logged.
-
-*Feedback for incorrect choices:*
-
-- **A (Token count):** Token count is an engineering optimization concern, not a test of architectural understanding. Knowing how many tokens the instruction adds does not demonstrate that the student understands how to validate that the constraint works or detect when it fails.  
-- **B (Parameter data type):** Knowing the data type of `system_prompt` is a technical implementation detail. It does not demonstrate understanding of the behavioral control architecture or the principle that behavioral boundaries must be tested and monitored.  
-- **D (response\_format alternative):** Choosing a suitable mechanism is a valid design question. But `response_format` checks output structure; it does not, by itself, verify the sources the agent uses. C asks how the constraint is tested and how violations are detected.
-
----
-
 ## Chapter 5 Quiz: Architectural Trade-off Assessment for Production Deployment
 
-**Instructions:** Select the single best answer for each question. The answer key with instructor feedback follows immediately after the quiz.
+**Instructions:** Select the single best answer for each question. Submit your answers in D2L Brightspace. Your instructor controls when feedback is released.
 
 ---
 
@@ -1085,68 +837,6 @@ Using the six-dimension framework, which of these four architectures is the best
 - B. Tree of Thoughts — explores multiple recommendation paths to select the best option  
 - C. ReAct — supports live inventory retrieval through tools and avoids the branching search of ToT and LATS  
 - D. Chain-of-Thought — produces the most interpretable traces, which would be useful if the team later needs to explain its recommendations
-
----
-
-### Answer Key — Chapter 5 Quiz
-
-**Question 1 — Correct Answer: B**
-
-Multi-objective optimization means considering several goals together when making a choice. Here, the practitioner evaluates all six dimensions. Improving one, such as accuracy, may worsen another, such as cost or interpretability. The choice depends on the deployment's priorities and constraints.
-
-*Feedback for incorrect choices:*
-
-- **A (Accuracy always primary):** Accuracy is one of the six dimensions, but it is not always the main selection criterion. Tight latency limits, regulatory requirements for interpretability or limited computing budgets may make other dimensions decisive.  
-- **C (Parallel deployment):** The framework guides architecture selection before deployment. Testing ReAct and ToT can provide evidence for that decision, but running them in parallel is not required. A comparison still needs to reflect the deployment's priorities across all six dimensions.  
-- **D (Equal-weight average):** The lesson does not assign equal weights to all six dimensions. Their importance depends on the deployment. For example, a healthcare deployment may prioritize safety/risk, while a real-time consumer product may prioritize latency.
-
----
-
-**Question 2 — Correct Answer: B**
-
-ReAct's sequential Thought/Action/Observation trace can help reviewers follow the recorded steps, including tool calls and results. LATS's branching trace can require additional review of alternatives and how a path was selected. This makes B the best answer about support for transparency. A readable trace alone does not establish compliance: Article 13 also addresses instructions for use, including capabilities and limitations. Recorded Thoughts may not accurately explain how the model reached its answer.
-
-*Feedback for incorrect choices:*
-
-- **A (LATS for accuracy):** A focuses on accuracy. Even if LATS improves accuracy, deployers still need to interpret its outputs and use them appropriately. Higher accuracy does not remove that transparency requirement.  
-- **C (CoT for minimal disclosure):** A model using CoT can work with documents supplied in its prompt. Those documents can come from external sources even without tool calls. CoT alone does not retrieve current documents or legal data. Avoiding tool calls does not remove Article 13's transparency and information requirements.  
-- **D (ToT for accuracy):** ToT also explores branching reasoning paths. Reviewing alternatives can add work, but a branching structure does not itself make a system noncompliant. D is wrong because it claims assured accuracy rather than explaining support for transparency.
-
----
-
-**Question 3 — Correct Answer: B**
-
-LATS searches across alternative reasoning and action paths. A reviewer may need to examine the actions and observations on other paths, the scores used to evaluate them, and why paths were continued or set aside. This can add work beyond following one sequence of steps. The final path alone may not show how the search arrived at its choice.
-
-*Feedback for incorrect choices:*
-
-- **A (Encrypted by default):** The LATS method does not require traces to be encrypted. Encryption and access controls depend on how a system is implemented. The challenge described here is reviewing branching search, even when the trace is readable.  
-- **C (Proprietary format):** LATS does not require a proprietary trace format. Storage formats depend on the implementation. Even with a readable format, reviewers may need to compare branches and understand how a path was selected.  
-- **D (Longer but not harder):** More LLM calls can increase reading time. Branching also adds decisions to examine: how candidate states were scored by the node-quality heuristics, why some paths were explored further, and how the final path was selected.
-
----
-
-**Question 4 — Correct Answer: B**
-
-Map helps a team understand its deployment context and identify risks and potential impacts. The course's six dimensions help structure that assessment. It informs architecture selection alongside work under Govern, Measure and Manage.
-
-*Feedback for incorrect choices:*
-
-- **A (Govern):** Govern provides organizational policies, responsibilities and a culture for managing AI risk. It supports the other functions throughout the AI lifecycle. This question focuses on identifying risks in a particular deployment, which is the role of Map.  
-- **C (Measure):** Measure uses qualitative and quantitative methods to assess AI risks and evaluate whether a system meets risk thresholds. This work can happen before deployment and continue during operation. It can inform architecture selection; the activity described here focuses on identifying risks in context.  
-- **D (Manage):** Manage uses mapped and measured risks to prioritize responses and put risk controls into practice. Choosing an architecture to reduce a risk can be part of that work. Here, the team is establishing the risk context that informs its choice. Manage also covers ongoing monitoring and incident response.
-
----
-
-**Question 5 — Correct Answer: C**
-
-ReAct is the best starting point among these four options because it supports live inventory retrieval without adding a branching search. That makes it a reasonable candidate when latency and cost matter. The scenario accepts moderate accuracy and does not impose a regulatory interpretability requirement. However, ReAct does not guarantee either responses under 500 ms or acceptable recommendation quality. The team would need to measure both with its chosen model, tools and workload.
-
-*Feedback for incorrect choices:*
-
-- **A (LATS):** LATS adds generation and evaluation of search branches, which can increase cost and response time. A possible accuracy benefit does not show that it can meet the 500 ms deadline. The lesson recommends LATS "when cost and latency constraints permit."  
-- **B (Tree of Thoughts):** ToT generates and evaluates alternative reasoning paths, adding computation. The scenario does not establish a large search space or a need for backtracking. It also does not explain how intermediate states could be meaningfully evaluated. The strict latency requirement weighs against adding this search without evidence of a benefit.  
-- **D (Chain-of-Thought):** CoT can reason over inventory data supplied in its prompt, but CoT alone does not retrieve current inventory. Another component would have to supply it. Interpretability may still be useful without a regulatory requirement, but a reasoning trace does not guarantee a faithful explanation or provide the missing retrieval capability.
 
 ---
 

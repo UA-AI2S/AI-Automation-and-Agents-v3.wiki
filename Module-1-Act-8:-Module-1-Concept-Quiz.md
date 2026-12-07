@@ -21,12 +21,7 @@ B. Belief <br>
 C. Desire <br>
 D. Obligation
 
-Answer: **B**
-
-- Intentions are desires the agent has committed to act upon, representing a plan rather than a model of the environment.
-- Beliefs represent the information attitudes of the agent, constituting its internal model of the world which is subject to change upon new perceptions.
-- Desires represent pro-attitudes of states of affairs the agent wishes to bring about, rather than its knowledge of the current state.
-- Obligations are social or contractual constraints on behavior, not the agent's internal knowledge base.
+Submit the quiz in D2L Brightspace to receive feedback.
 
 ---
 

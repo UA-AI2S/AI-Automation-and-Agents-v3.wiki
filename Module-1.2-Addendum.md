@@ -870,7 +870,7 @@ D. Manage — because completing the Workflow Audit is itself a management actio
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** Map builds an understanding of an AI system's context, risks, and potential impacts on stakeholders. In the Workflow Audit, you describe three real workflows, assess their rule-based specification and consequence severity, and document possible consequences of automation errors, including who could be affected. This is a foundational Map exercise, not a complete application of the function. The mapping and assessment inform the project's later tool recommendation and any future implementation.
+> ✅ **C is correct.** Map builds an understanding of an AI system's context, risks, and potential impacts on stakeholders. In the Workflow Audit, you describe two real workflows, assess their rule-based specification and consequence severity, and document possible consequences of automation errors, including who could be affected. This is a foundational Map exercise, not a complete application of the function. The mapping and assessment inform the project's later tool recommendation and any future implementation.
 >
 > The ratings overlap with Measure, but Map best fits the project's focus on understanding candidate workflows and their risks. Map informs Measure and Manage. All four functions are connected and iterative, not a fixed sequence. Organizations revisit Map as systems and their contexts change.
 >

@@ -59,7 +59,7 @@ ________________________________________________________________________________
 **Course design**
 
 * [**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Development-Plan)
-* [**Course Syllabus v2.0**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf) 
+* [**Archived course syllabus v2.0**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf) · [Current two-workflow audit](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1:-Activities#d-hands-on-project---workflow-audit)
 * [**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Formal-Learning-Design-Information)
 
 ***

@@ -220,14 +220,18 @@ what format the agent's outputs must conform to (output format constraints). You
 
 ### i. Chapter 5 Lesson (~7 min)
 
-Selecting a reasoning architecture is not a purely technical decision. It is a multi-objective
-optimization problem with six dimensions that professional practitioners must evaluate explicitly.
+Choosing a reasoning architecture involves trade-offs. In your Project Proposal, use the six criteria from the [Chapter 5 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-lesson--the-six-dimension-trade-off-framework) to explain why the architecture fits your task.
 
-The architecture justification in your Project Proposal must document your reasoning across
-all six dimensions - not just the technical choice, but the evidence-based justification for that
-choice given the specific problem context.
+1. Task complexity / state space
+2. Computational cost / latency
+3. Accuracy requirements
+4. Interpretability / auditability
+5. Tool use requirements
+6. Safety / regulatory risk
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>
+The diagram offers another perspective on putting an architecture into production. It includes scalability and organizational integration. Use the six criteria above when writing your assignment.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" alt="Production trade-offs: latency, cost per inference, reliability and error rate, scalability, interpretability and explainability, and organizational integration." width=800></p>
 
 Article 13 of the EU AI Act requires sufficient transparency for deployers of high-risk AI systems to interpret their outputs and use them appropriately. A branching LATS trace may take more work to explain than a single ReAct path. The architecture alone does not determine compliance.
 

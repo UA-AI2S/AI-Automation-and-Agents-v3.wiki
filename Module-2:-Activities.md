@@ -102,7 +102,7 @@ selecting ReAct over ToT, I prioritize lower token cost and faster inference tim
 accepting a lower ceiling on reasoning depth for multi-hypothesis tasks. This is
 appropriate given the intended deployment in a high-volume commercial context where
 inference cost is a primary constraint.'
-* The Architectural Specification Brief produced must document your reasoning across all six dimensions
+* In your Architectural Specification Brief, explain your choice using all six [Chapter 5 reading-guide criteria](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-lesson--the-six-dimension-trade-off-framework): task complexity / state space, computational cost / latency, accuracy requirements, interpretability / auditability, tool use requirements, and safety / regulatory risk.
 
 | HINT |
 | :-- |
