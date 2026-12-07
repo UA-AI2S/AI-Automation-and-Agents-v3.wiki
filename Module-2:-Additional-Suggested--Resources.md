@@ -173,7 +173,16 @@ print(result["messages"][-1].content)
 * The system prompt is a plain string passed as `system_prompt`. There is no prompt template with `{input}` and `{agent_scratchpad}` placeholders.
 * The agent's input and output are a dictionary with a `messages` list, not `{"input": ...}` and `{"output": ...}`. The final answer is the last message.
 
-To use a free local model instead of OpenAI, install `langchain-ollama`, start Ollama, and pass `model=ChatOllama(model="llama3.2")` (from `langchain_ollama import ChatOllama`). Choose a model that supports tool calling.
+To use a local Ollama model instead of OpenAI, without paying for a model API:
+
+1. Install `langchain-ollama` in the Python environment running this example.
+2. Install and start Ollama on the computer that will run the model. In that computer's terminal, run `ollama pull llama3.2` to download the model.
+3. Add `from langchain_ollama import ChatOllama` to the imports above.
+4. In `create_agent`, replace `model="openai:gpt-4o-mini"` with `model=ChatOllama(model="llama3.2")`.
+
+Choose a model that supports tool calling. If you use a different model, download it and use the same name in `ChatOllama`.
+
+The model setting above assumes Python and Ollama run on the same computer. If Python runs in hosted Colab while Ollama runs on your computer, Colab needs network access to your Ollama server. Also set `ChatOllama`'s `base_url` to that server's reachable address.
 
 ---
 
