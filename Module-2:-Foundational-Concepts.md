@@ -80,6 +80,8 @@ ICLR 2023.
    * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
 
 
+[Chapter 1 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-1-reading-guide-reasoning-paradigms)
+
 ### iii. [Chapter 1 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-1-quiz-reasoning-paradigms)
 
 
@@ -101,7 +103,7 @@ The practical lab uses `create_agent`. This lesson focuses on five `create_agent
 * **`tools`** — the tools available to the agent. These can be `BaseTool` objects (LangChain tool objects), callables (such as Python functions), or dictionaries that specify supported provider tools. Together, they form the agent’s tool registry. The model uses tool descriptions to choose which tool to request when generating a response.
 * **`system_prompt`** — optional instructions supplied as a text string or a `SystemMessage` (LangChain’s message type for system instructions). They are included when the agent calls the model and define its role, requested output format, and ethical boundaries. These instructions guide the model; enforcing limits on its actions also requires permissions and checks in the surrounding software.
 * **`middleware`** — an optional list of `AgentMiddleware` objects that monitor or control how the agent runs. They can record model and tool calls for observability, tracing, and logging in production. They can also change behavior, for example by updating prompts, retrying failed calls, or limiting tool use.
-* **`response_format`** — an optional schema or structured-output strategy for the final response. A schema defines expected fields and data types, such as a text summary and a numeric cost. The schema may use a Pydantic model, another supported Python type, or a JSON Schema dictionary. LangChain can use the provider’s structured-output support or tool calling to produce a result stored in `structured_response`. A valid structure does not guarantee correct content.
+* **`response_format`** — an optional schema or structured-output strategy for the final response. A schema defines expected fields and data types, such as a text summary and a numeric cost. The schema may use a Pydantic model, another supported Python type, or a JSON Schema dictionary wrapped in a strategy such as `ToolStrategy`. LangChain can use the provider’s structured-output support or tool calling to produce a result stored in `structured_response`. A valid structure does not guarantee correct content.
 
 The agent runs a loop: call the model -> run any requested tools -> return the results to the model -> repeat or finish. The written Thought and Action labels in classic ReAct examples need not appear in this trace. LangGraph manages state, loop control and tool dispatch. It also supports streaming, checkpointing and multi-agent orchestration when those features are configured.
 
@@ -150,6 +152,8 @@ Reference](https://reference.langchain.com/python/langchain/agents/factory/creat
    * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
    * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
 
+[Chapter 2 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-2-reading-guide-tool-integration-architecture)
+
 ### iii. [Chapter 2 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-2-quiz-tool-integration-architecture)
 
 
@@ -175,6 +179,8 @@ The figure and Reading Guide 3 group failures differently. The guide combines pr
 * LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) verbose trace output.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406.
 
+
+[Chapter 3 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-3-reading-guide-reasoning-trace-interpretation-and-critique)
 
 ### iii. [Chapter 3 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-3-quiz-reasoning-trace-interpretation-and-critique)
 
@@ -205,6 +211,8 @@ what format the agent's outputs must conform to (output format constraints). You
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) `system_prompt` parameter design.
 
+[Chapter 4 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-4-reading-guide-prompt-engineering-for-agent-behavioral-control)
+
 ### iii. [Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-4-quiz-prompt-engineering-for-agent-behavioral-control)
 
 
@@ -229,6 +237,8 @@ Article 13 of the EU AI Act requires sufficient transparency for deployers of hi
 *European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Read Chapter III, Section 2, Article 13 (Transparency and provision of information to deployers). Focus on what deployers need to know to interpret the system’s outputs and use them appropriately.
 **Reading 5 - NIST AI RMF**
 * National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle — maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
+
+[Chapter 5 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-reading-guide-architectural-trade-off-assessment-for-production-deployment)
 
 ### iii. [Chapter 5 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-quiz-architectural-trade-off-assessment-for-production-deployment)
 

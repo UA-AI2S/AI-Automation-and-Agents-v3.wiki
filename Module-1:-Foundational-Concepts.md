@@ -110,8 +110,7 @@ violation, regardless of how elegant the workflow is.
 
 #### i Chapter 3 Lesson
 
-Ng, Leung, Chu, and Qiao (2021) conducted an exploratory review of the AI literacy literature and
-synthesized a four-pillar competency model that directly informs the design of this course.
+Ng, Leung, Chu, and Qiao (2021) reviewed the AI literacy literature and identified the four aspects shown below.
 Long and Magerko (2020) complement this with seventeen specific AI literacy competencies,
 organized into five families. Together, these frameworks articulate what it means to be literate in AI —
 not merely to use AI tools, but to understand, evaluate, and create with them.
@@ -166,6 +165,8 @@ Long and Magerko (2020) describe AI literacy as more than knowing how to operate
 Jeannette Wing (2006) argues that computational thinking is a skill for everyone, like reading and arithmetic, not just for computer scientists. It includes breaking problems into smaller parts, recognizing patterns, and identifying the details that matter to a solution. In this chapter, you will use the **Workflow Decomposition Framework** to map a work process. You will then use the **Two-Dimensional Automation Assessment** to consider which steps can follow clear rules and what could happen if they go wrong.
 
 **The Workflow Decomposition Framework**
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Workflow_Automation_Components.png" alt="The six workflow components are described in the table below" width="800">
 
 Use these six components to map a workflow for automation: Trigger, Sequential Steps, Tools and Resources, Conditional Branches, Error Handling, and Output.
 

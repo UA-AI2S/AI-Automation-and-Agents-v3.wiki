@@ -11,7 +11,7 @@ For Modules 1 and 2, follow the LMS submission instructions in the activity. You
 
 ## Contents
 
-1. [Why a GitHub Portfolio?](#why-a-github-portfolio?)  
+1. [Why a GitHub Portfolio?](#why-a-github-portfolio)  
 2. [Opening a GitHub Account](#opening-a-github-account)  
 3. [Creating Your Course Repository](#creating-your-course-repository)  
 4. [Repository Structure](#repository-structure)  
