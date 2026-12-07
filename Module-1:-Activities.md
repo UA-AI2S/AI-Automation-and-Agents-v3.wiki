@@ -159,6 +159,13 @@ Guidance on choosing workflows:
 | Output | Name the deliverable or state change that marks completion. “A PDF report emailed to three recipients” is more specific than “a report.” |
 | Time estimate | Give the minutes or hours spent on the workflow each week. Explain whether you measured, estimated, or calculated the time. This is your baseline for estimating the return on automation. |
 
+<details>
+<summary>View the workflow mapping template as an image</summary>
+
+[![Five fields to complete for each of the two workflows.](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowMapping-Template.png?raw=true)](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowMapping-Template.png)
+
+</details>
+
 ### Step 2 - Two Workflow Maps [~60 minutes]
 
 Fill out the Workflow Mapping Template for each of the two workflows you identified in Step 1. Apply all five required fields to each workflow. 
@@ -183,6 +190,13 @@ analysis introduced in the Automation Landscape Overview reading.
 | Consequence severity | An error is easy to detect, immediately reversible, and has no external impact. Its blast radius is narrow and recovery is straightforward. | An error has significant, irreversible financial, legal, or reputational consequences. Its blast radius is wide and recovery is costly. |
 
 **Automation potential = rule-based specification score ÷ (consequence severity score + 1).** A lower score indicates a poorer candidate. Even a workflow with clear rules can score low if an error would have serious consequences.
+
+<details>
+<summary>View the automation assessment matrix as an image</summary>
+
+[![Score definitions and the automation potential formula.](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/2D-Automation-AssessmentMatrix.png?raw=true)](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/2D-Automation-AssessmentMatrix.png)
+
+</details>
 
 For each workflow, write a minimum 100-word justification explaining your rule-based and
 consequence severity scores. The justification must use at minimum four of the following course-
@@ -218,6 +232,13 @@ Write a 200-word reflection on the workflow with the highest automation potentia
 | Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and four course terms. The formula is applied correctly, and the choice of the lower-ranked candidate is persuasive. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. Lower-ranked candidate unidentified. |
 | Paradigm selection reflection (Step 4) | 20% | The 200-word reflection names at least two diagram criteria, links the paradigm to workflow properties, and justifies one specific tool. | The reflection is at least 150 words, cites one criterion, and names a tool without justifying it. | Under 100 words. No diagram criteria cited. Paradigm choice unsupported. |
 
+
+<details>
+<summary>View the workflow audit rubric as an image</summary>
+
+[![Four weighted criteria and their performance levels.](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowAuditProject-Rubric.png?raw=true)](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowAuditProject-Rubric.png)
+
+</details>
 
 ## e. Peer Discussion (~ 30 min)
 
