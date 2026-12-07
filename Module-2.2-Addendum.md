@@ -40,7 +40,7 @@ Keep your answers nearby — you will revisit them after completing the readings
 
 1. The paper contrasts "standard prompting" with "chain-of-thought prompting." What is the structural difference between these two approaches? What specific element does CoT add to the few-shot exemplar?  
      
-2. Wei et al. describe chain-of-thought reasoning as an **emergent** property. What does emergent mean in this context? At what approximate model scale does CoT benefit appear, and what does this imply about deploying CoT with smaller models?  
+2. Wei et al. describe chain-of-thought reasoning as an **emergent** property. What does emergent mean in this context? At about what scale did the authors report the strongest gains? How did results vary for smaller models, and what does that imply for deployment?  
      
 3. Figure 1 illustrates how CoT adds intermediate reasoning steps. Compare the arithmetic, commonsense, and symbolic reasoning results in Figures 4, 7, and 8. Where are the gains over standard prompting large, and where are they small or absent? What features of the tasks might explain these differences?  
      
@@ -146,7 +146,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 **Guiding Questions:**
 
-1. `create_agent` accepts five primary parameters. For each parameter, state: (a) its data type, (b) whether it is required or optional, and (c) what it controls at runtime:  
+1. The lesson introduces five parameters of `create_agent`. For each parameter, state: (a) its data type, (b) whether it is required or optional, and (c) what it controls at runtime:  
    
 
 | Parameter | Data Type | Required? | Runtime Role |
@@ -258,7 +258,7 @@ A reasoning trace is a primary diagnostic record in agent systems. When an agent
 
 ### Chapter 3 Lesson — The Five Classes of Reasoning Trace Failure
 
-The lesson identifies five distinguishable failure classes. Using the lesson content and your understanding of the ReAct loop from Chapter 1, complete the analysis for each failure class:
+This guide groups trace failures into five classes. The lesson figure lists premature termination and infinite loops separately; the guide groups both under loop failure. Using the lesson content and your understanding of the ReAct loop from Chapter 1, complete the analysis for each failure class:
 
 **Failure Class 1: Faulty Reasoning (Incorrect Thought Step)**
 
@@ -400,7 +400,7 @@ System instructions define what the agent knows about its role, its operational 
 
 **Guiding Questions:**
 
-6. In the arithmetic experiments discussed in Chapter 1, Wei et al. found that CoT improved performance only at larger model sizes. They described this as an emergent capability. What do those results suggest about the effectiveness of few-shot CoT scaffolds for smaller models? How should a developer decide whether to rely on these scaffolds with a particular smaller model?  
+6. In the arithmetic experiments discussed in Chapter 1, Wei et al. found that the largest CoT gains generally appeared at larger model sizes. They described this as an emergent capability. What do those results suggest about the effectiveness of few-shot CoT scaffolds for smaller models? How should a developer decide whether to rely on these scaffolds with a particular smaller model?  
      
 7. A few-shot CoT scaffold for a research agent might include an example trace where the agent searches, retrieves, evaluates relevance, and then synthesizes. What is the behavioral risk if the scaffold example is drawn from a task that is slightly different from the agent's actual tasks? How specific should scaffold examples be?  
      
