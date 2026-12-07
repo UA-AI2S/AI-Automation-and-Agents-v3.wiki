@@ -240,7 +240,9 @@ for step in agent.stream(
 >
 > *"Before each tool call, state in one sentence what you need and why."*
 >
-> Check the tool name and its arguments against the user’s request. If the model includes a written Thought, check whether the tool call also matches what the model said it needed. For production systems, tracing tools such as LangSmith record the same messages with timing and cost.
+> Check the tool name and its arguments against the user’s request. If the model includes a written Thought, check whether the tool call also matches what the model said it needed.
+>
+> In production, a tracing tool such as LangSmith can show what each model or tool call received, what it returned, and how long it took. LangSmith can also estimate model costs from token counts and pricing.
 
 The Chapter 3 failure classes map directly onto these messages: incorrect tool selection appears in the tool call's `name`, a malformed call in its `args`, observation misinterpretation in the assistant message that follows a tool message, and loop failures in repeated, unproductive tool calls.
 
