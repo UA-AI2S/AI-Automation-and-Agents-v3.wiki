@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation-Designers-LP.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Automation-Designers-LP.png" width=900>
 
 
 This Activity Guide contains the hands-on activities for Module 1. 
@@ -153,7 +153,7 @@ Guidance on choosing workflows:
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowMapping-Template.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowMapping-Template.png" width=700>
 
 ### Step 2 - Two Workflow Maps [~60 minutes]
 
@@ -173,7 +173,7 @@ For each of your two mapped workflows, complete the two-dimensional automation p
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
 analysis introduced in the Automation Landscape Overview reading.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
 
 For each workflow, write a minimum 100-word justification explaining your rule-based and
 consequence severity scores. The justification must use at minimum four of the following course-
@@ -202,7 +202,7 @@ Write a 200-word reflection on the workflow with the highest automation potentia
 
 **Workflow Audit Project - Rubric**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
 
 
 ## e. Peer Discussion (~ 30 min)
@@ -236,7 +236,7 @@ framework.
 | A substantive peer reply names your classmate's specific workflow and refers to the scores or judgment requirement they discussed. General agreement alone is not enough. |
 
 
-| [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) |
+| [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2:-Overview) |
 | :-- |
 | In Module 2 you will build a multi-tool agent in LangChain. Keep your completed Workflow Audit for later projects. |
 

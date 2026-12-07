@@ -1,6 +1,6 @@
 ## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" width=900>
 
 ## a. Self-Check Prompts (~30 minutes)
 
@@ -34,7 +34,7 @@ Your RAG system scores high on context recall but low on faithfulness. Is the pr
 
 In this lab, you will build a retrieval-augmented agent: a LangChain agent, like the one you built in Module 2, whose main tool searches a collection of documents. You will then give it conversational memory so it can answer follow-up questions.
 
-**Open the lab notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
+**Open the lab notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module3/Module-3-Lab.ipynb)
 
 ### Notebook Flow Summary
 

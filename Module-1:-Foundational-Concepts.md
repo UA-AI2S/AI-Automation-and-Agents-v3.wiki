@@ -1,6 +1,6 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_New_Frontier.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/The_New_Frontier.png" width=900>
 
 ## Foundational Concepts for Module (~7 min)
 
@@ -25,7 +25,7 @@ order to meet its design objectives. The critical word is 'autonomous': an agent
 continuous human direction. The LangChain Conceptual Guide operationalizes this definition in
 contemporary practice through a four-stage agent loop:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
 
 - **Perceive:** Reads the current environment state.
 - **Plan:** Decides what action to take next.
@@ -52,7 +52,7 @@ on its own internal state and goals, not external prompts at each step.
 taking initiative to achieve design objectives.
 * **Social ability:** The agent can interact with other agents (and humans) using defined communication protocols. This is essential for multi-agent systems introduced in Module 4.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Critical_Distinctions.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Critical_Distinctions.png" width=800>
 
 >[!NOTE]
 > **WHY THIS MATTERS** <br>
@@ -63,12 +63,12 @@ taking initiative to achieve design objectives.
 #### ii. Learning Resources
 
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
 * [Video 1: "What are Agents?"](https://www.youtube.com/watch?v=F8NKVhkZZWI) - IBM Technology
 
-[**👁️‍🗨️ Reading Guide Chapter 1 - Redefining Intelligence, what AI agents actually are**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-1--chapter-1-redefining-intelligence--what-ai-agents-actually-are)
+[**👁️‍🗨️ Reading Guide Chapter 1 - Redefining Intelligence, what AI agents actually are**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-1--chapter-1-redefining-intelligence--what-ai-agents-actually-are)
 
-#### iii. [👁️‍🗨️ Chapter 1 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#chapter-1-quiz--redefining-intelligence-what-ai-agents-actually-are)
+#### iii. [👁️‍🗨️ Chapter 1 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-1-quiz--redefining-intelligence-what-ai-agents-actually-are)
 ***
 
 ### Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
@@ -81,7 +81,7 @@ Automation tools differ in how much technical skill they require and how much yo
 - Low-code: build most of a workflow with visual tools and ready-made steps, adding code when customization is needed.
 - Code-first: build the workflow mainly by writing code.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation_Tools.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Automation_Tools.png" width=800>
 
 **Two Critical Observations Emerge From The Comparison.** 
 
@@ -100,9 +100,9 @@ violation, regardless of how elegant the workflow is.
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
 * Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
 
-[**👁️‍🗨️ Reading Guide Chapter 2 - Automation Landscape Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-4--chapter-2-the-automation-ecosystem--three-paradigms-one-spectrum)
+[**👁️‍🗨️ Reading Guide Chapter 2 - Automation Landscape Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-4--chapter-2-the-automation-ecosystem--three-paradigms-one-spectrum)
 
-#### iii. [👁️‍🗨️ Chapter 2 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#chapter-2-quiz--the-automation-ecosystem-three-paradigms-one-spectrum)
+#### iii. [👁️‍🗨️ Chapter 2 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-2-quiz--the-automation-ecosystem-three-paradigms-one-spectrum)
 
 ***
 
@@ -116,7 +116,7 @@ Long and Magerko (2020) complement this with seventeen specific AI literacy comp
 organized into five families. Together, these frameworks articulate what it means to be literate in AI —
 not merely to use AI tools, but to understand, evaluate, and create with them.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
 
 **Four aspects of AI literacy**
 
@@ -153,9 +153,9 @@ Long and Magerko (2020) describe AI literacy as more than knowing how to operate
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
 * Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
 
-[**👁️‍🗨️ Reading Guide Chapter 3 - AI Literacy**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-3--chapter-3-ai-literacy-as-a-new-professional-imperative) - Ng et al. (2021): AI Literacy Framework
+[**👁️‍🗨️ Reading Guide Chapter 3 - AI Literacy**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-3--chapter-3-ai-literacy-as-a-new-professional-imperative) - Ng et al. (2021): AI Literacy Framework
 
-#### iii. [👁️‍🗨️ Chapter 3 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#chapter-3-quiz--ai-literacy-as-a-new-professional-imperative)
+#### iii. [👁️‍🗨️ Chapter 3 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-3-quiz--ai-literacy-as-a-new-professional-imperative)
 
 ***
 
@@ -216,10 +216,10 @@ These terms will be used throughout the course:
 * Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 
-[**👁️‍🗨️  Reading Guide Chapter 4 - Workflow thinking**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency) - Wooldridge & Jennings (1995): Intelligent Agents
+[**👁️‍🗨️  Reading Guide Chapter 4 - Workflow thinking**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency) - Wooldridge & Jennings (1995): Intelligent Agents
 
 
-#### iii. [👁️‍🗨️ Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#chapter-4-quiz--workflow-thinking-as-a-professional-competency)
+#### iii. [👁️‍🗨️ Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-4-quiz--workflow-thinking-as-a-professional-competency)
 
 ***
 
@@ -256,9 +256,9 @@ These principles guide design decisions for production AI systems. For example, 
 * Tabassi, E. (2023). [Artificial intelligence risk management framework (AI RMF 1.0)](https://doi.org/10.6028/NIST.AI.100-1) (NIST AI 100-1). National Institute of Standards and Technology.
 * Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., ... & Vayena, E. (2018). [AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations](https://link.springer.com/content/pdf/10.1007/s11023-018-9482-5.pdf). Minds and machines, 28(4), 689-707.
 
-[**👁️‍🗨️ Reading Guide Chapter 5 - Responsible AI**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-5--chapter-5-responsible-ai--from-principle-to-practice-starting-now)
+[**👁️‍🗨️ Reading Guide Chapter 5 - Responsible AI**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-5--chapter-5-responsible-ai--from-principle-to-practice-starting-now)
 
-#### iii. [👁️‍🗨️ Chapter 5 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#chapter-5-quiz--responsible-ai-from-principle-to-practice-starting-now)
+#### iii. [👁️‍🗨️ Chapter 5 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-5-quiz--responsible-ai-from-principle-to-practice-starting-now)
 
 ***
 

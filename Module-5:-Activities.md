@@ -1,6 +1,6 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
 
 ## a. Self-Check Prompts (~30 minutes)
@@ -36,7 +36,7 @@ Using the agent from Prompt 4, name the two OWASP risks (LLM or Agentic) you thi
 
 In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and explore what the resulting traces reveal about how your agent actually behaves.
 
-**Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
+**Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
 
 ### Notebook Flow Summary
 

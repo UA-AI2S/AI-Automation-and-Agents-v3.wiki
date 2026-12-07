@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/From-Prototype-to-Production.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/From-Prototype-to-Production.png" width=900>
 
 ## a. Chapter 1: From Prototype to Production
 

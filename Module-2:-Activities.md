@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Journey-to-AI-Agency.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Journey-to-AI-Agency.png" width=900>
 
 ## a. Self-Check Prompts [~30 min]
 
@@ -27,7 +27,7 @@ The required lab retrieves information from a dated practice packet supplied wit
 
 Change code only in the designated extension zones, except for edits explicitly requested in the setup instructions. Each lab step focuses on one learning objective. Keeping the rest of the code unchanged helps you see which design decision caused a change in the agent’s behavior.
 
-**Open the lab notebook:** [Module-2-Guided-Lab-Notebook-LangChain-1.3.14.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module-2-Guided-Lab-Notebook-LangChain-1.3.14.ipynb)
+**Open the lab notebook:** [Module-2-Guided-Lab-Notebook-LangChain-1.3.14.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module2/Module-2-Guided-Lab-Notebook-LangChain-1.3.14.ipynb)
 
 ### Notebook Flow Summary
 

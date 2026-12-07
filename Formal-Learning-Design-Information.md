@@ -5,13 +5,13 @@ Each module is structured to develop cognitive competencies across Bloom's Taxon
 foundational recall to analytical reasoning. The following activity types are present in every module, yielding
 approximately 8 hours of instructional engagement per module. <br>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/StandardActivityStructurePerModule.png" width=600> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/StandardActivityStructurePerModule.png" width=600> <br> 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ModuleLearningActivitiesDescription1.png" width=800> <br>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ModuleLearningActivitiesDescription1.png" width=800> <br>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ModuleLearningActivitiesDescription2.png" width=800>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ModuleLearningActivitiesDescription2.png" width=800>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Blooms_Spiral_Progression.png" width=800>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Blooms_Spiral_Progression.png" width=800>
 
 
 ****
@@ -22,15 +22,15 @@ The five General Course Skills represent transferable professional competencies 
 
 These five skills represent the course’s terminal professional competencies. They are progressively developed across Modules 1–5 and should be treated as program-level outcomes against which the entire course is evaluated. Each is grounded in the AI literacy and instructional design literature.
 <!--
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAutomationSkill1.png" width=800> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AIAutomationSkill1.png" width=800> <br> 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAutomationSkill2.png" width=800> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AIAutomationSkill2.png" width=800> <br> 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAutomationSkills3.png" width=800> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AIAutomationSkills3.png" width=800> <br> 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAutomationSkill4.png" width=800> <br>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AIAutomationSkill4.png" width=800> <br>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAutomationSkill5.png" width=800> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AIAutomationSkill5.png" width=800> <br> 
 -->
 
 | Competency Description  |
@@ -64,7 +64,7 @@ The matrix below maps each learning activity (rows) to the five module-specific 
 open marker (○) indicates secondary or supporting development.
 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_ActivitySkillMatrix.png" width=800>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module1_ActivitySkillMatrix.png" width=800>
 
 -->
 ***

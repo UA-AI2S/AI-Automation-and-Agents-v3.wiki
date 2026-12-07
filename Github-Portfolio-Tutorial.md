@@ -1,7 +1,9 @@
 
-# GitHub Portfolio Setup Guide
+# Optional GitHub Portfolio Setup Guide
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Professional_Portfolio_Guide.png" width=1000>
+For Modules 1 and 2, follow the LMS submission instructions in the activity. You can also use this guide to make a portfolio of work you choose to share.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Professional_Portfolio_Guide.png" width=1000>
 
 ## AI Automation and Agents Course
 
@@ -25,7 +27,7 @@
 
 Throughout this course you will produce a range of learning artifacts — code notebooks, agent configurations, reflection documents, workflow diagrams, and experimental results. A GitHub repository gives you a single, version-controlled, publicly visible home for all of it.
 
-For any student in AI, a portfolio on GitHub is not just an academic requirement — it is a professional asset. Hiring managers and research collaborators routinely review GitHub profiles. A well-organized, consistently updated repository demonstrates initiative, technical fluency, and the ability to communicate complex work clearly.
+A GitHub portfolio can help you present selected examples of your work. Hiring managers and research collaborators routinely review GitHub profiles. A well-organized, consistently updated repository demonstrates initiative, technical fluency, and the ability to communicate complex work clearly.
 
 By the end of this course, your repository will serve as a living record of your growth from foundational concepts through applied multi-agent system design.
 

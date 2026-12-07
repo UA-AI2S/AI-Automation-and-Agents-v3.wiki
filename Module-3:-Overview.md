@@ -2,14 +2,14 @@
 
 **Time:** 8 hours
 
-<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agent_Memory_Integration.png" width=900> -->
+<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Agent_Memory_Integration.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Parametric_vs._Non-Parametric_AI_Memory.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Parametric_vs._Non-Parametric_AI_Memory.png" width=900>
 
 ***
 
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module3_Intro.png" width=600"></a>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module3_Intro.png" width=600"></a>
 
 ***
 

@@ -1,14 +1,14 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer
 **Time**: 8 hours
 
-<!-- <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Modern_AI_Stack.png" width=900> -->
+<!-- <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Modern_AI_Stack.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation_Development_Spectrum_Infographic.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Automation_Development_Spectrum_Infographic.png" width=900>
 
 
 ***
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/1wK7lmwPppIC6lW0mF8ai7Rs1loa7UHV6QQSWgDwzUMU/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Intro.png" width=600"></a>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/1wK7lmwPppIC6lW0mF8ai7Rs1loa7UHV6QQSWgDwzUMU/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module1_Intro.png" width=600"></a>
 
 ***
 
@@ -60,7 +60,7 @@ dimensions.
 
 ## d. Module 1 Checklist (~2 min)
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module1_Units_Plan.png" width=700>
 
 ## e. Grade Weight Summary (~1 min)
 + Workflow Audit Project : PRIMARY MODULE GRADE — see rubric

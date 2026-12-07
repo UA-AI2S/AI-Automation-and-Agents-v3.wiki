@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architects-Guide-to-Agents.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Architects-Guide-to-Agents.png" width=900>
 
 # 2. Foundational Concepts
 
@@ -24,13 +24,13 @@ The four reasoning paradigms address different needs. Chain-of-Thought produces 
 
 Wei et al. (2022) studied Chain-of-Thought prompting: showing models examples with intermediate reasoning steps before the answer. They found substantial gains on complex tasks involving arithmetic, commonsense reasoning and symbolic manipulation. In their arithmetic experiments, the largest gains generally appeared in larger models. Some smaller models also improved on particular tasks. The authors described this pattern as an emergent capability. Their results do not establish one size threshold for every model or task. Test whether the approach improves the answers you need.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Chain-of-Thought.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chain-of-Thought.png" width=800>
 
 **Paradigm 2: ReAct - Synergizing Reasoning and Acting (Yao et al., 2022)**
 
 CoT prompting asks the model to work through intermediate steps using its learned knowledge and the information supplied in the prompt. By itself, it does not run tools. ReAct (Yao et al., 2022) adds a loop: the model reasons about what to do (Thought), requests an action (Action), and receives the result from the tool or environment (Observation). That result informs the next step.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ReAct-Phase.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ReAct-Phase.png" width=800>
 
 
 ReAct-style reasoning and tool-use loops are used in modern production agents, including those built with LangChain. Reading and diagnosing a ReAct trace is a core skill in Module 2. You will learn to identify faulty reasoning (Thought), an incorrect action (Act), or a misinterpreted result (Observe).
@@ -56,7 +56,7 @@ LATS can be useful for difficult tasks that benefit from exploring alternative r
 
 Use the seven attributes in this figure to compare architectures for a particular task:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparison-Attrbutes.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-Paradigm-Comparison-Attrbutes.png" width=800>
 
 
 ### ii. Learning Resources
@@ -80,7 +80,7 @@ ICLR 2023.
    * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
 
 
-### iii. [Chapter 1 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum#chapter-1-quiz-reasoning-paradigms)
+### iii. [Chapter 1 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-1-quiz-reasoning-paradigms)
 
 
 ## b. Chapter 2: Tool Integration Architecture
@@ -105,7 +105,7 @@ The practical lab uses `create_agent`. This lesson focuses on five `create_agent
 
 The agent runs a loop: call the model -> run any requested tools -> return the results to the model -> repeat or finish. The written Thought and Action labels in classic ReAct examples need not appear in this trace. LangGraph manages state, loop control and tool dispatch. It also supports streaming, checkpointing and multi-agent orchestration when those features are configured.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/create_agent_Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/create_agent_Architecture.png" width=800>
 
 **Tool Description Design - The Specification Discipline**
 
@@ -150,7 +150,7 @@ Reference](https://reference.langchain.com/python/langchain/agents/factory/creat
    * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
    * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
 
-### iii. [Chapter 2 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum#chapter-2-quiz-tool-integration-architecture)
+### iii. [Chapter 2 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-2-quiz-tool-integration-architecture)
 
 
 ## c. Chapter 3: Reasoning Trace Interpretation and Critique
@@ -165,7 +165,7 @@ In production, traces help practitioners locate failures, investigate possible c
 
 Use the figure to locate a possible failure. More than one cause can produce the same symptom. Check the messages before choosing a fix.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Reasoning-Trace-Failures.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Reasoning-Trace-Failures.png" width=800>
 
 The figure and Reading Guide 3 group failures differently. The guide combines premature termination and an infinite loop under *loop failure*. For tool failures, check both the tool name and its arguments. An invented tool name and an invented argument value point to different fixes. Both the figure and the guide ask you to check the reasoning and how the agent interpreted the tool result.
 
@@ -176,7 +176,7 @@ The figure and Reading Guide 3 group failures differently. The guide combines pr
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406.
 
 
-### iii. [Chapter 3 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum#chapter-3-quiz-reasoning-trace-interpretation-and-critique)
+### iii. [Chapter 3 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-3-quiz-reasoning-trace-interpretation-and-critique)
 
 
 ## d. Chapter 4: Prompt Engineering for Agent Behavioral Control
@@ -189,7 +189,7 @@ role and constraints (system instructions), what tools the agent can use and how
 descriptions), what patterns of reasoning the agent should follow (few-shot CoT scaffolds), and
 what format the agent's outputs must conform to (output format constraints). You can configure each dimension separately. They interact when the agent runs. For example, the system instructions and the tool description can both influence whether the model requests a search.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Agent-Prompt-Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Agent-Prompt-Architecture.png" width=800>
 
 >[!NOTE]
 > **BEHAVIORAL CONTROL IS NOT A PATCH - IT IS AN ARCHITECTURE** <br>
@@ -205,7 +205,7 @@ what format the agent's outputs must conform to (output format constraints). You
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) `system_prompt` parameter design.
 
-### iii. [Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum#chapter-4-quiz-prompt-engineering-for-agent-behavioral-control)
+### iii. [Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-4-quiz-prompt-engineering-for-agent-behavioral-control)
 
 
 ## Chapter 5: Architectural Trade-off Assessment for Production Deployment
@@ -219,7 +219,7 @@ The architecture justification in your Project Proposal must document your reaso
 all six dimensions - not just the technical choice, but the evidence-based justification for that
 choice given the specific problem context.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>
 
 Article 13 of the EU AI Act requires sufficient transparency for deployers of high-risk AI systems to interpret their outputs and use them appropriately. A branching LATS trace may take more work to explain than a single ReAct path. The architecture alone does not determine compliance.
 
@@ -230,7 +230,7 @@ Article 13 of the EU AI Act requires sufficient transparency for deployers of hi
 **Reading 5 - NIST AI RMF**
 * National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle — maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
 
-### iii. [Chapter 5 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum#chapter-5-quiz-architectural-trade-off-assessment-for-production-deployment)
+### iii. [Chapter 5 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-quiz-architectural-trade-off-assessment-for-production-deployment)
 
 
 ****

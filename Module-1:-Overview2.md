@@ -1,7 +1,7 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer
 **Time**: 8 hours
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Modern_AI_Stack.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Modern_AI_Stack.png" width=900>
 
 ***
 

@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" width=900>
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
@@ -52,9 +52,9 @@ increasing sophistication in pipeline design. However, all three paradigms share
 functional stages. Understanding these stages and the design decisions made at each is the
 foundation for diagnosing failures in any RAG system.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Paradigms2.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Paradigms2.png" width=800>
 
 In the lab, Stages 5 and 6 are implemented as an agent: a retriever is wrapped as a **tool**, as in Module 2, and the agent decides when to search the documents and writes the grounded answer. This approach, often called *agentic RAG*, replaces the older `RetrievalQA` chain, which is no longer part of LangChain 1.x.
 
@@ -216,7 +216,7 @@ Chunking is the most consequential single decision in RAG pipeline design (Gao e
 The chunk size and overlap parameters, and the splitting logic used, determine the granularity of
 information available to the retriever. Four primary chunking strategies exist:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Chunking-Strategy-Selection.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chunking-Strategy-Selection.png" width=800>
 
 **Retrieval Method Selection and Context Compression**
 
@@ -269,14 +269,14 @@ Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to
 The original paper defines three metrics: **faithfulness** (are the answer's claims supported by the retrieved context?), **answer relevance** (does the answer address the question?), and **context relevance** (how focused is the retrieved context on the question?). The open-source RAGAS library has since added further metrics. This module uses four of them: **faithfulness** and **answer relevance**, which evaluate the generation stage, and **context precision** and **context recall**, which evaluate the retrieval stage and refine the paper's idea of context relevance. Context recall compares the retrieved context with a reference answer, so it requires a test set with reference answers.
 
 **Metrics as implemented in the RAGAS library.**
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-RAGAS-Metrics.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-RAGAS-Metrics.png" width=800>
 
 **The Three Principal RAG Failure Modes**
 
 RAGAS metrics map systematically to three classes of RAG system failure, each with a distinct
 diagnostic signature and a distinct remediation strategy:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
 
 ### ii. Learning Resources
 

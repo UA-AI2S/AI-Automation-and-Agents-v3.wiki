@@ -2,7 +2,7 @@
 
 <h1>AI Automation and Multi-Agent Frameworks: A Strategic Comparison</h1>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Automation_Ecosystem.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Automation_Ecosystem.png" width=900>
 
 <hr>
 

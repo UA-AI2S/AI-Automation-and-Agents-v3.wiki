@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
 
 
 ## a. Self-Check Prompts (~30 minutes)
@@ -27,7 +27,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 In this lab, you will specify, implement, and run a three-role sequential pipeline (Researcher → Analyst → Critic) in LangGraph. The pipeline uses a typed state schema, a deterministic quality gate, and critic-triggered revision cycles capped at two iterations. This is the Role-Based Sequential Pipeline pattern from Chapter 2, extended with a bounded feedback loop.
 
-**Open the lab notebook:** [Module4_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module4/Module4_Learner_Starter.ipynb)
+**Open the lab notebook:** [Module4_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module4/Module4_Learner_Starter.ipynb)
 
 ### Notebook Flow Summary
 

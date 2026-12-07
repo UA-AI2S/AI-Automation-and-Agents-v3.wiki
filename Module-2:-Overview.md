@@ -1,13 +1,13 @@
 ## Agent Reasoning Architectures and Tool Integration
 **Time:** 8 hours
 
-<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900> -->
+<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/BuildingAIAutomationPipelines.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/LLM_Agent_Reasoning_Paradigms_Comparison.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/LLM_Agent_Reasoning_Paradigms_Comparison.png" width=900>
 
 ***
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module2_Intro.png" width=600"></a>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module2_Intro.png" width=600"></a>
 
 ***
 ## a. Introduction (~2 min)

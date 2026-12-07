@@ -4,11 +4,11 @@
 
 <!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Building_AIAgents_Two_Paths.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent_Architectural_Decision_Flowchart.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Multi-Agent_Architectural_Decision_Flowchart.png" width=900>
 
 *** 
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/1z0ogKUnDOAJaLmcJYqhFfjiYKKbH2-N-RoB2AoTeb78/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4_Intro.png" width=600"></a>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/1z0ogKUnDOAJaLmcJYqhFfjiYKKbH2-N-RoB2AoTeb78/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module4_Intro.png" width=600"></a>
 
 ***
 
