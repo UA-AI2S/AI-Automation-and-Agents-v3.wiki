@@ -293,7 +293,9 @@ Requiring a confidence rating is one example of what Chapter 4 calls *output for
 
 ### 8.2 Error handling and loop limits
 
-**Middleware** wraps the agent's model calls and tool calls. It can observe them, for logging or monitoring, and it can also change behavior, for example by retrying, stopping, or requesting human approval. The example below uses a custom wrapper to turn tool exceptions into a structured error the model can reason about, and two built-in middleware to cap the number of calls.
+**Middleware** is code that can monitor the agent’s model and tool calls or change what happens during a call. For example, it can log a call, retry it, stop the run, or pause for human approval.
+
+In the example below, a custom wrapper runs the tool and catches errors. If the model calls `divide` with zero as the divisor, the wrapper returns a structured error message (`ToolMessage`) to the model. The message names the tool, describes the error, and suggests checking the arguments. Two built-in limits allow up to five tool calls and up to ten model calls per run.
 
 ```python
 from langchain.agents.middleware import (
