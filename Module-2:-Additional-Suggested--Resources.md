@@ -298,6 +298,7 @@ Requiring a confidence rating is one example of what Chapter 4 calls *output for
 In the example below, a custom wrapper runs the tool and catches errors. If the model calls `divide` with zero as the divisor, the wrapper returns a structured error message (`ToolMessage`) to the model. The message names the tool, describes the error, and suggests checking the arguments. Two built-in limits allow up to five tool calls and up to ten model calls per run.
 
 ```python
+import json
 from langchain.agents.middleware import (
     wrap_tool_call, ToolCallLimitMiddleware, ModelCallLimitMiddleware,
 )
@@ -310,11 +311,12 @@ def structured_tool_errors(request, handler):
         return handler(request)
     except Exception as e:
         return ToolMessage(
-            content=(
-                f'{{"status": "error", "tool": "{request.tool_call["name"]}", '
-                f'"message": "{e}", '
-                f'"recommendation": "Check the arguments or try a different tool."}}'
-            ),
+            content=json.dumps({
+                "status": "error",
+                "tool": request.tool_call["name"],
+                "message": str(e),
+                "recommendation": "Check the arguments or try a different tool.",
+            }),
             tool_call_id=request.tool_call["id"],
         )
 
