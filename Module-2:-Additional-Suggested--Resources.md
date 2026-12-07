@@ -289,7 +289,7 @@ print(result["structured_response"])
 # task_id='task1' status='In progress' confidence='High'
 ```
 
-This is the code-level counterpart of the *output format constraints* dimension in Chapter 4. A format instruction in the system prompt is followed probabilistically; `response_format` is validated.
+Requiring a confidence rating is one example of what Chapter 4 calls *output format constraints*. If you ask for the rating only in the system prompt, the model may leave it out. Here, `response_format` tells LangChain to check the report against `TaskReport`, so a report missing the rating fails validation.
 
 ### 8.2 Error handling and loop limits
 
