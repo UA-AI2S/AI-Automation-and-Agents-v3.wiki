@@ -61,10 +61,10 @@ Agents can specialize, run independent tasks in parallel, and check one another�
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Units 1–5): 60% of module grade — 12% each |
+| The five chapter quizzes make up 60% of the module grade. Each counts for 12%. |
 | Guided Lab (submitted notebook): 20% |
 | Hands-On Project (submitted notebook): 20% |
-| Discussion Post + Peer Reply: Required for certificate; completion only (not weighted). Meaningful responses are expected |
+| For the certificate, post your outline and reply to at least one classmate. Explain a gap in their proposed safeguard or why a different architecture might fit their workflow better. The discussion counts for completion and carries no grade. |
 | Self-check prompts are ungraded practice. |
 
 

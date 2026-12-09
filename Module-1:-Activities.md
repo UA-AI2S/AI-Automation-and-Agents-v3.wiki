@@ -157,7 +157,7 @@ Guidance on choosing workflows:
 | Sequential steps | List at least four steps. For each, name the specific tool or system, describe the input and output formats, and say whether the step requires judgment or follows a fixed rule. |
 | Conditional branches | Give at least one decision point in each workflow. State the condition and both paths. For example, if an invoice exceeds $5,000, route it to the VP for approval. Otherwise, forward it directly to accounts payable. |
 | Output | Name the deliverable or state change that marks completion. “A PDF report emailed to three recipients” is more specific than “a report.” |
-| Time estimate | Give the minutes or hours spent on the workflow each week. Explain whether you measured, estimated, or calculated the time. This is your baseline for estimating the return on automation. |
+| Time estimate | Give the minutes or hours spent on the workflow each week. Explain whether you measured, estimated, or calculated the time. This baseline helps you estimate the return on investment (ROI) from automating the workflow. |
 
 <details>
 <summary>View the workflow mapping template as an image</summary>

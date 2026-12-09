@@ -1,11 +1,13 @@
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Multi-Agent-Orchestration-Map.png" width="900" alt="Module 4 roadmap, described below">
 
-Follow one report from the Researcher to the Analyst to the Critic. The Critic can return a draft to the Analyst for up to two revisions. Compare the LangGraph and CrewAI implementations, use a trace to diagnose a handoff failure, and compare the team with a single agent. Does the team’s result justify its time and token cost?
+Follow one report from the Researcher to the Analyst to the Critic. The Critic can return a draft to the Analyst for up to two revisions. If a handoff fails, use the execution log to see what each role received and returned.
+
+The project asks you to make two comparisons. First, compare how you built the three-role team in LangGraph and CrewAI. Then compare the LangGraph team with a single agent on the same task and model. Passing drafts and feedback between agents can take extra time and tokens. This is *coordination overhead*. Does the team’s result justify its time and token cost?
 
 
 ## a. Self-Check Prompts (~30 minutes)
 
-Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
+Answer the three prompts in your notes or on paper. They are for practice and carry no grade. If you get stuck, revisit the relevant reading.
 
 **Prompt 1 - When Not to Use Multi-Agent Architecture**
 
@@ -55,7 +57,7 @@ In this project, you will continue in the same notebook from the guided lab to i
 The notebook walks you through a controlled framework comparison:
 
 1. **CrewAI implementation.** Build the same Researcher → Analyst → Critic pipeline with CrewAI's Agent, Task, and Crew abstractions, using the same topic, model, and quality criteria as the LangGraph version.
-2. **Framework comparison report.**  At least 200 words on implementation verbosity (measured lines of code), observability, customization flexibility, and developer experience.
+2. **Framework comparison report.** Write at least 200 words comparing implementation verbosity (measured lines of code), observability, customization flexibility, and developer experience. Use the evidence table in section 4 of the starter to organize what you observed in each framework.
 3. **Single-agent baseline.** Run one ReAct agent on the same topic and model. Record the results for the LangGraph pipeline and the single-agent run in a table:
 
 

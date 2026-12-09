@@ -1,7 +1,7 @@
 # Module 3.2 Reading Guides
 ## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
-These reading guides accompany the assigned sources for each chapter of Module 3. Work through the guiding questions as you read — they focus your attention on the concepts the chapter lessons, labs, and quizzes will assess. Complete the extraction tasks embedded in each guide before moving to the next chapter.
+Use the guiding questions as you read each chapter’s sources. They focus on concepts covered in the lessons, labs, and quizzes. Complete each guide’s extraction tasks before moving to the next chapter.
 
 ---
 
@@ -31,13 +31,13 @@ A model learns patterns in its weights during training. From the weights alone, 
 | **Parametric memory** | Knowledge learned in the model’s weights. Updating it requires changing those weights. |
 | **Non-parametric memory** | Knowledge stored in an external index or database; retrievable at inference time, updatable without model retraining, attributable to specific source documents |
 | **Foundation model** | A large model trained on broad data that can be adapted to a wide range of downstream tasks (Bommasani et al., 2021) |
-| **Training cutoff** | The date beyond which a model's parametric knowledge does not extend; information published after this date is not in the model's weights |
+| **Training cutoff** | The date the provider gives for the model’s training knowledge. Check sources for later changes and for facts that may be missing even before that date. |
 | **Knowledge-intensive NLP task** | A task (question answering, fact verification, document-grounded dialogue) whose correct completion requires access to specific factual knowledge that may not be reliably encoded in parametric memory |
 | **Hallucination** | An answer that sounds plausible but is incorrect or lacks support. This can happen even when a system retrieves documents. |
 | **RAG** | Retrieval-augmented generation. A retriever finds passages and a generative model uses them as context for its answer. |
 | **Retrieval index** | The external data structure (typically a vector store) that stores document representations and supports semantic similarity search at inference time |
 | **Inference time** | The moment when a trained model processes an input and generates an output — distinct from training time, when model weights are updated |
-| **Grounding** | Constraining a generative model's output to be consistent with and attributable to specific retrieved source documents |
+| **Grounding** | Basing an answer’s claims on specific retrieved passages. A reader can check whether the cited passages actually support those claims. |
 
 ---
 
@@ -61,7 +61,7 @@ A model learns patterns in its weights during training. From the weights alone, 
 
 7. In Lewis et al., what does it mean to use the two kinds of memory jointly? What does the retriever contribute, and what does the generator do with the retrieved passages?
 
-8. The original RAG architecture uses a dense passage retriever (DPR) for the retrieval component. What is the functional role of the retriever in the system, and what property of the query-document relationship does it exploit to find relevant passages?
+8. Lewis et al. use a dense passage retriever (DPR). What does it return to the generator? How does it use the relationship between a query and a passage to select results?
 
 9. Lewis et al. contrast RAG with parametric-only models and with "retrieve-then-read" pipelines. What distinguishes RAG from a simple retrieve-then-read approach? What does the "augmented generation" component add that simple retrieval does not provide?
 
@@ -110,7 +110,7 @@ Gao et al. distinguish Naive, Advanced, and Modular RAG. The course diagram expa
 | **Embedding generation** | Stage 3: Converting text chunks into dense numerical vectors using an embedding model; output is a list of fixed-dimension float vectors |
 | **Vector indexing** | Stage 4: Storing chunk embeddings in a searchable vector database (e.g., Chroma, FAISS); enables fast semantic similarity search at retrieval time |
 | **Retrieval** | Stage 5: Given a query embedding, finding the k most similar chunk embeddings in the vector store; output is a list of k retrieved Document chunks |
-| **Augmented generation** | Stage 6: Combining the retrieved chunks with the user query into an augmented prompt and passing it to the LLM; output is a generated answer grounded in the retrieved context |
+| **Augmented generation** | Stage 6: Combine the retrieved chunks with the user’s question in a prompt. The LLM generates an answer. Check whether the passages support its claims. |
 | **Naive RAG** | The baseline RAG paradigm: sequential, one-pass retrieval and generation with no iterative refinement or query transformation |
 | **Advanced RAG** | An extended paradigm adding pre-retrieval (query transformation, routing) and post-retrieval (re-ranking, compression) processing to improve precision |
 | **Modular RAG** | The most flexible paradigm: arbitrary composition of specialized retrieval, processing, and generation modules into non-sequential pipelines |
@@ -134,7 +134,7 @@ Gao et al. distinguish Naive, Advanced, and Modular RAG. The course diagram expa
 
 **Section B — LangChain Documentation: Pipeline Components**
 
-6. The LangChain documentation describes PyPDFLoader as a document loader that preserves page-level metadata. Why is metadata preservation at the ingestion stage important for later retrieval optimization (specifically, metadata filtering at Stage 5)?
+6. In the reading, `PyPDFLoader` keeps page-level metadata. Why keep that information when loading a PDF in Stage 1? Explain how it helps you filter a search in Stage 5.
 
 7. The default recursive character splitter tries blank lines, line breaks, and spaces before splitting within a word. How can this preserve related text? When could it still split a sentence? Give an example of a document that would benefit.
 
@@ -195,7 +195,7 @@ By the end of this chapter you should be able to:
 
 #### 1. The Memory Problem
 
-LLMs are stateless: each API call receives only the tokens in the current prompt. Without an explicit memory mechanism, every conversation turn starts from scratch. Memory solves this by deciding *what* prior context to include in the prompt and *how* to represent it.
+On its own, a language model sees only the context supplied for the current call. To continue a conversation, the system must keep earlier messages and decide which ones to send back, in full or in summary. This is what **stateless** means for the model.
 
 #### 2. How LangChain Implements Memory
 
@@ -217,7 +217,7 @@ Each pattern trades off token cost against context fidelity:
 - Best for: short conversations that fit the context window and where complete fidelity matters (e.g., medical record review, compliance dialogue).
 
 **Window**
-- Keeps only the last *k* turns; drops older messages.
+- Keeps a fixed window of recent conversation history. Some examples count turns. The chapter’s code counts messages, and one turn can include several messages.
 - The window bounds the number of exchanges. Longer messages still cost more tokens.
 - Best for: customer support, coding assistants — where recent context matters most and early turns can be dropped.
 
@@ -228,8 +228,8 @@ Each pattern trades off token cost against context fidelity:
 - Best for: extended multi-session discussions where key decisions must persist but exact wording doesn't.
 
 **Hybrid (Summary + Buffer)**
-- Rolling summary of older turns + verbatim buffer of recent turns.
-- Token cost is low to moderate.
+- In the chapter example, Hybrid keeps a longer buffer of recent messages word for word than Summary does. Both summarize older turns.
+- A longer buffer puts more tokens in each request when the summary stays the same size.
 - Best for: long, dense conversations (debugging, iterative drafting) needing both recency and long-range context.
 - Check that the summary retains the facts your application needs.
 
@@ -238,9 +238,9 @@ Each pattern trades off token cost against context fidelity:
 | Pattern | Storage | Token Cost | Best Use Case |
 |---|---|---|---|
 | Buffer | Verbatim transcript | Grows with history | Short sessions, maximum fidelity required |
-| Window | Last *k* turns only | Depends on the length of the retained turns | Recent context sufficient, older turns dispensable |
-| Summary | LLM-generated summary | Depends on summary length and update frequency | Long sessions, cost-constrained, general context sufficient |
-| Hybrid | Summary + recent buffer | Low–moderate | Long dense sessions needing recency + long-range context |
+| Window | Recent turns or messages, up to the chosen limit | Depends on the length of the retained messages | Recent context is enough and older turns can be dropped |
+| Summary | Summary of older turns plus a few recent messages | Depends on summary length, recent messages and how often the summary is updated | Long sessions, cost-constrained, general context sufficient |
+| Hybrid | Summary plus a larger buffer of recent messages | A larger buffer uses more input tokens for the same summary | Long dense sessions needing recency + long-range context |
 
 #### 5. Persistent Memory
 
@@ -279,10 +279,12 @@ Explain how the checkpointer and thread ID let the agent use an earlier message 
 
 | Term | Definition |
 |---|---|
-| Buffer memory | Pattern storing every message verbatim; linear token growth |
-| Window memory | Pattern keeping only the last *k* turns; older context drops out, and cost depends on the retained messages |
-| Summary memory | Pattern compressing older turns into an LLM-generated summary; low cost, lossy |
-| Hybrid memory | Pattern combining rolling summary of older turns with verbatim recent buffer |
+| Checkpointer | Saves the agent’s state after each step. The agent can load that state when the conversation continues. |
+| `thread_id` | Identifies which conversation to resume. In the chapter example, both messages use the same ID so the agent can use the earlier mention of the blue jacket. |
+| Buffer memory | Keeps every message word for word. Each new request includes the accumulated history. |
+| Window memory | Keeps a limited number of recent turns or messages. Older context drops out. Token cost depends on the messages retained. |
+| Summary memory | Condenses older turns and keeps a few recent messages word for word. The summary can lose details and costs tokens to update. |
+| Hybrid memory | Combines the summary with a larger buffer so more recent messages stay available word for word. |
 | Semantic drift | Accumulated distortion from lossy summarization — details diverge from what was actually said |
 | `RunnableWithMessageHistory` | Earlier chain-based wrapper that loads/saves conversation history automatically per `session_id` |
 | `session_id` | Unique identifier for a conversation; enables one chain to serve many concurrent sessions |
@@ -324,13 +326,13 @@ A baseline gives you something to compare. When different queries return copies 
 | **Fixed-size chunking** | Splitting documents into chunks of a specified character or token count, regardless of semantic boundaries; simple but may fragment logical units |
 | **Semantic chunking** | Splitting documents at natural semantic boundaries (paragraphs, sections, sentences) to preserve coherent units of meaning |
 | **Hierarchical chunking** | Maintaining multiple chunk granularities (e.g., parent document + child sentence chunks) and using the child chunks for retrieval while injecting the parent for generation context |
-| **Similarity search** | Retrieval by selecting the k chunks whose embeddings have the highest cosine similarity to the query embedding; may return redundant chunks from near-duplicate content |
+| **Similarity search** | Return the *k* closest chunk embeddings to the query embedding using the index’s similarity measure, such as cosine similarity. Near-duplicate passages can fill several places in the results. |
 | **Maximum Marginal Relevance (MMR)** | A retrieval method that balances relevance to the query with diversity among retrieved chunks, reducing redundancy when the corpus contains near-duplicate content |
 | **lambda_mult** | Balances query relevance and diversity. Lower values give less weight to similarity to the query when selecting additional MMR results. |
 | **Metadata filtering** | A pre-retrieval filter applied to the vector store that restricts retrieval to documents matching specified metadata criteria (e.g., source document, date range, document category) |
 | **Re-ranking** | Scores and reorders passages already retrieved. It cannot recover a passage outside the candidate set. |
 | **Context compression (LLMLingua)** | Shortens the context sent to the generator. Compression adds processing time and can remove useful evidence. |
-| **Single-variable experimentation** | A scientific control principle: changing one pipeline parameter at a time while holding all others constant, enabling the attribution of performance changes to specific design decisions |
+| **Single-variable experimentation** | Change one pipeline setting and hold the others fixed. For example, keep the retrieval method the same when testing a new chunk size so you can interpret the change in scores. |
 | **Cross-encoder** | Scores the query and each candidate together. Compare its ranking with the initial retrieval order and measure the added time. |
 
 ---
@@ -370,12 +372,12 @@ A baseline gives you something to compare. When different queries return copies 
 ## Reading Guide 5 — Chapter 5: RAGAS Evaluation — From Subjective Impression to Structured, Reproducible Diagnosis
 
 **Sources covered:**
-- Es, S., James, J., Anke, L. E., & Schockaert, S. (2024). RAGAS: Automated evaluation of retrieval augmented generation. *EACL 2024*. *(Abstract + Sections 1–3)*
+- Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2024). RAGAS: Automated evaluation of retrieval augmented generation. *EACL 2024*. *(Abstract + Sections 1–3)*
 - Gao, Y., et al. (2023). *(Background context on RAG failure modes)*
 
 **Estimated study time:** ~20 minutes (Es et al. full paper preview) + ~10 minutes (Gao et al. failure modes cross-reference)
 
-**Chapter connection:** RAGAS is the evaluation framework applied in Chapter 5 and the feedback mechanism that validates the optimization experiments in the Hands-On Project. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
+**Chapter connection:** Read the paper before the lab. In the project, you’ll compare RAGAS scores across runs. Use what each score measures to decide which passages and answers to inspect.
 
 ---
 
@@ -393,12 +395,12 @@ Es et al. describe faithfulness, answer relevance and context relevance. The cou
 | **Answer relevance** | RAGAS metric measuring whether the generated answer directly addresses the user's question; targets generation failures where the answer is factually grounded but non-responsive to what was asked |
 | **Context precision** | Rank-sensitive measure of where useful passages appear in the retrieval results. |
 | **Context recall** | Fraction of the reference answer’s information supported by the retrieved context, in this exercise. |
-| **LLM-as-judge** | The evaluation approach used by RAGAS: a capable LLM evaluates the quality of another LLM's output by scoring it against defined criteria — enabling automated, scalable evaluation without human annotators |
+| **LLM-as-judge** | A language model scores an answer against stated criteria. This automates scoring across many answers. Check a sample against human judgments to see what the judge misses. |
 | **Reference answer** | A ground-truth answer to a query, required for computing context recall; produced by human annotation or by an oracle system |
 | **Hallucination** | A generated claim not supported by the retrieved context — the failure mode most directly measured by the faithfulness metric |
-| **Retrieval failure** | A class of RAG failure where the retrieval stage fails to surface relevant documents, leading to a generation that cannot be grounded in evidence — diagnosed by low context recall |
-| **Context overflow** | A failure mode where the retrieved context is so large that it exceeds the LLM's context window or dilutes the relevant information with irrelevant content — diagnosed by low context precision |
-| **Diagnostic signature** | The specific pattern of RAGAS metric scores that identifies a particular failure mode; e.g., low faithfulness + high context recall = generation failure (the LLM ignored the retrieved evidence) |
+| **Retrieval failure** | The search misses evidence needed to answer the question. Low context recall is a clue. Look for the missing fact in the reference answer and check whether its passage was retrieved. |
+| **Context overflow** | The input exceeds the model’s context window. Check the token count and whether any text was cut. Irrelevant passages can crowd out useful material even when the input fits. |
+| **Diagnostic signature** | A pattern of scores that suggests what to investigate. For example, with low faithfulness and high context recall, compare the answer’s unsupported claims with the exact passages the model received. |
 
 ---
 
@@ -406,9 +408,9 @@ Es et al. describe faithfulness, answer relevance and context relevance. The cou
 
 **Section A. Questions 1–3 use Es et al., abstract and Sections 1–3. For questions 4–5 use the library definitions of [context precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) and [context recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/).**
 
-1. Es et al. identify the primary motivation for RAGAS as the inadequacy of human-judgment-based evaluation for RAG systems. What two properties of RAG evaluation make human judgment specifically inadequate — properties that do not apply equally to evaluating a simple text classification model?
+1. Why is it hard to evaluate a RAG system by hand? Identify two challenges Es et al. describe and explain how they differ from checking a simple text classifier’s predicted label.
 
-2. The faithfulness metric measures whether all claims in the generated answer are entailed by the retrieved context. What is the mathematical formulation of this metric? Specifically, how does RAGAS operationalize "entailment" in a way that enables automated scoring without human annotators?
+2. How do Es et al. calculate faithfulness? Give the formula and explain how the evaluator decides whether each claim follows from the retrieved text.
 
 3. Answer relevance measures whether the answer addresses the user's question. How does RAGAS quantify this — what is the scoring mechanism? A generated answer can score high on faithfulness (all claims grounded in retrieved context) and low on answer relevance simultaneously. Construct a concrete example of this failure pattern.
 
@@ -435,7 +437,7 @@ Es et al. describe faithfulness, answer relevance and context relevance. The cou
 
 - RAGAS uses an LLM as a judge to evaluate another LLM's outputs. What is the fundamental limitation of this approach? Under what conditions might the judge LLM systematically fail to detect faithfulness violations — and what does this imply about the choice of judge model relative to the generation model?
 
-- The chapter lesson states that RAGAS enables "rapid, reproducible, and actionable evaluation that can be integrated into a CI/CD pipeline." For a RAG system serving a high-stakes domain (medical literature, legal research), is automated RAGAS evaluation sufficient for production monitoring, or does it need to be supplemented by human evaluation? If supplemented, which failure modes most require human judgment?
+- A team runs automated RAGAS checks in its CI/CD pipeline. For a system that searches medical literature or legal research, are those checks enough for production monitoring? Explain which failures, if any, need human review.
 
 ---
 ---

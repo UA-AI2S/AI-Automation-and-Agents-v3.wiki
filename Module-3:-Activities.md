@@ -1,6 +1,8 @@
 ## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" alt="Module map covering memory, document retrieval and evaluation." width="900"></p>
+
+[Read the text description of the module map](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-3:-Foundational-Concepts).
 
 ## a. Self-Check Prompts (~30 minutes)
 
@@ -28,9 +30,10 @@ Your RAG system scores high on context recall and low on faithfulness. Compare t
 
 ## b. Guided Lab Exercise — A RAG Agent with Memory (~2 hrs)
 
-| PLATFORM SETUP — READ BEFORE STARTING |
-| :-- |
-| All lab work runs in Google Colab (free tier). You will need: (1) a Google account to access Colab; (2) access to two models: an **embedding model**, which turns text into vectors, and a **language model**, which writes the answers and also scores them in the RAGAS step. The default setup uses an OpenAI API key, which requires a small amount of prepaid credit (typically under US $2 for this module). The notebook also explains a free alternative using open-source models. |
+**Files and setup**
+
+- Open the notebook below in Google Colab using your Google account. It expects two PDFs: `Module3_Lab_Corpus.pdf` and `Module3_Lab_Corpus_2.pdf`. For step A3, it refers you to the Lab Notebook template in the course for the five test questions. If you cannot find those materials, ask your instructor before running the notebook.
+- The **embedding model** turns text into vectors for retrieval. The **language model** writes answers using the retrieved passages. The notebook defaults to OpenAI, which requires an API key and can incur charges. For the included retrieval exercises, you can instead set both `EMBEDDING_PATH` and `LLM_PROVIDER` to `"local"` in the Configuration cell. Colab then downloads and runs both models.
 
 In this lab, you will build a retrieval-augmented agent: a LangChain agent, like the one you built in Module 2, whose main tool searches a collection of documents. You will then give it conversational memory so it can answer follow-up questions.
 
@@ -38,15 +41,13 @@ In this lab, you will build a retrieval-augmented agent: a LangChain agent, like
 
 ### Notebook Flow Summary
 
-The notebook walks you through the six RAG stages and then adds memory, in five steps:
+The linked notebook covers retrieval in steps A1–A4. It builds a fixed chain that retrieves passages for every question and ends after you add a second document collection. The full assignment below also calls for an agent with memory and a project that uses a language model to evaluate results with RAGAS. If this is the only notebook you received, ask your instructor for the materials for those parts.
 
 1. **Load documents** with `PyPDFLoader` (Stage 1), keeping page-level metadata.
 2. **Split and index** the documents with `RecursiveCharacterTextSplitter` (Stage 2; chunk size is measured in characters), embed them (Stage 3), and store them in a Chroma vector store (Stage 4).
 3. **Build a retrieval tool** that returns the top k = 4 passages with their sources (Stage 5), and give it to a `create_agent` agent that writes grounded answers (Stage 6). Test it on the five evaluation queries.
 4. **Extend to multiple documents** by adding a second corpus, and observe how retrieval precision changes.
 5. **Add conversational memory.** Attach a checkpointer to the agent, ask a follow-up question that depends on an earlier turn (for example, "What about the second document?"), and record what the agent remembers. Then start a new `thread_id` and confirm that the memory does not carry over.
-
-All detailed instructions, checks, and logging prompts are embedded in the notebook.
 
 ## c. Hands-On Project: Retrieval Optimization Experiment (~1.75 hrs)
 
@@ -58,7 +59,7 @@ In this project, you will continue in the same notebook and run a controlled exp
 2. **Run 2 — Larger chunks:** chunk_size = 512 characters; everything else as in Run 1.
 3. **Run 3 — MMR retrieval:** return to chunk_size = 256 and switch to MMR with `lambda_mult = 0.5`.
 4. **Run 4 (optional) — Metadata filtering:** baseline settings plus a filter that restricts retrieval to one source document.
-5. **Score each run.** The notebook computes four RAGAS scores — faithfulness, answer relevance, context precision, and context recall — on the same five-question test set, which includes reference answers.
+5. **Score each run.** Use RAGAS to score faithfulness, answer relevance, context precision, and context recall. Use the same five questions and reference answers for every run.
 6. **Complete the Experiment Log.** Use one row per run. Record the setting, all four RAGAS scores, and average input tokens per query. Compare each variant with Run 1. In one sentence, use an example from a retrieved passage or an answer to explain a likely reason for the difference you observed.
 7. **Interpret the results for a non-technical stakeholder.** In one paragraph, recommend a configuration and explain what the RAGAS scores mean in plain language.
 
@@ -79,9 +80,16 @@ Identify a specific domain where you would deploy a RAG system (your field of st
 
 **Section 2 — Document Characteristics and Pipeline Challenges**
 
-Identify at least one characteristic of your documents that would require special handling in the RAG pipeline. Examples: dense tables or structured data that would be destroyed by naive text splitting; documents with headers/sections where semantic boundaries don't align with fixed character counts; mixed-format content (code + prose, or images with captions); domain-specific jargon that general-purpose embeddings may not represent well; multilingual content; legal or regulatory language where precise wording matters.
+Identify at least one feature of your documents that needs special handling. Examples include:
 
-Explain how this characteristic would affect your chunking or retrieval strategy — referencing what you observed in your hands-on experiment.
+- Dense tables or structured data that text splitting could break apart
+- Headings and sections whose boundaries fall between fixed-size cuts
+- Code mixed with prose, or images paired with captions
+- Specialized terms that general-purpose embeddings may represent poorly
+- Documents in several languages
+- Legal or regulatory text whose exact wording matters
+
+Use an observation from your experiment to explain how that feature would affect your chunking or retrieval strategy.
 
 **Section 3 — Configuration Choices Informed by Your Experiment**
 
@@ -96,7 +104,7 @@ Reply to at least one classmate's post. Your reply must do one of the following:
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in LMS Discussion thread. Addresses all three sections. Due before the reply deadline. |
+| **Initial post.** Cover all three sections in your post. Submit it in the course’s Discussion thread before the reply deadline. |
 | **Peer Reply**: substantive engagement (≥100 words) identifying a risk or suggesting an alternative. Due by the module deadline. |
 
 

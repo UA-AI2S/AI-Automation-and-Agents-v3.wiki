@@ -10,10 +10,10 @@ The figure compares two places an agent can get information. An external index r
 
 | | Parametric memory | Non-parametric memory |
 |---|---|---|
-| Where information lives | Training encodes patterns in the model’s weights. | The system can search documents or a database, or request a record through an API. |
-| Updates and cost | Changing stored knowledge takes additional training and computing resources. | A team can update its records and refresh its index without retraining the model. Keeping the index current takes work. |
-| Specialized questions | The model may know a general travel rule and still give a plausible but incorrect answer about your department. | The system can retrieve your department’s policy if it has access and finds the relevant passage. |
-| Checking a claim | An answer from the weights alone does not show which training passage supports it. | A retrieved passage can be cited. Check its date and compare the answer with the text. |
+| Where information lives | Training encodes patterns in the model’s weights. | The system can search documents through an external index, such as a vector database, or request a record through an API. |
+| Updates and cost | Changing the weights takes more training, such as fine-tuning, and uses computing resources. | A team can update its records and refresh its index without retraining the model. Keeping the index current takes work. |
+| Hallucination risk on specialized questions | For rarely asked questions (the *long tail*), the risk can be high when the model relies on its weights alone. The model may know a general travel rule but invent a plausible exception for your department. That invented detail is a *hallucination*. | The system can retrieve your department’s policy if it has access and finds the relevant passage. |
+| Source attribution | An answer from the weights alone does not show which training passage supports it. | A citation can point you to the policy and passage. Check its date, then check *grounding*: does the passage actually support the claim? |
 
 ***
 
@@ -41,7 +41,7 @@ In this module, you’ll learn how to design, build, and evaluate a retrieval-au
 
 1. Differentiate parametric and non-parametric memory in LLM systems.
 2. Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
-3. Compare LangChain conversational memory types across key implementation criteria.
+3. Compare ways to implement conversational memory in LangChain. Consider the use case, which details each approach keeps, and its token cost.
 4. Implement an end-to-end RAG pipeline using LangChain.
 5. Configure a conversational agent with persistent memory.
 6. Evaluate RAG system failures and recommend remediation strategies.

@@ -1,7 +1,11 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Mastering-Responsible-AgenticAI.png" alt="Two phases on the path from an agent prototype to deployment. A text description follows." width="900"></p>
 
+**Reading the map**
+
+- **Build and measure.** On the left, LangSmith traces show how long an agent takes, which calls it makes and where errors occur. Automated checks test the answers for accuracy, format and safety.
+- **Decide what needs oversight.** On the right, the radar chart compares task accuracy, safety, efficiency, robustness, fairness and observability. The risk matrix uses likelihood and impact to help prioritize safeguards. The EU AI Act examples range from minimal to unacceptable risk and illustrate why the system’s intended use matters. [See the evaluation dimensions and governance examples in Foundational Concepts](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-5:-Foundational-Concepts).
 
 ## a. Self-Check Prompts (~30 minutes)
 
@@ -57,7 +61,7 @@ All detailed instructions, code scaffolding, and reflection questions are embedd
 
 ## c. Hands-On Project: Comparative Observability Study (~2 hours)
 
-In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same research tasks, then write a Comparative Observability Report with a deployment recommendation.
+Continue in your guided lab notebook. Design and run a controlled experiment comparing 2–3 agent configurations on the same research tasks. In your Comparative Observability Report, recommend which configuration to deploy and under what conditions.
 
 
 ### Notebook Flow Summary
@@ -129,7 +133,7 @@ Reply to at least one classmate in 100 words or more. Select one part of their p
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all five sections |
+| **Initial post.** Cover all five sections in your post. Submit it in the course’s Discussion thread. |
 | **Peer Reply**: substantive engagement (≥100 words) with at least one classmate's system design, security analysis, governance analysis, or oversight plan. |
 ***
 

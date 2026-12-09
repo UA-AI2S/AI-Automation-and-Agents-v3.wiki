@@ -1,6 +1,10 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" alt="Module map from memory and document retrieval to evaluation. A text guide follows." width="900"></p>
 
-**Reading the module map.** Start at the upper left with the two kinds of memory. Follow a document through ingestion, text splitting, embedding, storage, retrieval, and answer generation. The scale below the pipeline shows why the choice matters. Keeping exact conversation history takes more tokens than keeping a summary. On the right, the map shows how to adjust chunk size and overlap, vary the passages retrieved, and compare the results using four RAGAS scores.
+**Reading the module map.** Start at the upper left. A model draws on what it learned in training. It can also use information the system retrieves from an external source, such as a department policy.
+
+- **Follow a document** through ingestion, text splitting, embedding, storage, retrieval, and answer generation.
+- **Read the scale** as a trade-off between token use and detail. A buffer keeps each message word for word. A summary can save tokens on later turns, but it may lose the exact wording of an earlier request.
+- **Follow the right branch** to see what you can test. Change chunk size or overlap, or use maximum marginal relevance (MMR) to select relevant passages with less repetition. Compare the results using faithfulness, answer relevance, context precision, and context recall. For example, to check faithfulness, look for a passage that supports each claim in the answer.
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
@@ -67,7 +71,7 @@ In the linked notebook, each question triggers a search. With a language model c
 vector store indexing, semantic retrieval, and augmented generation.
 
 **Reading 1: [Langchain Retrieval Documentation](https://docs.langchain.com/oss/python/deepagents/retrieval)**
-+ Take note of the different building blocks LangChain provides for RAG (document loaders, text splitters, embedding models, vector stores, retrievers) and map them to the stages of the RAG pipeline.
++ Map each LangChain component to the stage of the RAG pipeline where you would use it: document loaders, text splitters, embedding models, vector stores, and retrievers.
 
 ### iii. Chapter 2 Quiz
 
@@ -161,7 +165,7 @@ agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
                      middleware=[hybrid], checkpointer=InMemorySaver())
 ```
 
-Summarization has a cost of its own: the summary is written by an LLM, so specific details such as names, numbers, and exact wording can be lost or distorted over many rounds (*semantic drift*). Test that the details your application depends on survive summarization.
+An LLM writes the summary. Over several rounds, it may drop a name, change a number, or alter the meaning of someone’s words. This gradual change in meaning is called *semantic drift*. Check that the details your application needs survive each round.
 
 ### Persistent Memory Across Sessions
 
@@ -178,15 +182,15 @@ agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
 
 To resume a conversation after restarting Python, reopen the same database file and reuse the conversation’s thread ID. In Colab, the file must also survive a runtime reset.
 
-Production systems typically use a server database such as PostgreSQL in the same way. Storing conversations also creates data governance questions — what is kept, for how long, and who can read it — which Module 5 addresses.
+Production systems typically use a server database such as PostgreSQL in the same way. Module 5 returns to the data governance decisions that come with storing conversations. Which messages will your team keep, for how long, and who can read them?
 
 ### Looking Ahead: Memory in Multi-Agent Systems
 
 `create_agent` is built on LangGraph, so the message state you used here is already a LangGraph state. In Module 4 you will extend that state with your own typed fields and share it among several agents. The memory patterns from this chapter carry over unchanged.
 
 > [!NOTE]
-> **MEMORY PATTERN SELECTION IS A COST-QUALITY TRADE-OFF** <br>
-> A medical record review agent needs complete fidelity (Buffer) and will accept higher token cost. A customer support bot serving thousands of long conversations a day cannot sustain unbounded token growth, so Window or Hybrid memory keeps costs manageable at the expense of some lost context.
+> **Choosing a memory pattern: token cost and context fidelity** <br>
+> If a medical record review agent needs every message exactly as written, Buffer keeps that detail while the history fits in the context window. Sending the full history costs more tokens as it grows. A support team handling thousands of long chats a day might choose Window or Hybrid memory to limit that cost. The trade-off is that the agent can lose earlier details.
 
 
 > [!TIP]
@@ -231,14 +235,13 @@ Suppose you ask who can approve an exception to the travel policy. The first fou
 > [!NOTE]
 > **Practitioner tip:** <br>
 > When optimizing RAG, vary one parameter at a time (chunk size, retrieval method). Hold all others constant, and measure the impact on RAGAS metrics (covered in Chapter 5).
-> If you vary multiple 
-> parameters simultaneously, you cannot attribute performance changes to specific design decisions.
+> If you change both chunk size and retrieval method in the same run, you cannot tell which change affected the score.
 
 ### ii. Learning Resources
 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32. Selected passages: §II-B (Advanced RAG), §III-B (indexing), and §IV-A (reranking and compression).
 * LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
-* Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
+* Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
 
 ### iii. Chapter 4 Quiz
 
@@ -250,7 +253,9 @@ Suppose you ask who can approve an exception to the travel policy. The first fou
 
 Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to automate parts of evaluation. You can test a change to a pipeline using the same questions as before. A language model helps score the responses. Inspect individual examples when a score changes or the judge’s decision seems surprising.
 
-The original paper defines three metrics: **faithfulness** (are the answer's claims supported by the retrieved context?), **answer relevance** (does the answer address the question?), and **context relevance** (how focused is the retrieved context on the question?). The open-source RAGAS library has since added further metrics. This module uses four of them: **faithfulness** and **answer relevance**, which evaluate the generation stage, and **context precision** and **context recall**, which evaluate the retrieval stage and refine the paper's idea of context relevance. Context recall compares the retrieved context with a reference answer, so it requires a test set with reference answers.
+Es et al. ask three questions. **Faithfulness:** Do the retrieved passages support the answer’s claims? **Answer relevance:** Does the answer address the question? **Context relevance:** How much of the retrieved text is useful for answering the question?
+
+This course uses the first two metrics and two others from the RAGAS library. **Context precision** checks whether useful passages rank near the top. **Context recall** checks how much of a reference answer the retrieved passages support. For that check, you need reference answers for your test questions.
 
 **Four metrics used in this course**
 
@@ -269,20 +274,20 @@ The original paper defines three metrics: **faithfulness** (are the answer's cla
 
 | What you observe | What to inspect | What to test |
 |---|---|---|
-| A plausible answer includes an unsupported claim. | Compare the claim with the exact text the generator received. Was the relevant evidence there? | If it was present, test a grounding instruction. If it was absent, investigate retrieval. |
-| The answer uses the available evidence faithfully but misses a required fact. | Find the missing fact in the reference answer. Inspect the collection, chunks and query. | Try a different query, chunk boundary or retrieval depth, then check whether the needed passage appears. |
-| Important passages rank low or the system appears to run out of input space. | Check the ordering, token count and any truncation separately. A low precision score alone cannot establish overflow. | Test filtering, MMR, reranking or compression according to the observed problem. Compare the revised passages and answer. |
+| **Hallucination.** A plausible answer includes an unsupported claim. | Compare the claim with the exact text the generator received. Was the relevant evidence there? | If it was present, test a grounding instruction. If it was absent, investigate retrieval. |
+| **Possible retrieval failure.** The answer uses the available evidence faithfully but misses a required fact. | Find the missing fact in the reference answer. Inspect the collection, chunks and query. | Try a different query, chunk boundary or retrieval depth, then check whether the needed passage appears. |
+| **Context irrelevance or overflow.** Irrelevant passages may outrank useful ones, or the input may exceed the context window. | Check the ordering, token count and any truncation separately. A low precision score alone cannot establish overflow. | Test filtering, MMR, reranking or compression according to the observed problem. Compare the revised passages and answer. |
 
 ### ii. Learning Resources
 
-* Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) 
+* Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158)
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32.
 
 **Reading 5 — Es et al. (2024): RAGAS Framework [~15 min]**
 * Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2024). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). *Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations*, 150–158.
    * Read: Abstract and Sections 1–3.
    * Extract: How does the paper measure faithfulness, answer relevance, and context relevance? Which one captures the failure of an answer that sounds plausible but contradicts the retrieved documents?
-   * Then compare: how do the library's context precision and context recall, as described in the four-metric table above, divide the job that context relevance does in the paper?
+   * Compare the paper’s context relevance with context precision and context recall in the table above. What can ranking tell you about the passages you retrieved? What can a reference answer tell you about evidence you missed?
 
 
 ### iii. Chapter 5 Quiz

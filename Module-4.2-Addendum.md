@@ -1,7 +1,7 @@
 # Module 4.2 Reading Guides
 ## Multi-Agent Systems: Design, Coordination, and Evidence-Based Evaluation
 
-These reading guides accompany the assigned sources for each chapter of Module 4. Work through the guiding questions as you read — they direct your attention to the concepts the chapter lessons, labs, and quizzes assess. Complete the extraction tasks embedded in each guide; they are the direct inputs to your lab notebook, role specification template, and framework comparison report.
+Use the guiding questions as you read each chapter’s sources. The lessons, labs, and quizzes draw on those concepts. Complete the extraction tasks in each guide so you can use your notes in the lab notebook, role specification template, and framework comparison report.
 
 ---
 
@@ -34,10 +34,10 @@ The earlier readings offer three ways to examine the same workflow. Wooldridge a
 | **Multi-agent system (MAS)** | Two or more agents that interact. The systems in this module cooperate on a shared task. |
 | **Sociability** | Wooldridge and Jennings call this social ability. An agent can interact with other agents and potentially with people. |
 | **Distributed cognition** | Hutchins' (1995) framework: complex cognitive work is distributed across multiple actors and artifacts rather than concentrated in a single mind; a theoretical antecedent to MAS design |
-| **Decomposability** | The property of a task that allows it to be divided into distinct sub-tasks that can be assigned to and executed by specialized agents independently or with managed dependencies |
+| **Decomposability** | How readily a task can be divided among specialized agents. Some subtasks can run independently. Others depend on another agent’s output. |
 | **Context window limitation** | A model can process only a limited amount of information in one request. |
 | **Task specialization** | Subtasks can call for different expertise, prompts, or tools. |
-| **Parallel execution** | The condition where independent sub-tasks can run simultaneously across multiple agents, reducing total task completion time |
+| **Parallel execution** | Different agents can work on independent subtasks at the same time. This can shorten the total run if the time saved exceeds the coordination overhead. |
 | **Cross-agent quality control** | One agent checks another agent’s work against criteria such as accuracy or source support. |
 | **Coordination overhead** | The additional token cost, latency, and engineering complexity introduced by inter-agent communication — the price paid for MAS capabilities |
 | **Inter-agent communication** | The mechanism by which agents exchange information, results, and instructions — ranging from shared state objects (LangGraph) to conversation messages (AutoGen) |
@@ -104,7 +104,7 @@ When you choose among the four patterns, consider who has the information to act
 | **Role-Based Sequential Pipeline** | In the basic pattern, each stage sends its output to the next. Some implementations also give later stages access to earlier artifacts. |
 | **Market-Mechanism Allocation** | Workers can compete for new assignments by bidding. A manager uses the bids to allocate each task. |
 | **Input-output interface** | The precise specification of what data format an agent receives as input and produces as output — the contract between adjacent pipeline stages |
-| **Handoff condition** | The criterion that determines when an agent's task is complete and its output ready to pass to the next agent — must be concrete and evaluable, not subjective |
+| **Handoff condition** | A check that tells the next agent when it can use the previous agent’s output. The team must be able to tell whether the condition was met. |
 | **Bottleneck** | A structural failure point in hierarchical patterns where the supervisor's processing speed or decomposition quality limits the entire system's throughput and correctness |
 | **Emergent behavior** | Behavior in peer collaboration networks that is not specified in any individual agent's design but arises from the collective interaction of agents — difficult to predict and debug |
 | **Contract net protocol** | In Smith’s protocol, a manager announces a task, receives bids, and awards the work. |
@@ -161,7 +161,7 @@ When you choose among the four patterns, consider who has the information to act
 
 **Estimated study time:** ~20 minutes (LangGraph docs — full read) + ~15 minutes (AutoGen Sections 1–3) + ~13 minutes (Video 1)
 
-**Chapter connection:** The LangGraph documentation is the primary implementation reference for the Guided Lab (Phase 2, logging step). Read it before the lab, not concurrently. Construct your five-API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile) while reading — it is your most practical lab resource. Read the CrewAI Documentation (Agent, Task, Crew, Process) before the Project."
+**Chapter connection:** Before Phase 2 of the guided lab, use the LangGraph documentation to prepare for the logging step. As you read, make your five-API cheat sheet: `StateGraph`, `add_node`, `add_edge`, `add_conditional_edges`, and `compile`. Before the project, read the CrewAI documentation on `Agent`, `Task`, `Crew`, and `Process`.
 
 
 ---
@@ -292,7 +292,7 @@ Cemri et al. group 14 observed failure modes under system design, inter-agent mi
 
 ### Critical Thinking Prompts
 
-- The MAST taxonomy classifies 14 failure modes, but a given execution failure may exhibit characteristics of multiple categories simultaneously. Design a concrete MAS failure scenario that implicates all three MAST categories simultaneously, and describe the minimal set of structural interventions required to address all three simultaneously.
+- MAST groups 14 failure modes into three categories. Design one multi-agent failure scenario that involves all three categories. What is the smallest set of structural changes that would address all three?
 
 - The chapter lesson states that diagnosing coordination failures requires reading the execution log rather than the agent prompts or configuration. What specific information in the execution log allows a practitioner to distinguish a system design issue (Category 1) from an inter-agent misalignment (Category 2) when both produce similar observable symptoms (e.g., incorrect final output)?
 
@@ -327,7 +327,7 @@ Gao et al. compared teams and single agents on specific benchmarks. A team’s a
 | **Single-agent ReAct baseline** | A single advanced ReAct agent using the same underlying LLM as the multi-agent pipeline — the controlled comparison condition for benchmarking MAS value |
 | **Qualified recommendation** | An evidence-based conclusion that states whether MAS is warranted for the tested task class, cites specific metric values, acknowledges limiting conditions, and specifies threshold values that would change the recommendation |
 | **Selection bias in benchmarks** | A result from tasks that divide neatly into stages may give a misleading picture of performance on tasks that require a different kind of reasoning. |
-| **Coordination overhead breakeven** | The task accuracy improvement at which the coordination overhead ratio is justified; if MAS accuracy > single-agent accuracy by less than [threshold], the coordination cost is not worthwhile |
+| **Coordination overhead breakeven** | The smallest gain in task accuracy that makes the extra coordination cost worthwhile for this task. Decide what improvement would justify the measured cost in your setting. |
 
 ---
 
@@ -353,7 +353,7 @@ Gao et al. compared teams and single agents on specific benchmarks. A team’s a
 
 8. Suppose a benchmark includes only tasks that divide neatly into subtasks. What other tasks would you add to test whether a team’s advantage holds?
 
-9. The chapter lesson specifies that the Project (qualified recommendation) requires a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." What is the analytical difference between a qualified recommendation and a hedge? Write one example of each for the following result: multi-agent pipeline scores 4.1/5 accuracy vs. single agent's 3.8/5 accuracy, with a coordination overhead ratio of 280%.
+9. A team scores 4.1/5 for accuracy and a single agent scores 3.8/5. The team uses 280% more tokens than the single agent. For that result, write one qualified recommendation and one response that hedges. What makes the recommendation more useful for a decision?
 
 10. Alongside relative token cost, what would you measure about latency, answer quality, and the work needed to maintain the system? Explain which matters most for the task you chose.
 

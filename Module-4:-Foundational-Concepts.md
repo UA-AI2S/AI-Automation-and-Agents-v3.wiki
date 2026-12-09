@@ -133,11 +133,11 @@ Use the tables to match a trace to a possible failure mode. The final columns su
 
 | Failure Mode | Prevalence | Description | Possible mitigation | Type |
 | :-- | :-- | :-- | :-- | :--: |
-| **Step Repetition** | 15.7% | An agent repeats the same action or reasoning step multiple times without making progress, often due to missing state tracking or loop-detection logic. | Track executed actions in a state log and add a loop-detection gate that halts the agent after N identical steps. | Structural | 
+| **Step Repetition** | 15.7% | An agent repeats the same step without making progress. It may have no record of its earlier actions or no check for a loop. | Record actions in the state log. Add a loop-detection gate that stops the agent after a set number of identical steps. | Structural |
 | **Unaware of Termination Conditions** | 12.4% | An agent continues executing after the task is already complete, or fails to recognize when to stop — lacking explicit termination criteria in the system design. | Define explicit completion criteria in the task prompt and add a post-step check that evaluates whether the criteria have been met. | Both | 
 | **Disobey Task Specification** | 11.8% | An agent deviates from its assigned task instructions, producing output that does not match what was specified — often caused by ambiguous or underspecified task prompts. | Use structured output schemas that enforce the required format; add a verification agent that rejects outputs not conforming to the spec. | Both |
 | **Loss of Conversation History** | 2.8% | An agent loses access to prior context due to context window limits or faulty memory management, causing it to repeat questions or contradict earlier decisions. | Store key decisions in external memory (not just the context window) and inject a summary of prior state at each turn. | Structural |
-| **Disobey Role Specification** | 1.5% | An agent acts outside its defined role boundaries — e.g., a researcher agent starts making editorial decisions — due to insufficiently constrained role definitions. | Constrain each agent's available tools and output types to its role; add a gate that rejects actions outside the agent's defined scope. | Structural | 
+| **Disobey Role Specification** | 1.5% | An agent goes beyond its role. For example, a Researcher starts making editorial decisions because its role is too broad. | Limit each agent’s tools and output types to its role. Add a gate that rejects actions outside that role. | Structural |
 
 #### Inter-Agent Misalignment
 

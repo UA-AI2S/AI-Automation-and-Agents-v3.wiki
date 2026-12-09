@@ -100,7 +100,7 @@ First, the paradigms are not hierarchically ranked. No-code is not inferior to c
 AI engineer who builds a no-code workflow for a repetitive administrative process is exercising
 professional judgment, not laziness. 
 
-Second, check **data governance** for all three approaches. For each column in the figure, check where the workflow runs and which services receive its data. For example, your team can host an n8n workflow on its own server and still send invoice details to an outside service. If a vendor processes sensitive data, your organization may need a data processing agreement to meet its regulatory obligations.
+Second, check **data governance** for all three approaches. For each column in the figure, check where the workflow runs and which services receive its data. Your team can host an n8n workflow on its own server and still send invoice details to an outside service through an API. For **data sovereignty**, check which jurisdictions’ laws apply to the data along that route. If a vendor processes sensitive data, your organization may need a data processing agreement to meet its regulatory obligations.
 
 
 #### ii. Learning Resources 

@@ -15,7 +15,7 @@
 
 **Hidden Technical Debt (Sculley et al., 2015)**
 
-The chapter introduces five categories of technical debt that are invisible in prototypes but costly in production. For each one, understand what it is, how it shows up in agent systems, and how to prevent it:
+Prototype tests can miss five kinds of technical debt that become costly in production. For each one, identify what it is, how it appears in an agent system, and how to prevent it.
 
 | Category | Core idea |
 |---|---|
@@ -65,7 +65,7 @@ The chapter's central argument: accuracy alone is insufficient. Models that rank
 
 **LLM-as-Judge**
 
-Understand when this is needed (no single correct answer to compare against), what it requires (judge prompt design, explicit rubrics, human-label validation), and its limits (judge model bias).
+When several answers could be correct, an LLM judge can score them against a rubric. Look at how the judge prompt describes the criteria, how its scores compare with human ratings, and where the judge model’s bias could affect a score.
 
 **CI/CD for Agents**
 
@@ -121,7 +121,7 @@ Six signals that indicate production problems:
 
 **Task A:** Classify each of the following as a log, metric, or trace: (1) the sequence of tool calls during one user query, (2) average tokens per request over 24 hours, (3) a timestamped record that the agent called `web_search` with a specific query.
 
-**Task B:** Your agent's token consumption spikes 5x with no code changes. Which monitoring signal is this, and what two causes does the chapter suggest?
+**Task B:** Your agent uses five times as many tokens as usual. The code has not changed. Name the monitoring signal and two possible causes from the chapter.
 
 ---
 
@@ -137,7 +137,7 @@ Six signals that indicate production problems:
 
 **OWASP Top 10 for LLM Applications (2026)**
 
-These are the ten most critical risks for any LLM-powered system. For each, know the risk name, what it means in plain terms, and one example of how it applies to an agent:
+OWASP lists ten major risks for LLM applications. For each risk, learn its name, explain it in plain language, and identify one way it could affect an agent.
 
 Key entries to internalize:
 - **LLM01 Prompt Injection:** Input alters the model's behavior in unintended ways
@@ -196,7 +196,7 @@ NIST (the U.S. National Institute of Standards and Technology) provides guidance
 | **Measure** | Develop metrics and testing to produce evidence about the risk profile |
 | **Manage** | Implement mitigations and review effectiveness |
 
-The chapter illustrates all four using a claims-processing agent example. Understand how one agent scenario threads through all four functions.
+Follow the claims-processing agent through the four functions. Notice how the team identifies risks, measures them, chooses safeguards, and assigns responsibility.
 
 **EU AI Act: Four-Tier Classification**
 

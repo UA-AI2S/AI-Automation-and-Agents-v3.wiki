@@ -1,6 +1,8 @@
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/From-Prototype-to-Production.png" width="900" alt="Roadmap from notebook prototype to production">
 
-Follow the roadmap from running a prototype to maintaining an agent for real users. The [Module 5 overview](Module-5:-Overview) describes five kinds of technical debt and five infrastructure layers, including secrets management. Chapter 2 introduces six evaluation dimensions. Later chapters show how to trace a run, examine security risks, and assign responsibility for oversight.
+**Reading the roadmap.** On the left, the [Module 5 overview](Module-5:-Overview) describes five kinds of technical debt and five infrastructure layers, including secrets management. The site reliability engineering example connects a service-level objective with an error budget: the team sets a reliability target and tracks how much failure it can tolerate while meeting that target.
+
+On the right, Chapter 2 evaluates task accuracy, safety and alignment, resource efficiency, robustness, fairness and bias, and observability. Compare a judge model’s scores with independent human scores on the same answers. The lower panels connect tracing tools (LangSmith and Langfuse) with a question for the later chapters: when a run goes wrong, what evidence can the team inspect, and who is responsible for acting on it?
 
 ## a. Chapter 1: From Prototype to Production
 
@@ -45,7 +47,7 @@ Serving real users introduces problems that don't exist in a notebook: handling 
 
 Orchestration keeps instances healthy; autoscaling decides how many to run. You usually need both: autoscaling without health management can launch instances that no one restarts when they fail.
 
-Understanding what these layers do helps you (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
+These layers guide three practical decisions. Design your agent to run in a container, keeping the service stateless and supplying its settings through environment variables. Choose managed services that fit the deployment. When a run fails, use what you know about each layer to distinguish an infrastructure failure from a problem in the agent’s logic.
 
 **Assigned Reading**
 
@@ -133,9 +135,9 @@ Start with the slowest recorded step. If one lookup took eight seconds, investig
 
 Both platforms can record model calls, agent handoffs, and retrieved passages when the application sends those details. Check a sample trace to see which fields your setup records.
 
-**LangSmith** integrates with LangChain and LangGraph. This lab uses hosted tracing. LangSmith also offers enterprise self-hosting.
+**LangSmith** integrates with LangChain and LangGraph. In a multi-agent run, a trace lets you follow work from one agent to the next. This lab uses hosted tracing. LangSmith also offers enterprise self-hosting.
 
-**Langfuse** offers self-hosting and integrates with LangChain through a callback. When choosing where to store traces, check whether requests can include sensitive content and who may see it.
+**Langfuse** is open source and can trace applications built with different frameworks. It integrates with LangChain through a callback. Self-hosting lets your team choose where to store traces. Check whether requests can include sensitive content and who may see it.
 
 #### OpenTelemetry (OTel)
 

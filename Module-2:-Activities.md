@@ -116,7 +116,7 @@ Focus on a design choice that is well supported or needs further explanation. Ex
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline. |
+| **Initial post.** Post 150–200 words in the course’s Peer Discussion thread before the reply deadline. |
 | **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |
 
 ***

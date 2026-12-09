@@ -4,7 +4,7 @@
 
 <!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ResponsibleAgenticAIControl.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Agents_Technical_Debt_Comparison.png" width="900" alt="Five production risks and their remedies, described below">
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Agents_Technical_Debt_Comparison.png" width="900" alt="Five kinds of technical debt, their remedies and five infrastructure layers. Expand the description below for examples.">
 
 <details>
 <summary>Read the examples in the diagram</summary>
@@ -32,7 +32,7 @@ The figure also shows five infrastructure layers. Containers package the applica
 
 ## a. Introduction
 
-The agents you built in this course ran in a notebook. Module 5 introduces what is needed to bring an agent to production, focusing on evaluation and responsible AI practices. This is not an all-inclusive guide, but it covers the key areas you need to be aware of.
+The agents you built in this course ran in a notebook. In Module 5, you’ll consider what it takes to run an agent for real users, how to evaluate its performance, and who oversees it.
 
 This module introduces five areas:
 
@@ -42,7 +42,7 @@ This module introduces five areas:
 - **Security:** Identify and mitigate the OWASP Top 10 risks for LLM applications and for agentic applications, using the agent architectures you already built as concrete examples.
 - **Governance:** Examine how the EU AI Act applies to an agent’s intended use. Use the voluntary NIST AI Risk Management Framework to identify risks, plan safeguards, and assign oversight.
 
-You will instrument a research agent with LangSmith, run a controlled experiment comparing configurations, and complete the course capstone: a discussion where you revisit your agent system design and add the security, oversight, monitoring, and evaluation plan it would need for responsible deployment.
+You’ll use LangSmith to instrument a research agent and compare configurations in a controlled experiment. For the capstone discussion, return to your own agent design. Explain how you would secure, oversee, monitor, and evaluate it in production.
 
 
 ***
@@ -83,8 +83,8 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
-| Capstone Discussion Post + Peer Reply: required for certificate — completion only, but this is where the whole course comes together, so give it and your classmates' posts real attention |
+| The five chapter quizzes make up 100% of the module grade. Each counts for 20%. |
+| For the certificate, post your capstone plan and reply to at least one classmate. Give a specific observation, question, or suggestion about their plan. The discussion counts for completion and carries no grade. |
 
 ***
 
