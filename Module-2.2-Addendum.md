@@ -15,7 +15,7 @@
 
 ### Purpose of This Guide
 
-Chapter 1 traces the evolution of reasoning in language model agents across four paradigms — Chain-of-Thought (CoT), ReAct, Tree of Thoughts (ToT), and LATS. Each paradigm was designed to address a specific limitation of its predecessor. Your goal is not to memorize each paradigm in isolation but to understand the *causal logic* connecting them: why each one became necessary, what it costs, and when to choose it over the alternatives.
+Chapter 1 follows four approaches to reasoning in language model agents. Chain-of-Thought (CoT) shows intermediate steps. ReAct adds actions and their results. Tree of Thoughts (ToT) explores alternative paths, and Language Agent Tree Search (LATS) combines tree search with actions and feedback. As you read, ask what limitation each approach addresses, what it costs and when you would choose it.
 
 ---
 
@@ -26,13 +26,13 @@ Without consulting any materials, answer these questions in 2–3 sentences each
 1. When you solve a multi-step math problem, do you typically work through intermediate steps or jump directly to an answer? What does this suggest about how reasoning might help a language model?  
 2. What happens when you follow a plan and encounter an unexpected obstacle? How do you decide whether to adapt the plan or abandon it entirely?
 
-Keep your answers nearby — you will revisit them after completing the readings.
+Keep your answers nearby. You will revisit them after the readings.
 
 ---
 
 ### Reading 1 — Chain-of-Thought Prompting (Wei et al., 2022\)
 
-**Assigned:** Abstract, Section 2, and Section 3 (arithmetic results), and skim Sections 4–5 (commonsense and symbolic). Figure 1 plus the results figures.
+**Assigned:** Read the abstract, Section 2 and the arithmetic results in Section 3.2. Section 3.1 covers the experimental setup and is optional. Skim Sections 4 and 5 for commonsense and symbolic reasoning. Use Figure 1 for the prompting example and Figures 4, 7 and 8 for the results.
 **Approximate time:** \~10 minutes  
 **Source:** Wei, J. et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. *NeurIPS 2022\.*
 
@@ -40,11 +40,11 @@ Keep your answers nearby — you will revisit them after completing the readings
 
 1. The paper contrasts "standard prompting" with "chain-of-thought prompting." What is the structural difference between these two approaches? What specific element does CoT add to the few-shot exemplar?  
      
-2. Wei et al. describe chain-of-thought reasoning as an **emergent** property. What does emergent mean in this context? At about what scale did the authors report the strongest gains? How did results vary for smaller models, and what does that imply for deployment?  
+2. Wei et al. describe chain-of-thought reasoning as an **emergent** capability. What does that mean in this study? At about what model size did they find the strongest gains? How did smaller models perform, and what would that mean for a team choosing a model?
      
 3. Figure 1 illustrates how CoT adds intermediate reasoning steps. Compare the arithmetic, commonsense, and symbolic reasoning results in Figures 4, 7, and 8. Where are the gains over standard prompting large, and where are they small or absent? What features of the tasks might explain these differences?  
      
-4. The paper calls the intermediate steps a **reasoning trace**. In one sentence, define what a reasoning trace is in the CoT sense, using only language from the paper itself.  
+4. Wei et al. use the term *chain of thought* for what this guide calls a **reasoning trace**. Define it in one sentence using only the paper’s language.
      
 5. What does CoT *not* provide that would be necessary for an agent to interact with the external world? (This question anticipates Reading 2 — note your answer before proceeding.)
 
@@ -64,7 +64,7 @@ Keep your answers nearby — you will revisit them after completing the readings
      
 2. The ReAct loop has three phases: **Thought**, **Action**, and **Observation**. For each phase, answer: What is the input? What output is produced, and does it come from the model or an external system? Is that output returned to the model, sent to a tool, or delivered to the user?  
      
-3. Under what condition does the ReAct loop **terminate**? What does the final output look like?  
+3. In the paper’s question-answering example, which action ends the loop, and what does it return? Figure 1 shows an example. For details, see “Action Space” in Section 3.1.
      
 4. ReAct is described as "grounding reasoning in real-world information retrieved during the task." What does *grounding* mean here, and how does it differ from the parametric knowledge used in CoT?  
      
@@ -80,7 +80,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 
 **Guiding Questions:**
 
-1. Tree of Thoughts (ToT) addresses a limitation of ReAct. What is that limitation? What does ToT do structurally that ReAct cannot?  
+1. A basic ReAct agent can change its next action after a tool result. What limitation remains if it needs to compare several possible paths? How does the search tree in Tree of Thoughts (ToT) address that limitation?
      
 2. The lesson identifies four conditions that justify the higher cost of ToT. List all four and provide a one-sentence explanation of each.  
      
@@ -126,7 +126,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 
 ### Purpose of This Guide
 
-Chapter 2 establishes the architectural distinction between an LLM and an agent: tools. More specifically, it develops the professional competency of designing tool integrations that work reliably — not just technically wiring tools to a model, but specifying tool descriptions precisely enough that an agent selects the right tool, calls it with correct arguments, and interprets its output accurately.
+When an agent uses a tool, the model requests an action and the surrounding software runs it. A tool description helps the model choose the right tool, supply the right arguments and interpret the result. In this chapter you’ll practice writing descriptions that support all three decisions.
 
 ---
 
@@ -142,7 +142,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 **Assigned:** Full `create_agent` API Reference \+ Tool Creation Reference  
 **Approximate time:** \~10 minutes  
-**Source:** LangChain Documentation. [https://reference.langchain.com/python/langchain/agents/factory/create\_agent](https://reference.langchain.com/python/langchain/agents/factory/create_agent)
+**Sources:** [`create_agent` API reference](https://reference.langchain.com/python/langchain/agents/factory/create_agent) and [Tool Creation reference](https://docs.langchain.com/oss/python/langchain/tools).
 
 **Guiding Questions:**
 
@@ -159,13 +159,13 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
    
 
-2. The `tools` parameter accepts "a sequence of `BaseTool` objects, callables, or tool-specification dicts." What is embedded *within* each `BaseTool` object that the agent uses to decide which tool to call at inference time?  
+2. The `tools` parameter accepts tool objects, callable functions and tool specifications written as dictionaries. When a tool is a `BaseTool` object, what information does the model use to decide whether to request it?
      
 3. The `response_format` parameter constrains the agent's final response to a defined schema. What does this imply about the agent's default behavior when `response_format` is *not* set? In what deployment contexts would structured output be important?  
      
-4. `create_agent` returns an agent that runs "a LangGraph-backed ReAct loop internally." What does it mean for the loop to be "LangGraph-backed"? How does this differ from the legacy `AgentExecutor` approach, and what specific capabilities does LangGraph state management unlock?  
+4. What does it mean for the ReAct-style loop in `create_agent` to be “LangGraph-backed”? How does that differ from the legacy `AgentExecutor`, and which capabilities does LangGraph state management support?
      
-5. The documentation states that the agent "iterates through Thought → tool call → Observation cycles until a terminal condition is reached." What is the terminal condition? How does the agent know it is done?
+5. In a typical run, the model can request a tool and receive its result before deciding what to do next. What is the *terminal condition* for this loop? How does the agent recognize that the run is complete?
 
 **Key terms to locate and annotate:** `BaseTool` · Tool registry · `response_format` / structured output · `middleware` · LangGraph-backed execution · Terminal condition
 
@@ -177,10 +177,10 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 **Guiding Questions:**
 
-1. The lesson identifies five questions that an effective tool description must answer. For each question, explain *why* that specific information is necessary — what failure mode results if it is omitted?  
+1. For each of the five questions in the table, explain why the tool description needs that information. What could go wrong if it were missing?
    
 
-| Question | What Failure Mode Does Omission Cause? |
+| Question | What could go wrong if this information were missing? |
 | :---- | :---- |
 | What does this tool do? |  |
 | When should the agent use it? |  |
@@ -192,9 +192,9 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 2. The lesson explains that unclear argument specifications can lead to hallucinated (invented) values, including in structured inputs. Explain how this could happen and why a tool might accept an invented value without returning an error.  
      
-3. The "when should the agent use it" question requires specifying "conditions where the tool is NOT appropriate." Why is negative specification (what NOT to do) as important as positive specification (what to do)? Provide an example of a tool for which negative specification would be critical.  
+3. Positive specification explains when to use a tool. Negative specification explains when to avoid it. Why does a tool description need both? Give an example of a tool for which negative specification would be critical.
      
-4. The lesson contrasts a production-grade heterogeneous tool set with a single-tool deployment. Identify the six tool types mentioned in the lesson and for each, state one specific argument-specification challenge that distinguishes it from a simple text-input tool.  
+4. The lesson describes a heterogeneous tool set with six types of tools. Name all six. For each one, give a specific example of how specifying its arguments differs from describing a simple text input.
      
 5. The lesson states that "tool use introduces a new class of failure modes distinct from LLM reasoning failures." Identify two failure modes that are specific to tool use and could not occur in a pure CoT system.
 
@@ -216,7 +216,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 ### Synthesis Activity — Tool Description Design Practice
 
-Using the five-question framework from the lesson, write a complete tool description for a hypothetical **database query tool** that allows an agent to retrieve records from a customer database. Your description must answer all five questions with enough precision that a developer could implement the tool correctly from your specification alone.
+Write a complete description for a **database query tool** that retrieves customer records. Answer all five questions from the lesson. Give enough detail for a developer to implement the tool from your description alone.
 
 <!--
 ---
@@ -258,23 +258,23 @@ A reasoning trace is a primary diagnostic record in agent systems. When an agent
 
 ### Chapter 3 Lesson — The Five Classes of Reasoning Trace Failure
 
-This guide groups trace failures into five classes. The lesson figure lists premature termination and infinite loops separately; the guide groups both under loop failure. Using the lesson content and your understanding of the ReAct loop from Chapter 1, complete the analysis for each failure class:
+Use the five classes below for the questions in this guide. The [lesson figure and its text version](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2:-Foundational-Concepts#patterns-of-reasoning-trace-failure) show premature termination and infinite loops separately. Here they both fall under *loop failure*. Use the lesson and the ReAct loop from Chapter 1 to examine each class.
 
 **Failure Class 1: Faulty Reasoning (Incorrect Thought Step)**
 
 1. In this failure class, the Thought step contains an incorrect premise or logical inference. What distinguishes a reasoning error from a tool call error? Could you observe this failure from the action and observation alone, or must you examine the Thought?  
      
-2. What is the typical fix for a faulty reasoning failure — is it a change to the prompt, the tool descriptions, the model, or something else?
+2. For a faulty reasoning step, what change would you test first? Consider the prompt, tool descriptions, model or another part of the system.
 
 **Failure Class 2: Incorrect Tool Selection**
 
-3. The agent selects a tool that is not appropriate for the current subtask. What aspect of the tool description design (from Chapter 2\) is most directly responsible for preventing this failure class?  
+3. The agent selects an unsuitable tool for the current subtask. Which part of the tool description from Chapter 2 could help it choose more reliably?
      
 4. Can incorrect tool selection be detected by examining the Observation alone? Why or why not?
 
 **Failure Class 3: Malformed Tool Call (Incorrect or Hallucinated Arguments)**
 
-5. The agent selects the correct tool but calls it with invalid, hallucinated, or incorrectly formatted arguments. The Chapter 2 lesson identified this as a consequence of what specific specification gap?  
+5. The agent selects the correct tool but supplies invalid, hallucinated or incorrectly formatted arguments. Which gap in the tool description from Chapter 2 could explain this?
      
 6. How would you distinguish a malformed tool call from an incorrect tool selection in a trace? What specific trace element reveals each?
 
@@ -282,7 +282,7 @@ This guide groups trace failures into five classes. The lesson figure lists prem
 
 7. The tool returns a correct observation, but the agent misinterprets it in the next Thought step. Why is this failure class particularly difficult to detect? What would the trace look like at the point of misinterpretation?  
      
-8. Is observation misinterpretation a failure of the tool, the tool description, the model's reasoning, or the prompt? Defend your classification.
+8. A tool returns the right data, but the next Thought describes it incorrectly. Where is the visible failure? Explain what evidence would help you decide whether the tool, its description, the model’s reasoning or the prompt contributed.
 
 **Failure Class 5: Loop Failure (Premature Termination or Infinite Loop)**
 
@@ -294,19 +294,15 @@ This guide groups trace failures into five classes. The lesson figure lists prem
 
 ### Trace Analysis Practice
 
-The following is a simplified reasoning trace from a ReAct agent tasked with: *"Find the current CEO of OpenAI and report when they were appointed."*
+Read this simplified ReAct trace as an example set in November 2023. The request at the time was: *"Find the current CEO of OpenAI and report when they were appointed."*
 
 Thought 1: I need to find the current CEO of OpenAI. I will use the web search tool.
 
 Action 1: web\_search("OpenAI CEO")
 
-Observation 1: "Sam Altman is the CEO of OpenAI. He was reinstated as CEO in November 2023
+Observation 1: "Sam Altman is the CEO of OpenAI. He was reinstated as CEO in November 2023 after a brief period of removal by the board."
 
-            after a brief period of removal by the board."
-
-Thought 2: The search result says Sam Altman. I now know the answer. I will report that
-
-           Sam Altman has been CEO of OpenAI since the company's founding in 2015\.
+Thought 2: The search result says Sam Altman. I now know the answer. I will report that Sam Altman has been CEO of OpenAI since the company's founding in 2015\.
 
 Final Answer: Sam Altman has been CEO of OpenAI since the company was founded in 2015\.
 
@@ -314,21 +310,23 @@ Final Answer: Sam Altman has been CEO of OpenAI since the company was founded in
 
 1. Identify the failure class present in this trace. Cite the specific trace element (Thought, Action, or Observation) where the failure occurs.  
 2. Is the Observation 1 correct? Is the Final Answer correct? What is the relationship between these two facts?  
-3. Which of the five failure classes does this trace exemplify? What change to the agent design could prevent this specific failure?  
-4. Rewrite Thought 2 as it should have appeared — a corrected reasoning step that would produce an accurate Final Answer.
+3. For the failure class you identified in question 1, what change to the agent design could prevent this specific failure?
+4. Rewrite Thought 2 so the reasoning supports an accurate Final Answer.
 
 ---
 
 ### Diagnostic Framework — Reading a Trace Systematically
 
-When diagnosing a trace, apply this four-step procedure:
+In a classic text-form ReAct trace, you might see `Thought:` → `Action:` → `Action Input:` → `Observation:`. The cycle can repeat before `Final Answer:`. Modern tool-calling traces may record the tool name, arguments and result as structured messages. A written Thought shows the explanation the model produced.
+
+Use the following four steps to diagnose a trace.
 
 1. **Start with the Final Answer.** Is it correct? If not, identify specifically what is wrong.  
 2. **Work backwards from the Final Answer.** Examine the Thought immediately preceding the Final Answer. Does it logically support the answer? If not, the failure is in the final reasoning step.  
 3. **Trace each Thought → Action → Observation cycle in reverse order.** For each cycle, ask: (a) Is the Thought logically valid given the prior Observation? (b) Does the Action correctly implement the Thought? (c) Does the Observation reflect what the Action should have returned?  
 4. **Classify the failure and propose a fix to test.** Map the failure to one of the five failure classes. Specify a change to the prompt, tool description, model or system design that could prevent the failure from recurring.
 
-**Practice:** Apply this four-step procedure to the trace above. Document your reasoning at each step.
+**Practice:** Apply this four-step procedure to the trace above. Document your reasoning at each step. For a historical reference when checking the Observation, see [OpenAI’s November 2023 announcement](https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/).
 
 <!--
 ---
@@ -354,7 +352,7 @@ When diagnosing a trace, apply this four-step procedure:
 
 ### Purpose of This Guide
 
-Chapter 4 reframes prompt engineering from a craft applied to chatbot interactions into a design discipline applied to agent behavioral control. The lesson introduces four independently configurable dimensions through which agent behavior is specified: system instructions, tool descriptions, few-shot CoT scaffolds, and output format constraints. This guide develops the analytical competency to work with each dimension intentionally, not intuitively.
+A chatbot prompt can help improve a single reply. With an agent, you also design how it acts across several steps. This chapter introduces four ways to guide that behavior: system instructions, tool descriptions, few-shot CoT scaffolds and output format constraints. You will practice choosing which one to change and testing how the others interact with it.
 
 ---
 
@@ -368,7 +366,7 @@ Chapter 4 reframes prompt engineering from a craft applied to chatbot interactio
 
 ### Chapter 4 Lesson — Four Dimensions of Agent Behavioral Control
 
-The lesson introduces the **Agent Prompt Architecture** comprising four independently configurable dimensions.
+The lesson calls these four parts the **Agent Prompt Architecture**. You can configure each part separately, and their effects can overlap.
 
 ---
 
@@ -404,7 +402,7 @@ System instructions define what the agent knows about its role, its operational 
      
 7. A few-shot CoT scaffold for a research agent might include an example trace where the agent searches, retrieves, evaluates relevance, and then synthesizes. What is the behavioral risk if the scaffold example is drawn from a task that is slightly different from the agent's actual tasks? How specific should scaffold examples be?  
      
-8. Few-shot scaffolds increase prompt token count. In a long-running ReAct loop with many reasoning steps, how does the inclusion of few-shot CoT scaffolds affect total context token consumption? What design decision mitigates this?
+8. Few-shot scaffolds add examples to the prompt. In a long ReAct run, how do examples included with each model call affect total input token use? What design choice could limit that cost?
 
 ---
 
@@ -422,7 +420,7 @@ System instructions define what the agent knows about its role, its operational 
 
 ### The Behavioral Control Architecture Principle
 
-The lesson's key architectural argument is: *define behavioral boundaries clearly at design time, test them systematically before deployment, and instrument the agent to detect and log behavioral violations in production.*
+Set the agent’s behavioral boundaries during design. Test them before deployment. In production, monitor the agent and log any violations so the team can investigate them.
 
 **Synthesis Questions:**
 
@@ -430,7 +428,7 @@ The lesson's key architectural argument is: *define behavioral boundaries clearl
      
 2. A team builds an agent that sometimes executes financial transactions without explicit user confirmation. They propose adding "always ask for user confirmation before executing transactions" to the system prompt. Evaluate this proposal against the architectural principle: is this a patch or an architectural fix? What would an architectural approach look like?  
      
-3. The four dimensions are described as "independently configurable." Design a testing strategy for verifying that each dimension is functioning as intended — independently of the others. What would a test for system instruction compliance look like? For tool description compliance? For output format compliance?
+3. Design a way to test each of the four dimensions in turn while keeping the others fixed. What would a test look like for system instructions, for tool descriptions and for output format constraints?
 
 <!--
 ---
@@ -577,48 +575,48 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-**Question 1\.** Chain-of-thought prompting improves LLM performance on complex tasks by:
+**Question 1\.** How can few-shot chain-of-thought prompting help a model solve a complex task?
 
-- A. Fine-tuning the model on domain-specific datasets before inference  
-- B. Providing intermediate reasoning steps as part of the few-shot prompt, guiding the model to produce its own step-by-step reasoning  
-- C. Increasing the number of tokens in the model's context window through architectural modification  
-- D. Replacing parametric knowledge with retrieved external documents at inference time
+- A. By fine-tuning the model on domain-specific datasets before inference
+- B. By replacing parametric knowledge with retrieved external documents at inference time
+- C. By changing the model’s architecture to increase the number of tokens its context window holds
+- D. By showing intermediate steps in examples so the model can generate its own reasoning steps
 
 ---
 
 **Question 2\.** Wei et al. (2022) describe chain-of-thought reasoning as an "emergent" capability. What does this mean in practice for a team selecting a model for a CoT-based agent?
 
-- A. CoT improves performance on all models proportionally — larger models benefit slightly more than smaller ones  
-- B. CoT degrades performance on small models and should only be used with models above approximately 100 billion parameters  
-- C. The reported CoT gains emerged mainly at larger model scales; a team should compare CoT with standard prompting on its intended task  
-- D. CoT is only emergent in transformer architectures; recurrent neural networks do not exhibit this property
+- A. Expect gains across model sizes because CoT’s benefits grow in proportion to the size of the model
+- B. Expect CoT to hurt smaller models and use roughly 100 billion parameters as the minimum size
+- C. Compare CoT with standard prompting on the intended task because gains appeared mainly in larger models
+- D. Choose by architecture because CoT emerges in transformers but does not emerge in recurrent networks
 
 ---
 
 **Question 3\.** In the ReAct framework, what is the function of the **Observation** phase?
 
-- A. The model generates a hypothesis about what tool to call in the next step  
-- B. The output of a tool call is returned to the model as new context, enabling the model to update its reasoning based on real-world information  
-- C. The model produces its final answer and terminates the reasoning loop  
+- A. The tool returns new information the model can use in its next Thought
+- B. The model generates a hypothesis about what tool to call in the next step
+- C. The model produces its final answer and terminates the reasoning loop
 - D. The system prompt is updated with the results of the previous reasoning step
 
 ---
 
-**Question 4\.** A developer needs to build an agent to solve a complex multi-step planning problem. Early wrong decisions are very costly to recover from, and the agent must explore multiple solution paths before committing. Which reasoning paradigm is most appropriate?
+**Question 4\.** A developer is building an agent for a multi-step planning task. A wrong decision early on could mean redoing substantial work. The agent must explore several paths before committing. Which reasoning paradigm best fits?
 
-- A. Chain-of-Thought — its step-by-step reasoning is sufficient for this task because it can connect the planning decisions without calling external tools  
-- B. ReAct — its Thought/Action/Observation cycle supports efficient multi-step planning, so responding to tool results is enough to explore alternatives before committing  
-- C. Tree of Thoughts — supports branching exploration of multiple paths with backtracking, suited for problems with large state spaces and costly early commitment  
-- D. LATS — its combination of tree search and tool use avoids the extra model calls needed to compare alternative paths, keeping planning costs low
+- A. Chain-of-Thought — its step-by-step reasoning is sufficient for this task because it can connect the planning decisions without calling external tools
+- B. ReAct — its Thought/Action/Observation cycle supports efficient multi-step planning, so responding to tool results is enough to explore alternatives before committing
+- C. LATS — its combination of tree search and tool use avoids the extra model calls needed to compare alternative paths, keeping planning costs low
+- D. Tree of Thoughts — supports branching exploration of multiple paths with backtracking, suited for problems with large state spaces and costly early commitment
 
 ---
 
-**Question 5\.** LATS (Zhou et al., 2023\) is described as integrating three elements from prior paradigms. Which combination correctly identifies those three elements?
+**Question 5\.** Which three elements does LATS combine (Zhou et al., 2023)?
 
-- A. CoT reasoning \+ retrieval augmentation \+ fine-tuning  
-- B. Deliberate tree search (ToT) \+ grounded tool use (ReAct) \+ reinforcement learning-inspired self-reflection  
-- C. Sparse retrieval \+ dense retrieval \+ neural re-ranking  
-- D. System prompt engineering \+ tool description design \+ output format constraints
+- A. Chain-of-thought reasoning, retrieval augmentation and fine-tuning
+- B. Deliberate tree search, grounded tool use and reinforcement learning-inspired self-reflection
+- C. Sparse document retrieval, dense document retrieval and neural re-ranking
+- D. System prompt engineering, tool description design and output format constraints
 
 ---
 
@@ -628,47 +626,47 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-**Question 1\.** In `create_agent`, what is the primary mechanism by which the agent selects which tool to call during a reasoning step?
+**Question 1\.** During a reasoning step in a `create_agent` run, how does the agent choose a tool?
 
-- A. The agent queries a lookup table mapping user intents to tool names  
-- B. Tool descriptions embedded in each `BaseTool` object are used at inference time to match the current reasoning step to the most appropriate tool  
-- C. The `system_prompt` parameter enumerates all available tools and the order in which they should be called  
-- D. The `response_format` parameter specifies which tool to use for each type of query
-
----
-
-**Question 2\.** A developer builds a tool that accepts a database query as a plain text string. The tool description does not specify the expected SQL dialect, maximum query length, or return format. According to the Chapter 2 lesson, what is the most likely failure mode?
-
-- A. The agent will refuse to call the tool because the description is incomplete  
-- B. The agent will select the wrong tool because the description is ambiguous  
-- C. The agent may hallucinate argument values or generate invalid SQL, such as queries with incorrect syntax or unsupported clauses  
-- D. The `create_agent` factory will throw an error at initialization because required fields are missing
+- A. The agent looks up the user’s intent in a table that maps intents to tool names
+- B. The `response_format` parameter specifies which tool to use for each type of query
+- C. The `system_prompt` parameter enumerates all available tools and the order in which they should be called
+- D. The model uses each `BaseTool` description and the current context to choose a tool
 
 ---
 
-**Question 3\.** The `middleware` parameter in `create_agent` is described as enabling "observability, tracing, and logging." Which statement best characterizes how middleware achieves this?
+**Question 2\.** A tool accepts database queries as plain text. Its description omits the SQL dialect, maximum query length and return format. Which failure is most likely when the agent prepares the query?
 
-- A. Middleware modifies the agent's reasoning logic to insert logging instructions at each step  
-- B. Middleware runs logging functions around model and tool calls, enabling production monitoring without requiring new instructions for the model  
-- C. Middleware replaces the system prompt with a logging-aware version at the start of each session  
+- A. The agent hallucinates an argument value or uses SQL syntax the database cannot run
+- B. The agent chooses a different tool because it cannot tell what the database tool does
+- C. The agent declines to call the database tool because parts of its description are missing
+- D. The `create_agent` factory rejects the tool at setup because its description leaves out required fields
+
+---
+
+**Question 3\.** A developer wants to trace an agent run in production. How can `middleware` in `create_agent` provide that observability?
+
+- A. Middleware modifies the agent's reasoning logic to insert logging instructions at each step
+- B. Middleware replaces the system prompt with a logging-aware version at the start of each session
+- C. Middleware hooks record model and tool calls as the agent runs, using the existing instructions
 - D. Middleware buffers all tool calls and executes them in batch at the end of the reasoning loop
 
 ---
 
-**Question 4\.** A production agent's tool set includes a web search tool, a Python REPL, and an email tool. A user asks: "Search for the current price of AAPL stock and email it to my manager." Which statement best describes the professional standard for specifying the email tool in this context?
+**Question 4\.** An agent has web search, a Python REPL and an email tool. A user asks, "Search for the current price of AAPL stock and email it to my manager." How should the developer describe the email tool?
 
-- A. The email tool description needs only to specify the recipient format; the agent will infer the subject line and body content  
-- B. The email tool description should specify required arguments, output format and when not to send, including when retrieved data is unverified or the user has not confirmed the content  
-- C. The email tool description is unnecessary because the agent's reasoning capability is sufficient to determine how to use any communication tool  
-- D. The system prompt alone is sufficient to constrain email sending behavior; individual tool descriptions should focus only on technical specifications
+- A. Document the recipient format and let the agent infer the subject and body from the user’s request before sending
+- B. Specify required arguments, output format and when to withhold email, including unverified prices or content the user hasn’t confirmed
+- C. Rely on the agent to infer how to send email from the task, without supplying a separate email tool description
+- D. Put the sending rules in the system prompt and use the tool description only for technical details about the call
 
 ---
 
-**Question 5\.** `create_agent` replaces the legacy `AgentExecutor` class with a LangGraph-backed execution graph. Which statement best describes the architectural advantage of this change?
+**Question 5\.** `create_agent` uses a LangGraph execution graph in place of the legacy `AgentExecutor`. What advantage does this give the developer?
 
-- A. Support for more than three tools in the agent's tool registry  
-- B. The ability to use OpenAI models as the agent backbone  
-- C. Inherent compatibility with checkpointing, streaming, and multi-agent orchestration through LangGraph's stateful execution graph  
+- A. Support for checkpointing, streaming and multi-agent orchestration in a stateful workflow
+- B. Using an OpenAI model as the backbone for an agent that calls tools
+- C. Support for more than three tools in the agent's tool registry
 - D. The ability to run the agent without a system prompt
 
 ---
@@ -679,21 +677,21 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-**Question 1\.** A reasoning trace shows that an agent called a web search tool to perform arithmetic, retrieved a web page about mathematical methods, and produced an incorrect numerical answer. Which failure class best describes this trace?
+**Question 1\.** An agent has access to web search and a calculator. It uses web search for an arithmetic task, gets a page about mathematical methods and gives the wrong number. Which failure class best describes this trace?
 
-- A. Faulty reasoning — the Thought step contained a logical error in the arithmetic  
-- B. Incorrect tool selection — the agent used a web search tool for a task requiring a calculator or code execution tool  
-- C. Observation misinterpretation — the agent correctly selected the tool but misread the retrieved result  
+- A. Incorrect tool selection — the agent used web search where it needed a calculation tool
+- B. Faulty reasoning — the Thought step contained a logical error in the arithmetic
+- C. Observation misinterpretation — the agent correctly selected the tool but misread the retrieved result
 - D. Malformed tool call — the agent submitted an incorrectly formatted arithmetic query to the search tool
 
 ---
 
 **Question 2\.** In a reasoning trace, Observation 3 returns a valid JSON object with a "price" field containing the correct value. Thought 4 states: "The tool returned an error — no price data is available." Which failure class most specifically describes the mistake in Thought 4?
 
-- A. Malformed tool call — the tool call in Act 3 was incorrectly specified  
-- B. Faulty reasoning — Thought 4 contains an incorrect premise about the state of the world  
-- C. Observation misinterpretation — the agent correctly retrieved data but generated an incorrect interpretation in the subsequent Thought step  
-- D. Incorrect tool selection — the tool was not appropriate for retrieving price data
+- A. Malformed tool call — the tool call in Act 3 was incorrectly specified
+- B. Faulty reasoning — Thought 4 contains an incorrect premise about the state of the world
+- C. Incorrect tool selection — the tool was not appropriate for retrieving price data
+- D. Observation misinterpretation — Thought 4 misreads the price data that the tool returned
 
 ---
 
@@ -706,27 +704,27 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 Which failure class does Thought 6 represent?
 
-- A. Incorrect tool selection — the email tool was not appropriate for this task  
-- B. Malformed tool call — the arguments to the email tool were incorrectly specified  
-- C. Observation misinterpretation — the agent received a clear error status but interpreted it as a success  
+- A. Incorrect tool selection — the email tool was not appropriate for this task
+- B. Observation misinterpretation — the agent read the authorization error as confirmation of delivery
+- C. Malformed tool call — the arguments to the email tool were incorrectly specified
 - D. Faulty reasoning — the agent's logic for composing the email was incorrect
 
 ---
 
 **Question 4\.** A developer reviews a trace in which the agent calls the same web search tool four times in a row, with small changes to the query. Each call produces similar observations, and the agent ultimately submits an incomplete answer. Which failure class is most likely, and what is a targeted change to test?
 
-- A. Faulty reasoning — the model should be replaced with a larger one capable of better reasoning  
-- B. Observation misinterpretation — the agent misread results from all four calls; clarify how it should interpret them  
-- C. Loop failure — improve self-assessment in the Thought steps and review the max-iteration limit  
-- D. Incorrect tool selection — the agent should have used a different tool from the first step
+- A. Faulty reasoning — the model should be replaced with a larger one capable of better reasoning
+- B. Observation misinterpretation — the agent misread results from all four calls; clarify how it should interpret them
+- C. Loop failure — improve self-assessment in the Thought steps and review the max-iteration limit
+- D. Incorrect tool selection — switch to a different tool for the first search
 
 ---
 
 **Question 5\.** What is the main professional value of reasoning trace analysis as taught in Chapter 3?
 
-- A. Traces allow developers to measure agent token consumption and optimize inference costs  
-- B. Traces help locate and classify failures in the pipeline, investigate causes and choose a targeted change to test  
-- C. Traces provide a complete audit log for regulatory compliance with the EU AI Act's Article 13 interpretability requirements  
+- A. Traces help locate and classify failures in the pipeline, investigate causes and choose a targeted change to test
+- B. Traces allow developers to measure agent token consumption and optimize inference costs
+- C. Traces provide a complete audit log for regulatory compliance with the EU AI Act's Article 13 interpretability requirements
 - D. Traces allow end users to verify that the agent did not access unauthorized data sources during task execution
 
 ---
@@ -739,45 +737,45 @@ Which failure class does Thought 6 represent?
 
 **Question 1\.** According to Chapter 4, what is the primary distinction between prompt engineering for chatbots and prompt engineering for agents?
 
-- A. Agent prompt engineering requires knowledge of Python, while chatbot prompt engineering is accessible to non-programmers  
-- B. Agent prompt engineering specifies behavior across four independently configurable dimensions; chatbot prompting focuses mainly on improving response quality through better phrasing  
-- C. Agent prompt engineering replaces tool descriptions with system instructions, consolidating behavioral control into a single location  
-- D. Chatbot prompting and agent prompt engineering are equivalent; the lesson uses different terminology for the same underlying practice
+- A. Agent prompt engineering requires knowledge of Python, while chatbot prompt engineering is accessible to non-programmers
+- B. Chatbot and agent prompt engineering guide behavior in the same way, even though the lesson uses different terms for the two practices
+- C. Agent prompt engineering replaces tool descriptions with system instructions, consolidating behavioral control into a single location
+- D. Agent prompts guide behavior across four configurable dimensions. Chatbot prompts often focus on the wording and quality of a reply
 
 ---
 
 **Question 2\.** A developer discovers that their financial analysis agent occasionally recommends specific investment products, which violates the intended scope of the agent. The developer responds by adding "do not recommend specific investment products" to the system prompt. According to the lesson's architectural principle, what is a risk of relying on this change alone?
 
-- A. System prompt modifications require redeployment of the entire agent, making them too costly for behavioral fixes  
-- B. Adding an isolated constraint is a patch that may conflict with existing instructions or leave the cause unresolved  
-- C. The system prompt cannot override the agent's LLM backbone's tendencies; only fine-tuning can prevent investment recommendations  
+- A. The added constraint may conflict with earlier instructions or leave the underlying problem unresolved
+- B. System prompt modifications require redeployment of the entire agent, making them too costly for behavioral fixes
+- C. The system prompt cannot override the agent's LLM backbone's tendencies; only fine-tuning can prevent investment recommendations
 - D. This instruction belongs in the output format constraint dimension, not the system instructions dimension
 
 ---
 
 **Question 3\.** Which of the four behavioral control dimensions does Chapter 4 associate with reasoning patterns, such as retrieving evidence before forming a conclusion?
 
-- A. System instructions — specify the reasoning pattern as an explicit behavioral rule  
-- B. Output format constraints — require the output to include an "evidence" field before a "conclusion" field  
-- C. Few-shot chain-of-thought scaffolds — demonstrate the retrieve-then-reason pattern in example traces  
+- A. System instructions — specify the reasoning pattern as an explicit behavioral rule
+- B. Output format constraints — require the output to include an "evidence" field before a "conclusion" field
+- C. Few-shot chain-of-thought scaffolds — demonstrate the retrieve-then-reason pattern in example traces
 - D. Tool descriptions — specify that the retrieval tool must be called before the synthesis tool
 
 ---
 
-**Question 4\.** A developer notices that when the `response_format` parameter is set to a Pydantic model in `create_agent`, the agent consistently returns correctly structured output. However, when the same format is specified only in the system prompt as "always respond in JSON with the following fields," output format compliance is inconsistent. What best explains this difference?
+**Question 4\.** A developer sets `response_format` to a Pydantic model in `create_agent`. The responses consistently follow the requested JSON structure. When the developer specifies the same fields only in the system prompt, the structure varies. What best explains the difference?
 
-- A. Pydantic models are only compatible with certain LLM backends; the inconsistency reflects a model compatibility issue  
-- B. `response_format` adds schema validation; system prompt instructions request the format but do not provide the same check  
-- C. The system prompt instruction is processed after the tool calls, while `response_format` is applied before tool calls, creating a timing difference  
-- D. Pydantic models compress the JSON schema, reducing token count and improving LLM compliance with the format
+- A. Pydantic models are only compatible with certain LLM backends; the inconsistency reflects a model compatibility issue
+- B. Pydantic models compress the JSON schema, reducing token count and improving LLM compliance with the format
+- C. The system prompt instruction is processed after the tool calls, while `response_format` is applied before tool calls, creating a timing difference
+- D. `response_format` adds schema validation; system prompt instructions request the format but do not provide the same check
 
 ---
 
-**Question 5\.** The Module 2 hands-on project requires documenting "three specific behavioral constraints and the prompting mechanism used to enforce each." A student writes: "Constraint 1 — The agent will only use verified data sources. Mechanism — System prompt." Which follow-up question should the student answer to demonstrate understanding of the architectural principle?
+**Question 5\.** In the Module 2 hands-on project, students document three behavioral constraints, the mechanism behind each one and how they tested it. A student writes, “The agent will use only verified data sources. The system prompt states this rule.” Which follow-up question best checks the student’s understanding of the architectural principle?
 
-- A. How many tokens does the system prompt instruction add to the context window?  
-- B. What is the `system_prompt` parameter's data type in `create_agent`?  
-- C. How was this constraint tested systematically before deployment, and what logging mechanism detects violations in production?  
+- A. How many extra tokens does this instruction add each time the system prompt is sent to the model?
+- B. How did you test this constraint before deployment, and what logs would reveal violations in production?
+- C. What is the `system_prompt` parameter's data type in `create_agent`?
 - D. Can this constraint be implemented in the `response_format` parameter instead?
 
 ---
@@ -788,39 +786,39 @@ Which failure class does Thought 6 represent?
 
 ---
 
-**Question 1\.** The Chapter 5 six-dimension trade-off framework characterizes architectural selection as a "multi-objective optimization problem." What does this mean for a practitioner choosing between ReAct and ToT?
+**Question 1\.** Chapter 5 describes choosing an architecture as a “multi-objective optimization problem.” How would a team apply that idea when choosing between ReAct and ToT?
 
-- A. The practitioner should always select the architecture that maximizes accuracy, since accuracy is the primary objective in professional AI deployment  
-- B. The practitioner must weigh all six dimensions; higher accuracy may come with greater cost or lower interpretability  
-- C. Multi-objective optimization requires running both architectures in parallel and selecting the one with the better aggregate score  
-- D. The six dimensions are weighted equally, so the architecture that scores highest on average across all six is always the correct choice
+- A. Give accuracy priority over the other criteria and select the architecture with the best accuracy score
+- B. Run both architectures in parallel and select the one with the higher combined score
+- C. Weigh all six criteria for this deployment, including what higher accuracy could cost in time or interpretability
+- D. Give each criterion equal weight and select the architecture with the highest average score
 
 ---
 
-**Question 2\.** Article 13 of the EU AI Act requires high-risk AI systems to operate transparently enough for deployers to interpret their outputs and use them appropriately. Suppose a legal document review agent is subject to these requirements. Which architectural choice most directly supports this transparency goal?
+**Question 2\.** Article 13 of the EU AI Act requires enough transparency for deployers of a high-risk system to interpret its outputs and use them appropriately. A legal document review agent falls under this requirement. Which design feature would most directly help its reviewers?
 
-- A. LATS, because its branching search produces the most accurate results in legal document analysis  
-- B. ReAct, because its sequential Thought/Action/Observation trace can be easier to follow than LATS's branching trace  
-- C. CoT, because it produces no tool calls and therefore has no external data sources that would require disclosure  
-- D. Tree of Thoughts, because its evaluation of multiple reasoning paths ensures higher accuracy for legal reasoning tasks
+- A. Tree of Thoughts, because assessing several paths guarantees more accurate legal reasoning
+- B. ReAct, because reviewers can follow its tool calls and results along one path
+- C. CoT, because reasoning without tool calls removes the need to disclose external data sources
+- D. LATS, because a branching search can improve the accuracy of a legal document review
 
 ---
 
 **Question 3\.** When reviewing a LATS agent in a high-risk deployment, what can make its trace harder to audit than a ReAct trace?
 
-- A. LATS traces are encrypted by default for security, preventing auditors from reading the reasoning steps  
-- B. LATS explores multiple paths with actions and observations; review may include alternatives, their evaluations and why the final path was selected  
-- C. LATS traces are stored in a proprietary format that regulatory agencies cannot currently parse  
-- D. LATS requires more LLM calls, producing a longer trace than ReAct that takes more time to review but is not substantively harder to audit
+- A. The reviewer must decrypt each branch because LATS encrypts its traces by default
+- B. The reviewer needs a special reader because LATS stores branches in a proprietary format
+- C. The reviewer has more calls to read, but can audit the final path the same way as a ReAct trace
+- D. The reviewer may need to compare alternative paths, their evaluations and the reason for choosing one
 
 ---
 
 **Question 4\.** Before choosing a reasoning architecture, a team examines the intended deployment and identifies possible harms using the course's six-dimension framework. Which NIST AI Risk Management Framework (AI RMF 1.0) function most directly supports this work?
 
-- A. Govern — establishes the organizational policies under which AI risk decisions are made  
-- B. Map — identifies and classifies AI risks in the deployment context to inform architecture selection  
-- C. Measure — evaluates AI risks using methods and metrics to assess whether a proposed architecture meets risk thresholds  
-- D. Manage — implements risk mitigation controls, of which architecture selection is one example
+- A. Govern — establishes the organizational policies under which AI risk decisions are made
+- B. Manage — implements risk mitigation controls, of which architecture selection is one example
+- C. Map — identifies and classifies AI risks in the deployment context to inform architecture selection
+- D. Measure — evaluates AI risks using methods and metrics to assess whether a proposed architecture meets risk thresholds
 
 ---
 
@@ -833,10 +831,10 @@ Which failure class does Thought 6 represent?
 
 Using the six-dimension framework, which of these four architectures is the best starting point to evaluate?
 
-- A. LATS — maximizes accuracy and handles complex product relationships better than simpler paradigms  
-- B. Tree of Thoughts — explores multiple recommendation paths to select the best option  
-- C. ReAct — supports live inventory retrieval through tools and avoids the branching search of ToT and LATS  
-- D. Chain-of-Thought — produces the most interpretable traces, which would be useful if the team later needs to explain its recommendations
+- A. LATS — search several recommendation paths to improve how well suggestions fit the customer
+- B. ReAct — look up live inventory and use the result without searching multiple branches
+- C. Tree of Thoughts — evaluate several candidate recommendations before choosing which one to show
+- D. Chain-of-Thought — keep a single reasoning path that the team can explain to a customer
 
 ---
 

@@ -29,7 +29,7 @@ This page complements the Module 2 lessons with reference notes and runnable cod
 | **Chain-of-Thought (CoT)** | A single linear sequence of intermediate reasoning steps, using the model's learned (parametric) knowledge and information supplied in the prompt. CoT prompting itself does not call external tools. | Low: one generation per answer. | Arithmetic, symbolic and logical problems that benefit from step-by-step deduction and do not require retrieving new information during the task. |
 | **ReAct (Reason + Act)** | A linear loop that interleaves reasoning (Thought) with tool use (Action) and the tool's result (Observation), repeated until the model can answer. | Moderate: one model call per loop iteration. | Multi-hop questions and workflows that need live or external information and adapt as results arrive. |
 | **Tree of Thoughts (ToT)** | Generates several candidate reasoning steps at each stage, evaluates them (with a heuristic or the model itself), and searches the resulting tree with breadth-first or depth-first search, including backtracking. | High: many generations and evaluations per problem. | Problems with a large solution space, where intermediate steps can be evaluated and early mistakes are costly. |
-| **Language Agent Tree Search (LATS)** | Combines deliberate tree search, as in ToT, with ReAct's tool use and adds self-reflection. Each node represents the task input and the reasoning, actions and observations along a path so far. The search uses both model evaluations and feedback from the environment to guide exploration. | High: many model and tool calls per task, plus state management for the tree. | Tasks that need both deliberate planning over many alternatives and live information during the search, when cost and latency permit. |
+| **Language Agent Tree Search (LATS)** | Uses Monte Carlo Tree Search (MCTS) to explore alternative reasoning and action paths. After an unsuccessful attempt, the model can reflect on what to try next. Each node represents the task input and the reasoning, actions and observations along a path so far. The search uses both model evaluations and feedback from the environment to guide exploration. | High: many model and tool calls per task, plus state management for the tree. | Tasks such as coding or web navigation where exploring alternatives and checking feedback can justify the extra cost and time. |
 
 Cost labels are a rough guide for the basic approaches shown, not a fixed ranking. Actual cost depends on the model, tokens processed and generated, search settings and tools used.
 
@@ -45,7 +45,7 @@ ReAct (Yao et al., 2023) runs a repeated cycle of three phases:
 * **Action.** The model selects a tool and specifies its arguments.
 * **Observation.** The tool runs and returns a result, which is added to the agent's context.
 
-After each Observation, the model decides whether it has enough information. If it does, the loop ends and the agent produces its **final answer**. If not, the cycle repeats with a new Thought. In practice, a framework also enforces a maximum number of steps, so an agent that never reaches an answer is stopped rather than looping indefinitely.
+After each Observation, the model decides whether it has enough information. If it does, the loop ends and the agent produces its **final answer**. If not, the cycle repeats with a new Thought. A configured step limit can also end the run. If the agent hits that limit, check whether it actually finished the task.
 
 > [!TIP]
 > **One loop, three sets of names.** The ReAct paper uses Thought / Action / Observation. Some lessons shorten these to Thought / Act / Observe. In `create_agent`, an assistant message can include a written reasoning step (Thought) and a *tool call* (Action). A *tool message* contains the tool's result (Observation). A tool call may appear without a written Thought. Section 7 shows how to read these messages.
@@ -56,10 +56,10 @@ After each Observation, the model decides whether it has enough information. If 
 
 The main difference is how each paradigm explores solutions.
 
-* **ReAct** follows one path. The agent thinks, acts, observes the result and continues. It is fast and practical, and it is the default for tool-using agents in production.
-* **Tree of Thoughts** explores several paths. It branches into alternative reasoning steps, scores each branch and pursues the most promising ones, backtracking when a branch fails.
+* **ReAct** follows one path. The agent thinks, acts, observes the result and continues. This pattern is useful in production when the next action depends on what a tool returns.
+* **Tree of Thoughts** explores several paths. It branches into alternative reasoning steps, scores each branch and pursues the most promising ones, backtracking when a branch fails. The branches can be explored one at a time.
 
-**The trade-off.** Basic ReAct avoids the extra work of searching multiple branches. It can revise its plan after tool results, but an early wrong assumption may still carry through to the final answer. ToT evaluates alternative reasoning paths and can backtrack, but it may require dozens of model calls for a single problem.
+**The trade-off.** Basic ReAct avoids the extra work of searching multiple branches. It can revise its plan after tool results, but an early wrong assumption may still carry through to the final answer. ToT evaluates alternative reasoning paths and can backtrack, but a single problem may take dozens of model calls. The number depends on how many branches the search explores and how far it follows them.
 
 LATS combines branching search with tool use and self-reflection. It uses both model evaluations and feedback from the environment to guide the search. These steps add work. Actual cost and response time depend on the task, model, number of steps, search settings and tools used.
 

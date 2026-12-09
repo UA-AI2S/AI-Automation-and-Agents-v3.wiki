@@ -20,10 +20,7 @@ and where is the human effort most replaceable? Module 1 is intentionally tool-l
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
 coherent. This module builds that model.
 
-We begin by defining what an AI agent is and distinguishing it from a chatbot, a script,
-or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
-system you will build in this course, from a simple Openwork file-organization task to a multi-agent LangGraph
-workflow. We then survey the full automation landscape, from no-code tools like n8n or Openwork to orchestration frameworks like LangChain and CrewAI. This gives you the whole map before we begin exploring individual territories.
+We begin by distinguishing an AI agent from a chatbot, a script, and a search engine. We follow the agent loop (perceive → plan → act → observe) in two examples: an OpenWork file-organization task and a multi-agent LangGraph workflow. We then survey the automation landscape, from no-code tools like n8n and OpenWork to orchestration frameworks like LangChain and CrewAI. This gives you a map of the tools before we explore them individually.
 
 The module's anchor activity is the Workflow Audit: a structured analysis of two repetitive tasks from your own
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,
@@ -60,7 +57,7 @@ dimensions.
 
 ## d. Module 1 Checklist (~2 min)
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module1_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module1_Units_Plan.png" width=700 alt="Table listing Module 1&#x27;s six units with activity type, estimated time, learning objectives, and graded status — from readings and a concept quiz through the graded Workflow Audit project and a completion-graded peer discussion, totaling 8 hours.">
 
 ## e. Grade Weight Summary (~1 min)
 + Workflow Audit Project : PRIMARY MODULE GRADE — see rubric

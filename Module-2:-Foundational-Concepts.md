@@ -1,4 +1,24 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Architects-Guide-to-Agents.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Architects-Guide-to-Agents.png" width=900 alt="Four reasoning approaches, tool descriptions, diagnostic traces and production trade-offs."></p>
+
+The poster shows four approaches to the same design choice. Its dollar signs suggest how much work each approach can take. The best fit depends on the task.
+
+<details>
+<summary>Read the illustrated guide as text</summary>
+
+A curved arrow connects a single reasoning path to a search with several branches. Read it from left to right:
+
+- **Chain-of-Thought (CoT).** Two thought bubbles lead to a light bulb. The model works through one line of reasoning using what it learned during training and what the prompt supplies.
+- **ReAct.** Follow the loop: Thought -> Act -> Observe -> Thought. A tool returns a result. The model can use it to change its next action. Modern production agents use this pattern.
+- **Tree of Thoughts (ToT).** Thought bubbles branch toward a target. A red X marks a path the search drops (pruning). A curved arrow returns to an earlier step to try another path (backtracking). That helps when a wrong early choice would take substantial work to undo.
+- **Language Agent Tree Search (LATS).** Database, web and API icons feed information into a branching search. The system uses model evaluations and available tool results to choose paths. After an unsuccessful attempt, the model can reflect on what to try next.
+
+The **handshake** represents a tool description. It tells the model what the tool does, when to request it, what inputs it accepts and what results or errors to expect. Good descriptions reduce tool-call mistakes. The executor still needs to check the inputs.
+
+The **magnifying glass** represents a trace. A final answer may hide a wrong tool choice or a misread result. Inspect the recorded steps, calls and results to locate the problem. Generated reasoning text alone cannot establish how the model reached an answer.
+
+The **scales** weigh operating cost and response time against accuracy and transparency. One reasoning path usually takes less work than repeated calls or a branching search. Measure the trade-offs on your task and meet any transparency requirements that apply.
+
+</details>
 
 # 2. Foundational Concepts
 
@@ -24,13 +44,37 @@ The four reasoning paradigms address different needs. Chain-of-Thought produces 
 
 Wei et al. (2022) studied Chain-of-Thought prompting: showing models examples with intermediate reasoning steps before the answer. They found substantial gains on complex tasks involving arithmetic, commonsense reasoning and symbolic manipulation. In their arithmetic experiments, the largest gains generally appeared in larger models. Some smaller models also improved on particular tasks. The authors described this pattern as an emergent capability. Their results do not establish one size threshold for every model or task. Test whether the approach improves the answers you need.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chain-of-Thought.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chain-of-Thought.png" width=800 alt="Chain-of-Thought prompting, worked examples, strengths and limits."></p>
+
+<details>
+<summary>Read the Chain-of-Thought figure as text</summary>
+
+| Feature | What it means in practice |
+|---|---|
+| Core mechanism | Generate intermediate reasoning steps along one path before giving an answer. The model can use its learned knowledge and information supplied in the prompt. |
+| Prompting approach | **Few-shot:** show a few worked examples with the steps and the answer. **Zero-shot:** ask for the steps without giving a worked example. |
+| Strength | Intermediate steps can improve results on multi-step arithmetic, commonsense and symbolic reasoning tasks. Following one chain often takes less work than searching several paths. |
+| Limitation | Basic CoT has no built-in search-tree backtracking. An early error can carry forward into later steps. |
+| When to use it | Consider it for a problem with a checkable answer, such as a calculation. Check the answer even if the steps sound convincing. |
+
+</details>
 
 **Paradigm 2: ReAct - Synergizing Reasoning and Acting (Yao et al., 2022)**
 
 CoT prompting asks the model to work through intermediate steps using its learned knowledge and the information supplied in the prompt. By itself, it does not run tools. ReAct (Yao et al., 2022) adds a loop: the model reasons about what to do (Thought), requests an action (Action), and receives the result from the tool or environment (Observation). That result informs the next step.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ReAct-Phase.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/ReAct-Phase.png" width=800 alt="Thought, Act and Observe in a classic ReAct trace."></p>
+
+<details>
+<summary>Read the three phases as text</summary>
+
+| Phase | What happens |
+|---|---|
+| Thought | The model describes what it knows, what it still needs and what to try next. No tool runs during this step. |
+| Act | The model requests a tool and supplies its arguments. For example, a search needs a query and a calculator needs an expression. |
+| Observe | The tool or environment returns a result. It becomes input for the next Thought, so the agent can act again or give a final answer. |
+
+</details>
 
 
 ReAct-style reasoning and tool-use loops are used in modern production agents, including those built with LangChain. Reading and diagnosing a ReAct trace is a core skill in Module 2. You will learn to identify faulty reasoning (Thought), an incorrect action (Act), or a misinterpreted result (Observe).
@@ -41,7 +85,7 @@ A ReAct agent can change its next action after receiving feedback, but the basic
 
 >[!NOTE]
 > **When Tree of Thoughts is Justified**<br>
-> Exploring and evaluating several branches usually requires more model work than following one path. Inference cost means the cost of running the model; latency means the time taken to respond.
+> Exploring and evaluating several branches usually requires more model work than following one path. Inference cost is the cost of running the model. Latency is the time it takes to respond. The number of candidate next steps from a partial solution is the *branching factor*. Exploring more candidates or searching more deeply usually takes more model work.
 >
 > Consider ToT when: (1) there are several plausible solution paths; (2) you can assess partial solutions before the task is complete; (3) backtracking is valuable because committing early to a wrong path could require substantial work to be discarded or repeated; and (4) the extra model calls and response time fit the task’s budget.
 >
@@ -56,7 +100,26 @@ LATS can be useful for difficult tasks that benefit from exploring alternative r
 
 Use the seven attributes in this figure to compare architectures for a particular task:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-Paradigm-Comparison-Attrbutes.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-Paradigm-Comparison-Attrbutes.png" width=800 alt="Seven attributes for comparing CoT, ReAct, ToT and LATS."></p>
+
+Read the ratings as rough guides. For example, a tool result can help a ReAct agent check a claim, but the agent can still misread the result.
+
+<details>
+<summary>Read the seven-attribute comparison as a table</summary>
+
+| Attribute | Chain-of-Thought | ReAct | Tree of Thoughts | LATS |
+|---|---|---|---|---|
+| Reasoning structure | One chain of intermediate steps | One sequence of reasoning, actions and results | A tree of candidate reasoning paths | A tree of candidate reasoning and action paths |
+| Tool use | None in basic CoT. The prompt can supply facts. | Requests tools and receives observations | Basic ToT evaluates candidates without external tools | Uses available tool results to help evaluate paths |
+| Backtracking | No search tree. An early error can carry forward. | Can change the next action after feedback. The basic loop has no search tree. | Can return to an earlier node | Can revisit a node and explore a different action |
+| Computational cost | Usually low for one path | Often moderate. Each additional call adds work. | Often high. Wider or deeper searches evaluate more candidates. | Often high. Multiple branches may require both model and tool calls. |
+| Best problem type | Checkable, multi-step reasoning with enough information in the prompt | Tasks that need outside information and a next step based on the result | Problems with several plausible paths and a way to assess partial solutions | Complex planning that benefits from outside information during the search |
+| Hallucination risk | No built-in external check on factual claims | Observations can ground an answer, but the agent may misread them | An internal evaluation can favor a path with a false claim | Tool feedback can help, but bad results or model judgments can mislead the search |
+| Interpretability | One chain to read | Calls and results can be checked in order | A reviewer may need to compare several branches | A reviewer may need both the branch history and the tool evidence |
+
+A readable trace helps a reviewer inspect the recorded steps. It cannot guarantee a faithful explanation of the model’s internal reasoning. Review effort also depends on the task and how the trace is presented.
+
+</details>
 
 
 ### ii. Learning Resources
@@ -68,16 +131,14 @@ Use the seven attributes in this figure to compare architectures for a particula
 **Reading 1 — Chain of Thought Prompting [~ 10 min]**
 * Wei, J. et al. (2022). [Chain-of-thought prompting elicits reasoning in large language
 models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. 
-  * Read: Abstract + Section 2 (Chain-of-Thought Prompting) and Figure 1. You may skim Section 4 (Experimental Setup) but are not required to read it in full.
-  * Extract: What is a reasoning trace in the CoT sense? What does CoT add to
-standard few-shot prompting? What task class shows the largest CoT benefit, and
-why?
+  * Read the abstract, Section 2, Figure 1 and the arithmetic results in Section 3.2. Section 3.1 (experimental setup) is optional. For the guide’s comparison, skim Sections 4 and 5 and use the results in Figures 4, 7 and 8.
+  * Extract: What is a reasoning trace in the CoT sense? What does CoT add to standard few-shot prompting? In Section 3.2, how do the reported benefits differ between more complex, multi-step problems and simpler problems? Use one comparison from the paper and explain how intermediate steps could help with that task.
 
 **Reading 2 — ReAct: Reason + Act [~ 12 min]**
 * Yao, S. et al. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629).
 ICLR 2023. 
    * Read: Sections 1 and 2 (Introduction + ReAct: Synergizing Reasoning and Acting). 
-   * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
+   * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? How does the question-answering example in Figure 1 finish? Section 3.1 describes its actions in more detail.
 
 
 [Chapter 1 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-1-reading-guide-reasoning-paradigms)
@@ -105,9 +166,28 @@ The practical lab uses `create_agent`. This lesson focuses on five `create_agent
 * **`middleware`** — an optional list of `AgentMiddleware` objects that monitor or control how the agent runs. They can record model and tool calls for observability, tracing, and logging in production. They can also change behavior, for example by updating prompts, retrying failed calls, or limiting tool use.
 * **`response_format`** — an optional schema or structured-output strategy for the final response. A schema defines expected fields and data types, such as a text summary and a numeric cost. The schema may use a Pydantic model, another supported Python type, or a JSON Schema dictionary wrapped in a strategy such as `ToolStrategy`. LangChain can use the provider’s structured-output support or tool calling to produce a result stored in `structured_response`. A valid structure does not guarantee correct content.
 
-The agent runs a loop: call the model -> run any requested tools -> return the results to the model -> repeat or finish. The written Thought and Action labels in classic ReAct examples need not appear in this trace. LangGraph manages state, loop control and tool dispatch. It also supports streaming, checkpointing and multi-agent orchestration when those features are configured.
+The agent follows this loop:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/create_agent_Architecture.png" width=800>
+Call the model -> run any requested tools -> return their results to the model -> repeat or finish.
+
+In a typical tool-calling run, the loop finishes when the model returns a final response without requesting another tool. The written Thought and Action labels in classic ReAct examples need not appear in this trace.
+
+LangGraph manages the agent’s state, the loop and tool dispatch. With the appropriate setup, it supports checkpointing (saving state so a run can resume), streaming (showing output as it arrives) and multi-agent orchestration (coordinating agents).
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/create_agent_Architecture.png" width=800 alt="Five parts of a tool-calling agent built with create_agent."></p>
+
+<details>
+<summary>Read the architecture figure as text</summary>
+
+| Part shown | What it does |
+|---|---|
+| Model (labeled “Agent (the LLM)” in the figure) | Chooses whether to answer or request a tool. The full agent also includes the software that carries out the request. |
+| Tool descriptions | Give each tool’s purpose and accepted arguments. Clear descriptions help the model choose. Reliability also depends on the model, the context and input checks. |
+| Tool executor | Dispatches the request to the named tool. Its result returns to the conversation as a tool message. Check required arguments before performing the action. |
+| Message state | Keeps the messages available at the next step, including earlier calls and results. The model also receives its configured system instructions. |
+| Middleware and conditional routing | Routing determines whether to run tools, call the model again or finish. Middleware can monitor a step or enforce a limit on calls. |
+
+</details>
 
 **Tool Description Design - The Specification Discipline**
 
@@ -116,7 +196,7 @@ description answers five questions precisely:
 * **What does this tool do?** State the tool's function in one sentence using active verbs and
 concrete output types. Example: 'Searches the web and returns the top-5 result snippets for a
 given query string.'
-* **When should the agent use it?** Specify when the tool is appropriate and explicitly state when it is not. This helps reduce incorrect tool selection.
+* **When should the agent use it?** State when the tool is useful and when the agent should avoid it. For example, web search can find a published formula, while a calculator can evaluate it. Setting that boundary can help the agent choose the right tool.
 * **What arguments does it require?** List every argument with its type, format, and any constraints. Unclear specifications can lead to hallucinated (invented) values or formatting errors, including in structured inputs such as JSON objects. For example, a date argument might require `YYYY-MM-DD`, not “next Tuesday.”
 * **What does the output look like?** Describe the output format so the agent can parse it
 correctly. If the tool returns JSON, describe the schema. If it returns plain text, describe its
@@ -165,13 +245,28 @@ A reasoning trace records an agent’s activity during a task: the model output 
 
 In production, traces help practitioners locate failures, investigate possible causes and decide what change to test. For example, a trace can show that the agent called the wrong tool or misread its result.
 
+To investigate after a run ends, keep a record that connects its model outputs, tool calls, arguments, results and errors. Console output can disappear when a session ends. Limit access to the records and protect sensitive values.
+
 #### Patterns of reasoning trace failure
 
-Use the figure to locate a possible failure. More than one cause can produce the same symptom. Check the messages before choosing a fix.
+Use the figure to locate a possible failure. Several failures can occur in one trace, and different causes can produce the same symptom. Check the messages before choosing a fix.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Reasoning-Trace-Failures.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Reasoning-Trace-Failures.png" width="800" alt="Five reasoning trace failures, with symptoms and possible fixes. A text version follows."></p>
 
-The figure and Reading Guide 3 group failures differently. The guide combines premature termination and an infinite loop under *loop failure*. For tool failures, check both the tool name and its arguments. An invented tool name and an invented argument value point to different fixes. Both the figure and the guide ask you to check the reasoning and how the agent interpreted the tool result.
+<details>
+<summary>Read the five failure patterns as text</summary>
+
+| Failure class | What you might see in the trace | A change to test |
+|---|---|---|
+| Hallucinated tool call | The agent invents a tool name or supplies an invalid argument to a real tool. The executor returns an error or an unexpected result. | Clarify the tool’s name, purpose and accepted arguments. If two tools are easy to confuse, give an example of when to avoid each one. |
+| Premature termination | After a successful call, the agent treats partial information as a complete answer. | State what a complete answer must contain and when the agent should stop. |
+| Observation misinterpretation | The tool returns a valid result, but the agent reads the wrong field, misreads a number or treats an error message as data. | Document the returned fields. For a complex result, show the agent how to read it. |
+| Infinite loop | Calls repeat with the same or similar inputs. The results leave the same question unresolved. | Add a stopping rule for repeated calls and tell the agent what to do if the tool cannot resolve the question. |
+| Logical gap in the reasoning chain | A false premise, an invalid inference or a result attributed to the wrong call affects the next tool choice or its arguments. | Give a worked example of sound reasoning for this task. For a complex task, compare a more capable model or a search strategy such as ToT or LATS. |
+
+</details>
+
+The figure and Reading Guide 3 group failures differently. The guide combines premature termination and an infinite loop under *loop failure*. For tool failures, check both the tool name and its arguments. An invented tool name and an invented argument value point to different fixes. For example, if an agent says a lookup confirmed a price, check whether the returned record actually contained a price. A missing price leaves the claim unsupported. The trace alone cannot tell you where that number came from.
 
 ### ii. Learning Materials
 
@@ -189,19 +284,36 @@ The figure and Reading Guide 3 group failures differently. The guide combines pr
 
 ### i. Chapter 4 Lesson (~9 min)
 
-For agents, prompt engineering is not the craft of writing better chatbot prompts. It is a design
-discipline for specifying agent behavior across four dimensions: what the agent knows about its
-role and constraints (system instructions), what tools the agent can use and how (tool
-descriptions), what patterns of reasoning the agent should follow (few-shot CoT scaffolds), and
-what format the agent's outputs must conform to (output format constraints). You can configure each dimension separately. They interact when the agent runs. For example, the system instructions and the tool description can both influence whether the model requests a search.
+Prompt engineering for agents extends beyond phrasing a chatbot request. An agent can take several actions, so the developer needs to specify how it should behave at each step. Chapter 4 uses four dimensions:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Agent-Prompt-Architecture.png" width=800>
+- **System instructions** define the agent’s role and constraints.
+- **Tool descriptions** tell the model when to request a tool and what arguments to send.
+- **Few-shot CoT scaffolds** use worked examples to show the reasoning pattern to follow. A ReAct example can include a tool action and its Observation before the next Thought.
+- **Output format constraints** specify the structure of the answer.
+
+You can configure each dimension separately. They interact when the agent runs. For example, the system instructions and the tool description can both influence whether the model requests a search.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Agent-Prompt-Architecture.png" width=800 alt="Four ways to shape an agent’s behavior, from its instructions to its output format."></p>
+
+The figure combines examples from different agent designs. In the lab, you pass tools to `create_agent` separately from the system instructions.
+
+<details>
+<summary>Read the four prompt dimensions as text</summary>
+
+| Dimension | What the developer can specify |
+|---|---|
+| System instructions | State the agent’s role, tasks outside its scope, what it should always do and what it must never do. Enforce action limits with tool permissions and checks. |
+| Tool descriptions | Explain when to choose each tool, the inputs it accepts and what it returns. Placement depends on the implementation. If two tools overlap, test whether changing their order affects the choice. |
+| Few-shot examples | Show a worked task, including when to use a tool, read its result and finish. Brown et al. (2020) found that examples helped GPT-3 on many tasks. The gain varied with the task. |
+| Output format | Specify the fields a reader or program needs, such as a JSON field named `result`. In the lab’s `create_agent` setup, tool requests are structured. The agent does not need a text parser to recognize a printed `Action:` label. |
+
+</details>
 
 >[!NOTE]
 > **BEHAVIORAL CONTROL IS NOT A PATCH - IT IS AN ARCHITECTURE** <br>
 > A common error in agent development is to treat behavioral problems as prompting problems:
 > when the agent does something unintended, the instinct is to add a sentence to the system
-> prompt. This approach accumulates fragile constraints that interact unpredictably. Treat behavioral control as part of the agent's architecture. Define behavioral boundaries clearly at design time and test them systematically before deployment. Add monitoring to detect and log behavioral violations in production. In the Add Your Own Tool project, test when the agent should use your new tool, avoid it, or choose between it and an existing tool.
+> prompt. An added instruction can conflict with an earlier one or disrupt behavior that was working. Test both the problem you meant to fix and the behavior you want to keep. Treat behavioral control as part of the agent's architecture. Define behavioral boundaries clearly at design time and test them systematically before deployment. Add monitoring to detect and log behavioral violations in production. In the Add Your Own Tool project, test when the agent should use your new tool, avoid it, or choose between it and an existing tool.
 > Compare how changing the tool description affects tool selection.
 
 
@@ -233,14 +345,28 @@ The diagram offers another perspective on putting an architecture into productio
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" alt="Production trade-offs: latency, cost per inference, reliability and error rate, scalability, interpretability and explainability, and organizational integration." width=800></p>
 
-Article 13 of the EU AI Act requires sufficient transparency for deployers of high-risk AI systems to interpret their outputs and use them appropriately. A branching LATS trace may take more work to explain than a single ReAct path. The architecture alone does not determine compliance.
+<details>
+<summary>Read the production comparison as text</summary>
+
+| Production consideration | What to check in your deployment |
+|---|---|
+| Latency | How long can the user wait? Extra tool calls or branches can add time. Compare a real-time request with a batch job. |
+| Cost per inference | Estimate cost per request at your expected volume. Count model calls, tool calls and the branches you actually explore. |
+| Reliability and error rate | What kinds of mistakes matter here? Try the same cases with a single path and with branching or backtracking. Compare the errors and the added cost. |
+| Scalability | How many requests must the system handle at once? Check what each run stores and for how long. A ReAct agent can also keep conversation state, as the checkpointer example shows. |
+| Interpretability and explainability | What evidence will a reviewer need? A ReAct trace shows a sequence of actions. A tree search can also record alternative paths. |
+| Organizational integration | Who can access the data and tools? Who will maintain the system and monitor it when something goes wrong? |
+
+</details>
+
+Article 13 of the EU AI Act requires sufficient transparency for deployers of high-risk AI systems to interpret their outputs and use them appropriately. A branching LATS trace may take more work to explain than a single ReAct path. Article 13 sets that transparency requirement without prescribing CoT, ReAct or another reasoning architecture.
 
 ### ii. Learning Resources
 
 **Reading 4 - EU AI Act, Article 13**
 *European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Read Chapter III, Section 2, Article 13 (Transparency and provision of information to deployers). Focus on what deployers need to know to interpret the system’s outputs and use them appropriately.
 **Reading 5 - NIST AI RMF**
-* National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle — maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
+* National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
 
 [Chapter 5 reading guide](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum#chapter-5-reading-guide-architectural-trade-off-assessment-for-production-deployment)
 

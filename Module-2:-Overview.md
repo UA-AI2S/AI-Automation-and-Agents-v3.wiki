@@ -3,11 +3,23 @@
 
 <!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/BuildingAIAutomationPipelines.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/LLM_Agent_Reasoning_Paradigms_Comparison.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/LLM_Agent_Reasoning_Paradigms_Comparison.png" width=900 alt="Comparison of a single reasoning chain, a tool-use loop and two branching searches."></p>
+
+The four columns show different ways to solve a task. The cost symbols illustrate the extra work that calls and branches can add. Chapter 1 explains when each approach helps.
+
+<details>
+<summary>Read the four approaches as text</summary>
+
+- **Chain-of-Thought.** The model generates intermediate steps along one path. It can draw on training and facts in the prompt. The gains from prompting depend on the model and the task.
+- **ReAct.** The model requests a tool, receives an observation and uses it to choose the next step. A search can retrieve newer information if the tool has access to it.
+- **Tree of Thoughts.** The system generates possible next steps, evaluates them and can return to an earlier branch to try another path.
+- **Language Agent Tree Search.** The system explores alternative reasoning and action paths. Tool results, model evaluations and reflections on earlier attempts guide the search.
+
+</details>
 
 ***
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module2_Intro.png" width=600"></a>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module2_Intro.png" width=600 alt="Open the Module 2 presentation slides on reasoning and tools"></a></p>
 
 ***
 ## a. Introduction (~2 min)

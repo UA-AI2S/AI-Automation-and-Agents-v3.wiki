@@ -1,6 +1,6 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/The_New_Frontier.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/The_New_Frontier.png" width=900 alt="Infographic titled &#x27;The New Frontier: AI Agents &amp; Automation&#x27; covering the rise of agentic orchestration (multi-agent systems and agentic engineering) and localization and infrastructure trends such as local inference and modular tooling, with a tool-comparison table across orchestration, local inference, and workflow AI categories.">
 
 ## Foundational Concepts for Module (~7 min)
 
@@ -17,7 +17,7 @@ The five chapters cover what agents do, how automation tools differ, what AI lit
 #### i. Chapter 1 Lesson (~14 min)
 People often confuse AI agents with chatbots, search engines, and rule-based scripts. That confusion can lead to unrealistic expectations and poor decisions about how to automate a task. This chapter explains the differences so you can choose suitable tools and decide where human oversight is needed.
 
-**THE FOUR-STAGE AGENT LOOP**
+#### The four-stage agent loop
 
 Wooldridge and Jennings (1995) — the foundational theoretical paper on intelligent agents —
 define an agent as a computer system capable of autonomous action in an environment in
@@ -25,7 +25,7 @@ order to meet its design objectives. The critical word is 'autonomous': an agent
 continuous human direction. The LangChain Conceptual Guide operationalizes this definition in
 contemporary practice through a four-stage agent loop:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_Stage_Agent_Loop.png" width=800 alt="Table walking through the four stages of the agent loop (Perceive, Plan, Act, and Observe), describing what the agent does at each stage, the underlying technical mechanism, and a professional consultant analogy.">
 
 - **Perceive:** Reads the current environment state.
 - **Plan:** Decides what action to take next.
@@ -43,7 +43,7 @@ contemporary practice through a four-stage agent loop:
 - **Observe:** Read the result and use it to choose the next step.
 
 
-**FOUR PROPERTIES THAT DEFINE A TRUE AGENT (Wooldridge & Jennings, 1995)**
+#### Four properties in Wooldridge and Jennings’ account of agency (1995)
 
 * **Autonomy:** The agent operates without continuous human direction. It makes decisions based
 on its own internal state and goals, not external prompts at each step.
@@ -55,10 +55,7 @@ taking initiative to achieve design objectives.
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Critical_Distinctions.png" width=800>
 
 >[!NOTE]
-> **WHY THIS MATTERS** <br>
-> Every design decision in the course, from tool selection to memory architecture to responsible deployment, depends on whether you are working with a true agent or one of its lookalikes. Misclassifying a system as an 'agent' when it is a script leads to unrealistic
-> expectations, inappropriate risk assessments, and flawed evaluation frameworks. Precision
-> here is not pedantry; it is professional practice.
+> **Why this matters.** In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.
 
 #### ii. Learning Resources
 
@@ -115,8 +112,6 @@ Long and Magerko (2020) complement this with seventeen specific AI literacy comp
 organized into five families. Together, these frameworks articulate what it means to be literate in AI —
 not merely to use AI tools, but to understand, evaluate, and create with them.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
-
 **Four aspects of AI literacy**
 
 Adapted from Ng et al. (2021). The examples and activity connections are from this course.
@@ -144,6 +139,15 @@ Module 1: Workflow Audit and Paradigm Selection Reflection. Agent building conti
 Consider who could benefit or be harmed by an AI system. Check fairness, privacy, and who is accountable for decisions. Apply these checks when learning about, using, evaluating, and creating AI.
 
 Module 1: ethics questions in Reading Guide 3 and consequence-severity assessment in the Workflow Audit.
+
+<details>
+<summary>See how the original course diagram grouped the activities</summary>
+
+The diagram shows evaluation and creation in separate boxes. Ng et al. group them together and include ethics as the fourth aspect. For the current lab tools, follow the [Module 1 Activities instructions](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1:-Activities).
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four_PIllars_AI_Literacy.png" width="800" alt="Original course diagram connecting knowing AI to the reading, using AI to the labs, evaluating AI to the workflow audit and creating with AI to later modules."></p>
+
+</details>
 
 Long and Magerko (2020) describe AI literacy as more than knowing how to operate AI tools. It includes recognizing when a system uses AI and considering the ethical and social effects of its decisions. This course also asks you to explain AI concepts accurately to non-specialists. For example, you should be able to explain a tool’s limitations to a colleague before they rely on it. That is why the course develops technical implementation alongside communication and evidence-based reasoning.
 
@@ -213,11 +217,11 @@ These terms will be used throughout the course:
 
 #### ii. Learning Resources
 
-* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59 (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)
-* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)
+* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59
+* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 
-[**👁️‍🗨️  Reading Guide Chapter 4 - Workflow thinking**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency) - Wooldridge & Jennings (1995): Intelligent Agents
+[**👁️‍🗨️  Reading Guide Chapter 4 - Workflow thinking**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency) (Wing on computational thinking and the two agent readings listed in the guide).
 
 
 #### iii. [👁️‍🗨️ Chapter 4 Quiz](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum#chapter-4-quiz--workflow-thinking-as-a-professional-competency)

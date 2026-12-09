@@ -12,12 +12,7 @@ and where is the human effort most replaceable? Module 1 is intentionally tool-l
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
 coherent. This module builds that model.
 
-We begin by defining what an AI agent is — precisely, not loosely — and distinguishing it from a chatbot, a script,
-or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
-system you will build in this course, from a simple OpenWork file-organization task to a multi-agent LangGraph
-workflow. We then survey the full automation landscape — from no-code tools like n8n to orchestration
-frameworks like LangChain and CrewAI — so that you can see the whole map before we begin exploring
-individual territories.
+We begin by distinguishing an AI agent from a chatbot, a script, and a search engine. We follow the agent loop (perceive → plan → act → observe) in two examples: an OpenWork file-organization task and a multi-agent LangGraph workflow. We then survey the automation landscape, from no-code tools like n8n to orchestration frameworks like LangChain and CrewAI. This gives you a map of the tools before we explore them individually.
 
 The module's anchor activity is the Workflow Audit: a structured analysis of two repetitive tasks from your own
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,

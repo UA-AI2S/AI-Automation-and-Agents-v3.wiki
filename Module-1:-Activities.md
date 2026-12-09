@@ -191,6 +191,8 @@ analysis introduced in the Automation Landscape Overview reading.
 
 **Automation potential = rule-based specification score ÷ (consequence severity score + 1).** A lower score indicates a poorer candidate. Even a workflow with clear rules can score low if an error would have serious consequences.
 
+For example, two workflows each score 4 for rule-based specification. If the first scores 1 for consequence severity, its automation potential is 4 ÷ (1 + 1) = 2. If the second scores 3 for consequence severity, its automation potential is 4 ÷ (3 + 1) = 1. The second ranks lower because an error would have more serious consequences.
+
 <details>
 <summary>View the automation assessment matrix as an image</summary>
 
@@ -198,17 +200,16 @@ analysis introduced in the Automation Landscape Overview reading.
 
 </details>
 
-For each workflow, write a minimum 100-word justification explaining your rule-based and
-consequence severity scores. The justification must use at minimum four of the following course-
-specific terms: rule-based, high-stakes, reversibility, trigger, blast radius, automation potential,
-conditional branch, orchestration. Vague justifications - 'This workflow has medium automation
-potential because some steps require judgment' - do not meet the standard. Specific justifications -
-'Step 3 (cross-referencing the duplicate payment spreadsheet) is fully rule-based because the duplicate
-detection criterion is binary: invoice number appears more than once in column A, yes or no. The
-consequence severity is 4 because an undetected duplicate payment is a financial error with external
-vendor impact that requires manual reversal and notification - reversibility exists but is costly.' - meet the standard.
+For each workflow, write a justification of at least 100 words. Your justification must:
 
-After completing scores for both workflows: Identify the lower-scoring workflow and write one sentence explaining why it is a poor automation candidate - what specific property of the workflow produces the low score?
+- Explain both your rule-based score and your consequence severity score.
+- Use at least four of these course terms: rule-based, high-stakes, reversibility, trigger, blast radius, automation potential, conditional branch, orchestration.
+
+**Too vague:** “This workflow has medium automation potential because some steps require judgment.” The reader cannot tell which step needs judgment or how you chose the score.
+
+**Excerpt from a specific justification:** “Step 3 checks the duplicate payment spreadsheet. This step is fully rule-based. It uses a yes-or-no test: does the invoice number appear more than once in column A? I gave consequence severity a 4 because a missed duplicate affects an external vendor. Reversibility comes at a cost. Someone must reverse the payment manually and notify the vendor.”
+
+After scoring both workflows, identify the one with the lower automation-potential score. In one sentence, explain how its need for human judgment, the consequences of an error, or both contributed to that score.
 
 ### Step 4 - Paradigm Selection Reflection [~20 minutes]
 
@@ -229,7 +230,7 @@ Write a 200-word reflection on the workflow with the highest automation potentia
 |---|---:|---|---|---|
 | Completeness | 25% | All 10 fields are specific (five per workflow). All conditional branches are identified. | All 10 fields are present, with one or two missing conditional branches or incomplete time estimates. | One or two fields are missing or too vague across the two workflows (for example, “uses email”). |
 | Accuracy and specificity of workflow mapping | 25% | Both workflows come from actual practice. Each step specifies the tool or system, input and output formats, and whether judgment is required. | Steps name the tools, but two or three steps omit the input or output format. One workflow may be partly generic. | Steps name categories instead of specific tools. The workflows appear hypothetical or generic. |
-| Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and four course terms. The formula is applied correctly, and the choice of the lower-ranked candidate is persuasive. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. Lower-ranked candidate unidentified. |
+| Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and at least four course terms. The formula is applied correctly, and the choice of the lower-ranked candidate is persuasive. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. Lower-ranked candidate unidentified. |
 | Paradigm selection reflection (Step 4) | 20% | The 200-word reflection names at least two diagram criteria, links the paradigm to workflow properties, and justifies one specific tool. | The reflection is at least 150 words, cites one criterion, and names a tool without justifying it. | Under 100 words. No diagram criteria cited. Paradigm choice unsupported. |
 
 

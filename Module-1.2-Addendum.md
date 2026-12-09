@@ -230,13 +230,13 @@ Ng et al. (2021) conducted a systematic review of the AI literacy literature and
 
 **Estimated study time:** ~30 minutes (Automation Landscape Overview) + ~10 minutes (review of AI literacy frameworks as evaluative lens)
 
-**Chapter connection:** This reading establishes the structural vocabulary for the automation paradigm taxonomy that you will apply throughout the course — particularly in the Workflow Audit Project's paradigm selection step.
+**Chapter connection:** In the Workflow Audit Project, you will use these terms to explain why you chose a particular automation approach.
 
 ---
 
 ### Overview
 
-The Automation Landscape Overview maps three paradigms (no-code, low-code, and code-first) across six comparison dimensions: technical skill requirement, system flexibility, development speed, cost at scale, data governance risk, and maintenance burden. Understanding where each paradigm sits on these dimensions, and why, is the analytical foundation for justified paradigm selection. A key course argument is that paradigm selection is a professional judgment call driven by workflow properties, not a personal preference.
+The Automation Landscape Overview maps three paradigms (no-code, low-code, and code-first) across six comparison dimensions: technical skill requirement, system flexibility, development speed, cost at scale, data governance risk, and maintenance burden. Use those six dimensions to explain your choice. Which features of your workflow make one approach a better fit?
 
 Use the AI literacy frameworks (Long & Magerko; Ng et al.) to assess each option against your workflow, your team’s skills, and your organization’s requirements.
 
@@ -300,7 +300,7 @@ These labels describe how a workflow is built. No-code avoids writing code, but 
 
 **Estimated study time:** ~40 minutes (NIST AI RMF — selected sections) + ~30 minutes (Floridi et al.)
 
-**Chapter connection:** These two sources provide the formal governance vocabulary and ethical principles that frame every subsequent design decision in the course. The NIST AI RMF is a practice-oriented risk management tool. Floridi et al. provide an ethical foundation for understanding and evaluating those practices.
+**Chapter connection:** The NIST AI RMF gives you a way to manage risk. Floridi et al. give you ethical principles for judging those practices. You will use both when making design decisions later in the course.
 
 **NIST AI RMF 1.0:**
 - Read Section 3, *AI Risks and Trustworthiness*, in full.
@@ -510,11 +510,11 @@ D. The colleague is right if the agent uses a sufficiently large language model:
 
 ---
 
-**Question 1.** An organization needs to automate a workflow in which invoice PDFs received by email are parsed, key fields are extracted, a payment authorization status is checked against an internal database, and an approval or rejection notification is sent to the submitting vendor. Which statement best justifies selecting a **low-code** framework over a no-code platform for this workflow?
+**Question 1.** A team receives invoice PDFs by email. Its workflow extracts the key fields, checks payment authorization in an internal database and sends the vendor an approval or rejection. Which feature of this workflow would justify choosing a **low-code** framework over a no-code platform?
 
 A. Low-code is always more appropriate for financial workflows because financial data is too sensitive for no-code platforms.
 
-B. The workflow requires orchestrating multiple heterogeneous systems (email, PDF parsing, internal database, notification) and conditional routing logic that exceeds what most no-code visual builders support without custom scripting.
+B. Connecting the invoice data, database check and routing rule requires a custom script in the visual builder the team is evaluating.
 
 C. Low-code frameworks cost less per execution than no-code platforms, making them economically superior for any workflow that runs more than once per day.
 
@@ -522,13 +522,13 @@ D. No-code platforms cannot connect to internal databases, so any workflow requi
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Low-code frameworks are appropriate when a workflow requires orchestrating multiple heterogeneous systems and applying conditional logic that cannot be expressed within the constraint model of a visual no-code builder. The invoice workflow described involves: parsing unstructured PDF content (non-trivial data extraction), querying an internal database (requiring custom API integration or direct DB connection), and routing output conditionally. These requirements push beyond what most no-code tools handle reliably without workarounds. B correctly uses workflow properties, not categorical preferences, to justify the paradigm selection.
+> ✅ **B is correct.** The team needs to connect several different systems. If its visual builder cannot extract the fields, query the database and route the result using built-in steps, custom code can fill the gap. Email, PDFs and conditional routing alone do not establish a need for code. Check what the selected platform supports.
 >
-> ❌ **A is incorrect.** Financial sensitivity is a data governance concern, not a paradigm selection criterion in isolation. Data governance issues affect all three paradigms differently (no-code introduces vendor server transmission risk; self-hosted low-code eliminates it), but this concern does not categorically exclude no-code — self-hosted n8n, for example, may satisfy data governance requirements for financial workflows. The paradigm choice should be grounded in the specific data handling architecture, not a blanket rule.
+> ❌ **A is incorrect.** Financial data requires careful handling under any of the three paradigms. A self-hosted n8n workflow, for example, can use visual steps while keeping processing inside the organization. Check who receives the data, including any external services the workflow calls.
 >
 > ❌ **C is incorrect.** Cost at scale is a legitimate paradigm comparison dimension, but the breakeven point depends on execution volume, platform pricing, and maintenance costs. "More than once per day" is not a meaningful threshold. Cost is one factor in a multi-criteria paradigm selection decision, not a decision rule by itself.
 >
-> ❌ **D is incorrect.** Many no-code platforms do support database integrations through native connectors (e.g., n8n has PostgreSQL, MySQL, and MongoDB nodes). The limitation is not categorical exclusion from database connectivity but rather the complexity of the conditional logic and heterogeneity of the system landscape, which is captured by option B.
+> ❌ **D is incorrect.** Visual builders can connect to databases. For example, n8n provides database nodes. The reason to consider low-code here is the part of the workflow that the team’s available nodes and routing rules cannot handle.
 
 ---
 
@@ -906,13 +906,13 @@ D. Explicability is the principle most requested by end users of AI systems, so 
 
 ---
 
-**Question 3.** An AI agent is deployed to process loan applications and automatically rejects applications from applicants whose addresses fall in specific postal codes. The system was not deliberately designed to discriminate by geography, but the historical training data reflects discriminatory lending patterns. Which Floridi et al. principle is most directly violated, and what is the most appropriate design response?
+**Question 3.** A loan agent automatically rejects applicants from certain postal codes. Its designers did not intend to discriminate, but its training data reflects past discriminatory lending. Which principle from Floridi et al. is most directly at stake, and how should the team respond?
 
 A. Non-maleficence is violated. The appropriate response is to shut down the system immediately until the training data is replaced.
 
-B. Justice is violated because the system reinforces historical discrimination in who receives credit and who is rejected. The response should address ongoing harm, audit the training data and decisions, and use fairness metrics to check for unequal effects across groups. Human review should include affected applications, not only those near the approval cutoff.
+B. Justice. Address the unfair rejections, audit the data and decisions, compare outcomes across groups and have people review affected applications.
 
-C. Autonomy is violated, because applicants cannot appeal the automated decision or choose a human reviewer.
+C. Autonomy. Give applicants a way to appeal an automated decision and ask a loan officer to review it.
 
 D. Beneficence is violated, because the system is not producing net benefit to society. The appropriate response is to add a human loan officer to review all decisions.
 

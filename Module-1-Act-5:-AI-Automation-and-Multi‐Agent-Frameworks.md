@@ -2,16 +2,16 @@
 
 <h1>AI Automation and Multi-Agent Frameworks: A Strategic Comparison</h1>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Automation_Ecosystem.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Automation_Ecosystem.png" width=900 alt="Infographic titled &#x27;The AI Automation Ecosystem: Choosing Your Champion&#x27; comparing the &#x27;Big Three&#x27; automation platforms (Zapier, Make, and n8n) by maturity stage and cost, alongside professional agent frameworks CrewAI and LangChain, plus a note on using LangSmith for observability and debugging.">
 
 <hr>
 
 <h2>Executive Summary</h2>
-<p>The landscape of AI automation is currently defined by a spectrum of tools catering to different organizational maturity levels, ranging from user-friendly no-code platforms to highly technical developer frameworks.</p>
+<p>Teams can automate a workflow with a visual builder or write it in code. Compare what your team needs to connect, who will maintain it and where the data will go.</p>
 <ul><li><b><a href="https://zapier.com/">Zapier</a></b> serves as the primary entry point for rapid prototyping and proofs of concept (PoC), offering the largest integration library (8,000+) but facing significant cost challenges at scale.</li>
 <li><b><a href="https://www.make.com/en">Make</a></b> provides a middle ground with a powerful visual scenario builder and usage-based pricing measured in credits. Costs vary with the plan, workflow and any separate AI model charges.</li>
 <li><b><a href="https://n8n.io/">n8n</a></b> is the choice for technical teams requiring ultimate control, data privacy through self-hosting, and deep integration with AI frameworks like LangChain.</li>
-<li><b><a href="https://crewai.com/">CrewAI</a></b> and <b><a href="https://www.langchain.com/">LangChain</a></b> represent the next frontier: developer-centric frameworks designed for orchestrating autonomous agents. CrewAI distinguishes itself through high-performance Python-based execution (reportedly 5.76x faster than LangGraph in certain tasks), while LangChain offers a standardized interface for multi-model integration and durable execution.</li></ul><p>The strategic transition between these tools typically follows an "AI Maturity Model," moving from simple experimentation in Zapier to visual optimization in Make, and finally to bespoke, code-heavy deployments in n8n or CrewAI.</p><p>
+<li><b><a href="https://crewai.com/">CrewAI</a></b> and <b><a href="https://www.langchain.com/">LangChain</a></b> help developers coordinate agents in code. CrewAI organizes work across agents in Python. LangChain provides a common interface for different models and works with LangGraph to support durable execution.</li></ul><p>The “AI Maturity Model” below illustrates one possible progression. A team might prototype in Zapier, refine a visual workflow in Make, or build a custom deployment with n8n or CrewAI. Choose the tools that fit the work and the team.</p><p>
 
 <hr>
 
@@ -43,7 +43,7 @@
 
 <p>Beyond standard automation, frameworks like <b>CrewAI</b> and <b>LangChain</b> focus on the orchestration of autonomous, role-playing AI agents.</p>
 <h3>CrewAI: High-Performance Autonomy</h3>
-<p><a href="https://crewai.com/">CrewAI</a> is a lean, Python-based framework independent of LangChain. It is designed for production-ready multi-agent systems.</p><ul><li><b>Crews vs. Flows:</b><ul><li><b>Crews:</b> Teams of agents with role-based collaboration, focusing on autonomous decision-making and dynamic delegation.</li><li><b>Flows:</b> Event-driven state management that provides fine-grained control over execution paths, designed for enterprise architecture.</li></ul></li><li><b>Performance Advantage:</b> In specific QA and coding tasks, CrewAI has demonstrated execution speeds up to 5.76x faster than LangGraph, achieving higher evaluation scores with lower completion times.</li><li><b>AMP Suite:</b> Offers an enterprise-grade "Control Plane" for tracing, observability, and 24/7 support.</li></ul>
+<p><a href="https://crewai.com/">CrewAI</a> is a lean, Python-based framework independent of LangChain. It is designed for production-ready multi-agent systems.</p><ul><li><b>Crews vs. Flows:</b><ul><li><b>Crews:</b> Teams of agents with role-based collaboration, focusing on autonomous decision-making and dynamic delegation.</li><li><b>Flows:</b> Event-driven state management that provides fine-grained control over execution paths, designed for enterprise architecture.</li></ul></li><li><b>Performance example:</b> The CrewAI project reports a 5.76× speedup over LangGraph on one question-answering task. It separately reports higher evaluation scores and shorter completion times on a coding task. Compare the tools on a workflow like yours before drawing a broader conclusion. <a href="https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/README.md">CrewAI benchmark examples</a>.</li><li><b>AMP Suite:</b> Offers an enterprise-grade "Control Plane" for tracing, observability, and 24/7 support.</li></ul>
 <h3>LangChain and LangGraph</h3>
 <p><a href="https://www.langchain.com/">LangChain</a> remains a foundational open-source framework, primarily focused on standardizing model interfaces.</p><ul><li><b>Standardization:</b> Allows developers to swap LLM providers (OpenAI, Anthropic, Google) with minimal code changes.</li><li><b>LangGraph:</b> A low-level orchestration framework used when workflows require a mix of deterministic logic and autonomous agentic behavior.</li><li><b>Deep Agents:</b> A "batteries-included" implementation of LangChain agents featuring automatic conversation compression and subagent-spawning.</li></ul><p>
 
