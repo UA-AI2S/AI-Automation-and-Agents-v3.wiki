@@ -126,7 +126,7 @@ not merely to use AI tools, but to understand, evaluate, and create with them.
 
 **Four aspects of AI literacy**
 
-Adapted from Ng et al. (2021). The examples and activity connections are from this course.
+[Ng et al. (2021, Table 4)](https://doi.org/10.1016/j.caeai.2021.100041) identified these four aspects of AI literacy. The examples below show how each appears in this course.
 
 **Know and understand AI**
 
