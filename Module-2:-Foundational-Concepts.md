@@ -77,7 +77,9 @@ CoT prompting asks the model to work through intermediate steps using its learne
 </details>
 
 
-ReAct-style reasoning and tool-use loops are used in modern production agents, including those built with LangChain. Reading and diagnosing a ReAct trace is a core skill in Module 2. You will learn to identify faulty reasoning (Thought), an incorrect action (Act), or a misinterpreted result (Observe).
+> #### Why this matters
+>
+> ReAct-style reasoning and tool-use loops are used in modern production agents, including those built with LangChain. Reading and diagnosing a ReAct trace is a core skill in Module 2. You will learn to identify faulty reasoning (Thought), an incorrect action (Act), or a misinterpreted result (Observe).
 
 **Paradigm 3: Tree of Thoughts (Yao et al., 2023)**
 

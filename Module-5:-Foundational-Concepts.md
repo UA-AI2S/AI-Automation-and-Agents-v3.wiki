@@ -45,7 +45,9 @@ Serving real users introduces problems that don't exist in a notebook: handling 
 | **Secrets Management** (Vault, AWS Secrets Manager) | Controls which services can retrieve keys and passwords. | Teams can rotate credentials and audit access. The agent also needs a way to load the replacement key. |
 | **Autoscaling** | Adjusts the number of running instances as demand changes. | More instances can share incoming requests if capacity is available. Fewer instances may be enough when traffic falls. |
 
-Orchestration keeps instances healthy; autoscaling decides how many to run. You usually need both: autoscaling without health management can launch instances that no one restarts when they fail.
+> #### Why this matters
+>
+> Orchestration keeps instances healthy; autoscaling decides how many to run. You usually need both: autoscaling without health management can launch instances that no one restarts when they fail.
 
 These layers guide three practical decisions. Design your agent to run in a container, keeping the service stateless and supplying its settings through environment variables. Choose managed services that fit the deployment. When a run fails, use what you know about each layer to distinguish an infrastructure failure from a problem in the agent’s logic.
 

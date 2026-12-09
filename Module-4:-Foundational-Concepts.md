@@ -4,7 +4,11 @@
 
 **What Is a Multi-Agent System?**
 
-A **multi-agent system (MAS)** has two or more agents that interact. In this course they cooperate on a shared task. A Researcher might gather material for an Analyst, who drafts a response for a Critic to review. Giving each agent a focused role can improve quality or reliability. You’ll test when the result is worth the extra work.
+A **multi-agent system (MAS)** has two or more agents that interact. In this course they cooperate on a shared task. A Researcher might gather material for an Analyst, who drafts a response for a Critic to review.
+
+> #### Why this matters
+>
+> Giving each agent a focused role can improve quality or reliability. You’ll test when the result is worth the extra work.
 
 The idea predates large language models. Wooldridge and Jennings (1995) describe *social ability*, called sociability in this course. An agent can interact with other agents and potentially with people. Hutchins (1995) showed how people and the artifacts they use, such as shared records, can carry out cognitive work together. Stone and Veloso (2000) survey ways agents coordinate and communicate, including in robotics. Guo et al. (2024) examine how agents built around language models take on roles and exchange information.
 

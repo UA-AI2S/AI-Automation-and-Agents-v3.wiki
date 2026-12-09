@@ -68,8 +68,9 @@ taking initiative to achieve design objectives.
 
 </details>
 
->[!NOTE]
-> **Why this matters.** In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.
+> #### Why this matters
+>
+> In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.
 
 #### ii. Learning Resources
 

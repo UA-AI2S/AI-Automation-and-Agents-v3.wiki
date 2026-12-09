@@ -12,7 +12,11 @@
 
 Suppose your department revised its travel policy yesterday. Asking a language model about the change does not update its **weights**, the values it learned during training. Knowledge stored in those weights is called **parametric memory**. If the policy changed after training, the model might confidently describe an old rule. It can also produce a plausible but unsupported answer, known as a *hallucination*.
 
-Your department can update its policy files without retraining the model. Documents, databases, and other records that a system can look up are forms of **non-parametric memory**. In **retrieval-augmented generation (RAG)**, the system searches those records and supplies relevant passages to the model when it answers. If it retrieves last year’s policy, the answer may still be out of date. Even with the right document, check that the passage supports the claim.
+Your department can update its policy files without retraining the model. Documents, databases, and other records that a system can look up are forms of **non-parametric memory**. In **retrieval-augmented generation (RAG)**, the system searches those records and supplies relevant passages to the model when it answers.
+
+> #### Why this matters
+>
+> If the system retrieves last year’s policy, the answer may still be out of date. Even with the right document, check that the passage supports the claim.
 
 | | Parametric memory | Non-parametric memory |
 |---|---|---|
