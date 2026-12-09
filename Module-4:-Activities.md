@@ -1,4 +1,6 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Multi-Agent-Orchestration-Map.png" width="900" alt="Module 4 roadmap, described below">
+
+Follow one report from the Researcher to the Analyst to the Critic. The Critic can return a draft to the Analyst for up to two revisions. Compare the LangGraph and CrewAI implementations, use a trace to diagnose a handoff failure, and compare the team with a single agent. Does the team’s result justify its time and token cost?
 
 
 ## a. Self-Check Prompts (~30 minutes)
@@ -15,7 +17,7 @@ Compare two of the four coordination architectures, hierarchical supervisor-work
 
 **Prompt 3 - Coordination Failure Diagnosis**
 
-A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: the Critic keeps rejecting the Analyst's output and sending it back for revision, but the Analyst's revisions never satisfy the Critic's criteria. Diagnose what is most likely causing this failure, and suggest one structural remediation (a change to routing, state design, or termination conditions) that would prevent it.
+A three-agent pipeline (Researcher → Analyst → Critic) keeps running. The Critic rejects the Analyst’s drafts and sends them back. Which change to routing or state would prevent the run from continuing indefinitely? What would you look for in the log to explain why the drafts keep coming back?
 
 ***
 
@@ -23,7 +25,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
+| Open the notebook in Google Colab with a Google account. Choose one model provider in the notebook: Hugging Face inference providers, OpenAI, Groq, or Ollama. Enter any required key at the masked prompt. Model-provider charges and usage allowances are separate from Colab access. For Ollama on your own computer, run the notebook there or use a server your Colab runtime can reach. |
 
 In this lab, you will specify, implement, and run a three-role sequential pipeline (Researcher → Analyst → Critic) in LangGraph. The pipeline uses a typed state schema, a deterministic quality gate, and critic-triggered revision cycles capped at two iterations. This is the Role-Based Sequential Pipeline pattern from Chapter 2, extended with a bounded feedback loop.
 
@@ -33,7 +35,7 @@ In this lab, you will specify, implement, and run a three-role sequential pipeli
 
 The notebook walks you through a complete multi-agent pipeline build sequence in two phases:
 
-* **Phase 1:** Role specification. Define all three roles (name, input/output format, handoff condition, failure mode) before writing code.
+* **Phase 1: Role specification.** Before writing code, describe each of the three roles. Give its name and responsibility, input format, output format, handoff condition, and one likely failure with a structural mitigation.
 * **Phase 2:** LangGraph implementation. Define the state schema, implement the nodes with structured logging, wire conditional routing with a hard revision limit, and run the pipeline on a complex topic of your choice.
 
 
@@ -41,7 +43,7 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed LangGraph implementation (sections 1–2), all cells executed with output visible, and all three debrief questions answered (minimum two sentences each). Filename: `Module4_Lab_[YourName].ipynb`. |
+| Submit the completed lab notebook through the course assignment. Complete sections 1–2, run the lab cells, and leave the outputs visible. Answer all three debrief questions in at least two sentences each. Filename: `Module4_Lab_[YourName].ipynb`. |
 
 
 ## c. Hands-On Project: Framework Comparison (~2 hours)
@@ -62,9 +64,12 @@ The notebook walks you through a controlled framework comparison:
 | Task accuracy (1–5 rubric below) |   |   |
 | Total tokens |   |   |
 | Wall-clock latency (s) |   |   |
-| Relative token cost | n/a |   |
 
-Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially correct; 3 = correct but incomplete; 4 = complete; 5 = complete, well-structured, and evidence-grounded. 4. Qualified recommendation. In 3–5 sentences, state whether the multi-agent pipeline is justified for this task. Cite your metric values, state the conditions under which your conclusion holds, and say what result would change it. A statement that "both approaches have trade-offs" is not a recommendation.
+Compare the totals. Pipeline tokens above baseline (%) = 100 × (pipeline tokens − single-agent tokens) ÷ single-agent tokens.
+
+Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially correct; 3 = correct but incomplete; 4 = complete; 5 = complete, well-structured, and evidence-grounded.
+
+**4. Qualified recommendation.** In 3–5 sentences, state whether the multi-agent pipeline is justified for this task. Cite your metric values, state the conditions under which your conclusion holds, and say what result would change it. A statement that "both approaches have trade-offs" is not a recommendation.
 
 *Note:* with a single run per configuration, state this as a limitation (scores can vary between runs).
 
@@ -74,7 +79,7 @@ Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially co
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: <br> **Lab:** `Module4_Lab_[YourName].ipynb` (sections 1–2). <br> **Project:** `Module4_Project_[YourName].ipynb` (sections 1–4: Lab sections plus CrewAI, comparison, and baseline). Both frameworks must use the same topic and model. |
+| Submit through the course assignment. <br> **Lab:** `Module4_Lab_[YourName].ipynb` (sections 1–2). <br> **Project:** `Module4_Project_[YourName].ipynb` (sections 1–4: Lab sections plus CrewAI, comparison, and baseline). Both frameworks must use the same topic and model. |
 
 
 
@@ -87,7 +92,7 @@ Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially co
 For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:
 
 * **Workflow description:** Briefly describe the workflow and why it is a good candidate for a multi-agent system.
-* **Coordination architecture:** Name the coordination pattern you would use and justify it in two sentences, grounded in the workflow's decomposability (can it be divided into independent or sequential sub-tasks?) and interdependency structure (do sub-tasks feed into each other, or contribute independently to the final output?).
+* **Coordination architecture:** Name your coordination pattern. In two sentences, explain how the work divides into tasks and which tasks depend on another task’s output. Use those details to show why the pattern fits.
 * **Agent roles:** List each agent role with a one-sentence responsibility, what it receives as input, and what it passes as output.
 * **Failure modes:** Identify at least two coordination failure modes specific to your workflow, named using the MAST taxonomy. For each, describe at least one structural mitigation (a change to routing logic, state schema design, or termination conditions). If you also propose a prompt-level fix, explain why it is not sufficient on its own.
 

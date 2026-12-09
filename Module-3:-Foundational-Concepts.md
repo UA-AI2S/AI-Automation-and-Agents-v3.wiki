@@ -1,42 +1,29 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Path-to-AI-Memory.png" alt="Module map from memory and document retrieval to evaluation. A text guide follows." width="900"></p>
+
+**Reading the module map.** Start at the upper left with the two kinds of memory. Follow a document through ingestion, text splitting, embedding, storage, retrieval, and answer generation. The scale below the pipeline shows why the choice matters. Keeping exact conversation history takes more tokens than keeping a summary. On the right, the map shows how to adjust chunk size and overlap, vary the passages retrieved, and compare the results using four RAGAS scores.
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
 ### i. Chapter 1 Lesson (~12 min)
 
-LLMs are trained on vast amounts of information, but that knowledge is frozen at training time and can't be updated without expensive retraining. This "frozen" knowledge is known as parametric memory, permanantly encoded in the the model weights during training. 
+Suppose your department revised its travel policy yesterday. Asking a language model about the change does not update its **weights**, the values it learned during training. Knowledge stored in those weights is called **parametric memory**. If the policy changed after training, the model might confidently describe an old rule. It can also produce a plausible but unsupported answer, known as a *hallucination*.
 
-For tasks that require current or very specialized information, that frozen knowledge isn't enough. Models will hallucinate: generating answers that sound confident but are factually wrong or outdated.
+Your department can update its policy files without retraining the model. Documents, databases, and other records that a system can look up are forms of **non-parametric memory**. In **retrieval-augmented generation (RAG)**, the system searches those records and supplies relevant passages to the model when it answers. If it retrieves last year’s policy, the answer may still be out of date. Even with the right document, check that the passage supports the claim.
 
-Non-parametric memory solves this by storing knowledge outside the model, in documents, databases, or files that can be updated, verified, and tailored to a specific domain or organization. Unlike parametric memory, it can be regularly updated with new information the model was never trained on.
+| | Parametric memory | Non-parametric memory |
+|---|---|---|
+| **Where the knowledge comes from** | The model learns patterns during training. Changing the weights requires additional training. | A team can maintain documents, databases, or records available through an API and choose which ones the system may search. |
+| **How to check an answer** | An answer based on the weights alone can sound convincing even when it is wrong. It gives you no direct way to trace a claim to its training source. | You can inspect the retrieved passages. Watch for retrieval failure, where the system misses the relevant document, and context overflow, where the material exceeds what the model can take in. Irrelevant passages also consume space. |
+| **When it helps** | General language and reasoning tasks, especially on familiar topics well represented in training. | Questions about a current policy, a private record, or information you need to cite or audit. |
 
-Retrieval-Augmented Generation (RAG) introduced by Lewis at al. is one of the most widely used forms of non-parametric memory in production AI systems, in which relevant documents are retrieved from an external knowledge store at the moment a question is asked and passed to the model as context — so answers are grounded in current, verifiable evidence.
-
-| | Parametric Memory | Non-Parametric Memory |
-| :-- | :-- | :-- |
-| **Summary** | • Knowledge is encoded in the model's weights during training and frozen at cutoff<br>• Broad but shallow in specialized domains; updating requires retraining | • Knowledge is stored externally in documents, databases, or APIs<br>• Scoped to your domain and updated without retraining |
-| **How reliable it is** | • Cannot be directly audited; sources cannot be traced to a specific document<br>• Failure mode: hallucination — confident generation of plausible but incorrect content | • Fully auditable — retrieved documents can be cited, inspected, and their provenance verified<br>• Failure modes: retrieval failure — correct documents not retrieved; context overflow — too much irrelevant context |
-| **When to use it** | Suitable for general reasoning, language tasks, and domains where training data is comprehensive and current | Required for organizational knowledge bases, recent information, proprietary data, and compliance-sensitive domains |
-
-Bommasani et al. (2021), in the Stanford CRFM foundation models report, provide the broader
-theoretical context: the capabilities and limitations of foundation models are deeply shaped by the
-training data distribution and the model's capacity to generalize from it. RAG is, in their framing,
-an architectural strategy for extending a foundation model's effective knowledge boundary beyond
-what can be efficiently encoded in parameters — a particularly important capability for the specialized, proprietary, or dynamic knowledge that characterizes professional deployment environments.
-
->[!NOTE]
-> Every organization that deploys AI agents in knowledge-intensive contexts faces the same
-> core problem: the agent's parametric knowledge does not include the organization's internal
-> documents, policies, proprietary data, or recent developments. RAG is the current production-
-> standard solution to this problem.
-
+Bommasani et al. (2021) explain how broad training data shape the tasks a foundation model can perform. Lewis et al. (2020) show how a model can also draw on an external collection when generating an answer. Their RAG system used an index of Wikipedia passages. A department could use the same principle with its own policy documents.
 
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arxiv:2108.07258.
 
 **Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
-   * Watch focus: RAG concept and how RAG is used with LLMs.
+   * As you watch, notice what the system looks up and what it passes to the model before the model answers.
 
 ###  iii. Chapter 1 Quiz
 
@@ -46,17 +33,28 @@ what can be efficiently encoded in parameters — a particularly important capab
 
 ### i. Chapter 2 Lesson (~8 min)
 
-Gao et al. (2023), in their survey of the RAG literature, identify three
-evolutionary RAG paradigms — Naive RAG, Advanced RAG, and Modular RAG — that represent
-increasing sophistication in pipeline design. However, all three paradigms share the same six
-functional stages. Understanding these stages and the design decisions made at each is the
-foundation for diagnosing failures in any RAG system.
+Gao et al. (2023) describe Naive, Advanced, and Modular RAG. To see what happens to a document, this course breaks one common design into six stages. The first four prepare a collection for search. The final two run when someone asks a question, such as “Who approves an exception to the travel policy?”
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/SIx-Functional-Stages-RAG.png" width="800" alt="Six stages of document-based RAG. The table below explains what passes between stages and what to check."></p>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Paradigms2.png" width=800>
+| Stage | Input and output | Design decision and consequence |
+|---|---|---|
+| 1. Document ingestion | A loader turns files, pages or database records into text with metadata. | Check that the loader extracted the exception clause and its source. Later stages cannot find a clause the loader skipped. |
+| 2. Text splitting | A splitter divides the text into smaller passages called chunks. | Large chunks can mix several topics. Small chunks can separate a rule from its exception. Some overlap can keep the two together. |
+| 3. Embedding generation | An embedding model turns each chunk into a vector of numbers for comparing meaning. | Check how the model represents specialized terms. Vector size also affects storage and search cost. |
+| 4. Vector indexing | The system indexes the vectors and keeps a way to recover the associated text and metadata. | Compare latency, scale, storage cost and persistence. A local FAISS index can be saved and reloaded. Chroma supports persistent storage, and Pinecone offers managed storage. Metadata lets you filter by source or date. |
+| 5. Retrieval | The retriever embeds the question and selects up to *k* matching passages. | Similarity search can return near-duplicates. Maximum marginal relevance (MMR) balances relevance and diversity. Inspect whether the results include the exception and whether they fit the available context. |
+| 6. Augmented generation | The language model receives the question and retrieved passages and generates an answer. | Ask it to cite supporting text or acknowledge missing evidence. Compare the answer with the policy before relying on it. The model can still produce an unsupported answer. |
 
-In the lab, Stages 5 and 6 are implemented as an agent: a retriever is wrapped as a **tool**, as in Module 2, and the agent decides when to search the documents and writes the grounded answer. This approach, often called *agentic RAG*, replaces the older `RetrievalQA` chain, which is no longer part of LangChain 1.x.
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Paradigms2.png" width="800" alt="Three RAG designs, compared in the table below."></p>
+
+| Design | How it searches | When and why to use it |
+|---|---|---|
+| Naive RAG | Searches once with the original question and passes the results to the generator. | A useful baseline for a small, well-organized collection. Check for irrelevant passages and answers that go beyond the available evidence. |
+| Advanced RAG | Can rewrite or split a question before retrieval. HyDE uses a hypothetical answer to guide search. After retrieval, a system can rerank or compress passages. | Try this when ambiguous questions or a varied collection give poor results. Compare any improvement with the extra complexity and time. |
+| Modular RAG | Can route a question to different sources and combine components such as keyword search (BM25), vector search, rerankers or a knowledge graph. | Useful when different questions need different sources or search methods. The extra choices take work to maintain and test. |
+
+In the linked notebook, each question triggers a search. With a language model configured, the chain passes the question and labeled passages to the model. Compare this with **agentic RAG**: a system can expose its retriever as a tool, as you saw with tools in Module 2, and let the agent decide when to search.
 
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
@@ -87,12 +85,12 @@ Consider a customer support agent. A user says "I want to return the blue jacket
 
 ### How Memory Works in a LangChain Agent
 
-In Module 2 you built agents with `create_agent`. The agent's **state** is a list of messages: every user message, model reply, tool call, and tool result. Memory comes from two pieces:
+In Module 2 you built agents with `create_agent`. The agent keeps user messages, model replies, tool calls, and tool results in the messages field of its **state**. Its state can also contain other fields. Memory comes from two pieces:
 
 1. **A checkpointer** saves the state after every step. Each conversation has its own `thread_id`, so one agent can serve many users without mixing their histories.
 2. **Middleware** (optional) decides how much of that history the model actually sees, for example by dropping or summarizing older messages.
 
-With only a checkpointer, the agent remembers everything in the thread:
+In this example, both requests use the same thread ID. The checkpointer restores the messages so the agent can use “blue jacket” in the follow-up. The examples assume you have defined a policy-search tool named `search_policies` and configured the model.
 
 ```python
 from langchain.agents import create_agent
@@ -100,7 +98,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_agent(
     model="openai:gpt-4o-mini",
-    tools=[search_policies],          # the retrieval tool from the lab
+    tools=[search_policies],          # a policy-search tool you have already defined
     checkpointer=InMemorySaver(),
 )
 
@@ -113,12 +111,12 @@ agent.invoke({"messages": [{"role": "user", "content": "What's the refund timeli
 
 No single pattern is best. Each one trades token cost against context fidelity:
 
-| Pattern | How it works | Token cost | Best use case | Implementation with `create_agent` |
+| Pattern | How it works | History sent with each model request | Best use case | Implementation with `create_agent` |
 | :-- | :-- | :-- | :-- | :-- |
-| **Buffer** | Keeps every message verbatim | Grows with each turn | Short conversations (fewer than about 10 turns) where full fidelity matters — e.g., medical record review, compliance dialogue | Checkpointer only (as above) |
-| **Window** | Keeps only the last *k* turns; drops older messages | Stable once the window is full | Customer support, coding assistants — recent context matters most | A small `@before_model` middleware that trims old messages (example below) |
-| **Summary** | Replaces older messages with an LLM-written summary | Low and stable | Long, multi-session discussions where decisions must persist but exact wording need not | `SummarizationMiddleware` keeping very few recent messages |
-| **Hybrid** | Rolling summary of older turns + verbatim recent turns | Low to moderate | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context — a sensible default for production | `SummarizationMiddleware` keeping a larger recent buffer |
+| **Buffer** | Keeps every message verbatim | Entire thread, within the model’s input limit | Short conversations where full fidelity matters — e.g., medical record review, compliance dialogue | Checkpointer only (as above) |
+| **Window** | Keeps recent exchanges | Window of recent messages. Token count depends on message length. | Customer support, coding assistants — recent context matters most | A small `@before_model` middleware that trims old messages (example below) |
+| **Summary** | Replaces older messages with an LLM-written summary | Summary plus a small number of recent messages | Long, multi-session discussions where decisions must persist but exact wording need not | `SummarizationMiddleware` keeping very few recent messages |
+| **Hybrid** | Rolling summary of older turns + verbatim recent turns | Summary plus a larger recent exchange history | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context | `SummarizationMiddleware` keeping a larger recent buffer |
 
 **Window memory: keep only the most recent messages**
 
@@ -126,22 +124,28 @@ No single pattern is best. Each one trades token cost against context fidelity:
 from langchain.agents.middleware import before_model
 from langchain.messages import RemoveMessage
 from langgraph.graph.message import REMOVE_ALL_MESSAGES
-from langchain_core.messages.utils import trim_messages
 
 @before_model
 def window_memory(state, runtime):
-    """Keep roughly the last three turns (six messages)."""
-    recent = trim_messages(
-        state["messages"], max_tokens=6, token_counter=len,   # count messages, not tokens
-        strategy="last", start_on="human", include_system=True,
-    )
-    if len(recent) == len(state["messages"]):
+    """Keep complete exchanges within a soft six-message window."""
+    messages = state["messages"]
+    # Begin at a user message so tool requests and their results stay together.
+    starts = [i for i, msg in enumerate(messages) if msg.type == "human"]
+    if not starts:
         return None
-    return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES), *recent]}
+    prefix = messages[:starts[0]]
+    available = 6 - len(prefix)
+    # Keep the current exchange even if its tool calls exceed the soft limit.
+    start = next((i for i in starts if len(messages) - i <= available), starts[-1])
+    if start == starts[0]:
+        return None
+    return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES), *prefix, *messages[start:]]}
 
 agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
                      middleware=[window_memory], checkpointer=InMemorySaver())
 ```
+The limit here counts messages. A long tool exchange can exceed six messages, so check the model’s token limit separately.
+
 **Summary and Hybrid memory: summarize older turns**
 
 ```python
@@ -171,6 +175,8 @@ conn = sqlite3.connect("agent_memory.db", check_same_thread=False)
 agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
                      checkpointer=SqliteSaver(conn))
 ```
+
+To resume a conversation after restarting Python, reopen the same database file and reuse the conversation’s thread ID. In Colab, the file must also survive a runtime reset.
 
 Production systems typically use a server database such as PostgreSQL in the same way. Storing conversations also creates data governance questions — what is kept, for how long, and who can read it — which Module 5 addresses.
 
@@ -202,47 +208,25 @@ Production systems typically use a server database such as PostgreSQL in the sam
 
 ### i. Chapter 4 Lesson
 
-The context window of an LLM backbone is a finite resource. Every token consumed by retrieved
-context is a token unavailable for the user's query, prior conversation history, system instructions,
-and the model's own generated response. Managing this finite resource — deciding what to
-include, at what granularity, and through what retrieval strategy — is the optimization discipline
-that separates high-quality RAG systems from low-quality ones. Module 3 addresses this through
-two complementary optimization dimensions: chunking strategy selection and retrieval method
-selection.
+Suppose you ask who can approve an exception to the travel policy. The first four search results repeat the same disclaimer. All four use space in the model’s context window, yet none supplies the approval rule. Instructions, the question and earlier messages also take up space. The system must leave room for the answer. Two choices affect what evidence reaches the model: how documents are split and which passages the system retrieves.
 
-**Chunking Strategy Selection**
+**Chunking strategy selection**
 
-Chunking is the most consequential single decision in RAG pipeline design (Gao et al., 2023).
-The chunk size and overlap parameters, and the splitting logic used, determine the granularity of
-information available to the retriever. Four primary chunking strategies exist:
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chunking-Strategy-Selection.png" width="800" alt="Four ways to split documents for retrieval. The table below explains each choice and its risks."></p>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Chunking-Strategy-Selection.png" width=800>
+| Strategy | How it works and when to use it | What to check |
+|---|---|---|
+| Fixed size | Split uniform text after a set number of characters or tokens, with optional overlap. | A boundary can separate a rule from its exception. |
+| Recursive character splitting | Try progressively finer boundaries. The default order is blank line → newline → space → individual character. Useful for documents with uneven paragraph lengths. | An oversized paragraph or sentence can still be split. Inspect actual chunks. |
+| Semantic chunking | Compare embeddings of neighboring sentences and split where meaning shifts. Useful for a report with several topics. | Embedding sentences costs time and can produce too many short chunks in dense material. |
+| Sentence window | Retrieve a matching sentence, then include surrounding sentences in the generation prompt. Useful when a precise match needs more context. | Check the chosen window. Too little text can omit a condition, while too much uses space needed elsewhere. |
 
-**Retrieval Method Selection and Context Compression**
+**Retrieval methods and context compression**
 
-Beyond chunking, two further optimization levers determine context quality:
-
-* **Similarity Search vs. Maximum Marginal Relevance (MMR):** Standard similarity search
-retrieves the k chunks most semantically similar to the query — but if the corpus contains near-
-duplicate content (e.g., the same policy statement repeated across multiple documents), all k
-retrieved chunks may be near-identical, providing redundant context. MMR balances similarity
-to the query with dissimilarity to already-retrieved chunks, producing a diverse set of relevant
-context. MMR is preferred whenever the corpus has significant redundancy or whenever diverse
-perspectives on a query are desirable.
-* **Metadata Filtering:** Vector store metadata (document date, author, category, section header)
-can be used as pre-retrieval filters: 'retrieve only from documents tagged as Policy documents
-published after 2023.' Metadata filtering dramatically reduces the search space and improves
-precision for queries with implicit temporal or categorical constraints that are not captured in the
-query embedding.
-* **Re-ranking:** Post-retrieval re-ranking applies a cross-encoder model (more accurate but more
-expensive than the bi-encoder used for initial retrieval) to re-score and re-order the initially
-retrieved chunks before context injection. Re-ranking is an Advanced RAG technique that
-significantly improves retrieval precision at the cost of additional inference time.
-* **Context Compression (LLMLingua):** Context compression tools such as LLMLingua use a
-small LLM to compress each retrieved chunk by removing sentences that are not relevant to the
-specific query, before injecting into the generation context. This reduces context tokens while
-preserving information density — a particularly valuable optimization for chunks retrieved from
-long documents where only a portion of the chunk content is relevant to the specific query.
+* **Similarity search and maximum marginal relevance (MMR).** Similarity search ranks chunks by their match to the question. If the top results repeat a disclaimer, try MMR. It balances relevance with diversity among the selected passages. Check that the new passages still answer the question.
+* **Metadata filtering.** To search policies published after 2023, restrict the search to records tagged with the appropriate category and date. Missing or incorrect tags can exclude the very document you need.
+* **Reranking.** After initial retrieval, a cross-encoder scores the question and each candidate together. Compare the new ordering and the extra processing time with the original results.
+* **Context compression.** LLMLingua uses a smaller language model to help select which parts of a prompt to retain, down to individual tokens. Compare input tokens, total response time, and answer quality. Check that the shorter context still includes any exception, date or qualification the answer needs.
 
 > [!NOTE]
 > **Practitioner tip:** <br>
@@ -252,7 +236,7 @@ long documents where only a portion of the chunk content is relevant to the spec
 
 ### ii. Learning Resources
 
-* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32. Selected passages: §II-B (Advanced RAG), §III-B (indexing), and §IV-A (reranking and compression).
 * LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
 
@@ -264,19 +248,30 @@ long documents where only a portion of the chunk content is relevant to the spec
 
 ### i. Chapter 5 Lesson
 
-Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to address a persistent problem in RAG development: evaluation was subjective, slow, and hard to reproduce. Instead of relying on human judges, RAGAS uses a language model as a judge to score each answer automatically, which makes evaluation fast and repeatable enough to run after every change to a pipeline.
+Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to automate parts of evaluation. You can test a change to a pipeline using the same questions as before. A language model helps score the responses. Inspect individual examples when a score changes or the judge’s decision seems surprising.
 
 The original paper defines three metrics: **faithfulness** (are the answer's claims supported by the retrieved context?), **answer relevance** (does the answer address the question?), and **context relevance** (how focused is the retrieved context on the question?). The open-source RAGAS library has since added further metrics. This module uses four of them: **faithfulness** and **answer relevance**, which evaluate the generation stage, and **context precision** and **context recall**, which evaluate the retrieval stage and refine the paper's idea of context relevance. Context recall compares the retrieved context with a reference answer, so it requires a test set with reference answers.
 
-**Metrics as implemented in the RAGAS library.**
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-RAGAS-Metrics.png" width=800>
+**Four metrics used in this course**
 
-**The Three Principal RAG Failure Modes**
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Four-RAGAS-Metrics.png" width="800" alt="Four RAGAS metrics. Use the table below for their interpretation, including how ranking affects context precision."></p>
 
-RAGAS metrics map systematically to three classes of RAG system failure, each with a distinct
-diagnostic signature and a distinct remediation strategy:
+| Metric | What it checks | Where to look when a score drops |
+|---|---|---|
+| Faithfulness | Which claims in the answer are supported by the passages supplied to the model? | Compare each claim with the passages. A correct fact can still be unsupported in this answer. |
+| Answer relevance | Does the answer address what the user actually asked? The paper compares the original question with questions inferred from the answer. | Identify the part of the question the answer missed. An answer can stay on topic and still miss the request. |
+| Context precision | How early do useful passages appear in the ranked results? A useful passage near the top counts more than the same passage buried below irrelevant results. | Inspect the ranked list before changing retrieval, filtering or reranking. |
+| Context recall | How much of the information in the reference answer do the retrieved passages support? | Identify the missing reference fact. Check whether its source was available, indexed and retrieved. |
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
+**Three failure modes to investigate**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Three-RAG-Failure-Modes.png" width="800" alt="Three possible failure modes. The checks below distinguish missing evidence, unsupported claims and excess context."></p>
+
+| What you observe | What to inspect | What to test |
+|---|---|---|
+| A plausible answer includes an unsupported claim. | Compare the claim with the exact text the generator received. Was the relevant evidence there? | If it was present, test a grounding instruction. If it was absent, investigate retrieval. |
+| The answer uses the available evidence faithfully but misses a required fact. | Find the missing fact in the reference answer. Inspect the collection, chunks and query. | Try a different query, chunk boundary or retrieval depth, then check whether the needed passage appears. |
+| Important passages rank low or the system appears to run out of input space. | Check the ordering, token count and any truncation separately. A low precision score alone cannot establish overflow. | Test filtering, MMR, reranking or compression according to the observed problem. Compare the revised passages and answer. |
 
 ### ii. Learning Resources
 

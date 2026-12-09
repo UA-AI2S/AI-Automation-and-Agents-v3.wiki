@@ -4,13 +4,15 @@
 
 ## Foundational Concepts for Module (~7 min)
 
-In Module 1, you move from prompting a model for a response to designing a workflow an agent can carry out.
+In Module 1, you move from prompting a model for a response to designing a workflow an agent can carry out. Three ideas carry through the course:
 
-- An agent can work toward a goal across several steps. It observes what happens after an action and can pause for human approval when the workflow calls for it.
-- No-code, low-code, and code-first tools suit different people and workflows. Choosing among them means weighing technical skill, risk, and organizational requirements.
-- Your Workflow Audit will guide later projects. Document two workflows from your own practice and assess their automation potential. Keep your first self-assessment so you can compare it with your reflections in Module 5.
+- **Agents can act on a goal.** A chatbot can suggest how to organize a folder. An agent with permission to use file tools can inspect the folder, plan a change, carry it out and check the result. That is the four-stage agent loop: perceive → plan → act → observe. The agent can pause for human approval when the workflow calls for it.
+- **Automation tools span a spectrum.** No-code, low-code, and code-first tools suit different people and workflows. Choosing among them means weighing technical skill, risk, and organizational requirements.
+- **Your own work is the starting point.** In the Workflow Audit, you map two workflows from your professional practice and assess their automation potential. You rate how clearly rules describe each workflow and how serious an error would be. The audit becomes a portfolio artifact you will use in Modules 2–5. Recording the steps and decision rules now gives you something specific to build and test later.
 
-The five chapters cover what agents do, how automation tools differ, what AI literacy involves, how to break down workflows, and how to account for risk from the start.
+You’ll also get hands-on practice. In Lab A you’ll try three prompts with a model. In Lab B you’ll give an agent a file task and check what it creates. Record your starting point in a self-assessment. Revisit it in Module 5 to see how your skills have developed.
+
+The readings introduce five ideas you’ll use throughout the course: what agents do, how automation tools differ, what AI literacy means in your work, how to break down workflows, and how to put AI to use responsibly from the start.
 
 ### Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
@@ -52,7 +54,19 @@ on its own internal state and goals, not external prompts at each step.
 taking initiative to achieve design objectives.
 * **Social ability:** The agent can interact with other agents (and humans) using defined communication protocols. This is essential for multi-agent systems introduced in Module 4.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Critical_Distinctions.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Critical_Distinctions.png" width=800 alt="Four examples compared below: a chatbot, a rule-based script, an API call, and a search engine."></p>
+
+<details>
+<summary>Read the four examples in the figure</summary>
+
+| System in this example | What it does |
+|---|---|
+| Single-turn chatbot without tools | Replies to the prompt. It has no memory across turns and cannot check a payment record or act on the reply. |
+| Rule-based script | Follows the steps and branches someone wrote in advance. The rules determine what happens when a payment record is missing. |
+| One API call | Sends one request to another system and receives a response. An agent can use that response to choose its next action. |
+| Search engine | Retrieves results for a query. The person or agent using it decides whether those results answer the question and what to do next. |
+
+</details>
 
 >[!NOTE]
 > **Why this matters.** In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.
@@ -78,7 +92,7 @@ Automation tools differ in how much technical skill they require and how much yo
 - Low-code: build most of a workflow with visual tools and ready-made steps, adding code when customization is needed.
 - Code-first: build the workflow mainly by writing code.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Automation_Tools.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Automation_Tools.png" width=800 alt="Comparison of no-code, low-code, and code-first approaches by tools, users, setup effort, flexibility, cost, data governance, and workflow fit. All three data governance cells read: Depends on where the workflow runs and which services it uses."></p>
 
 **Two Critical Observations Emerge From The Comparison.** 
 
@@ -86,10 +100,7 @@ First, the paradigms are not hierarchically ranked. No-code is not inferior to c
 AI engineer who builds a no-code workflow for a repetitive administrative process is exercising
 professional judgment, not laziness. 
 
-Second, data governance is the most commonly
-underweighted factor in paradigm selection. Organizations that move sensitive data
-through no-code vendor servers without explicit data processing agreements may be in regulatory
-violation, regardless of how elegant the workflow is.
+Second, check **data governance** for all three approaches. For each column in the figure, check where the workflow runs and which services receive its data. For example, your team can host an n8n workflow on its own server and still send invoice details to an outside service. If a vendor processes sensitive data, your organization may need a data processing agreement to meet its regulatory obligations.
 
 
 #### ii. Learning Resources 

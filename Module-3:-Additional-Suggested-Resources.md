@@ -1,36 +1,33 @@
+Use this recap to connect a design choice with what you can check in the output. The [chapter lessons](Module-3:-Foundational-Concepts) include the chunking comparison in Chapter 4 and the four evaluation metrics in Chapter 5.
+
 ## Primary Classes of Memory
 
-**Parametric memory** refers to the static knowledge encoded directly into an LLM's neural network weights during its initial training phase. 
+**Parametric memory** is knowledge a model learns in its weights during training. Your department’s latest policy may never have appeared in that training data.
 
-**Non-parametric memory** is information that the agent dynamically retrieves from external sources—like databases, APIs, or documents—at the exact time of a user's request, often using Retrieval-Augmented Generation (RAG) pipelines. 
-
-Non-parametric memory is essential because an LLM's parametric memory is frozen after training and only contains public data. To act on private, domain-specific, or real-time information, an agent must be able to retrieve and read external data directly within its context window. This allows the agent to provide accurate, up-to-date answers without requiring constant, expensive model retraining.
+**Non-parametric memory** lets a system look up information when someone asks a question. The source might be a database, an API, or a collection of documents. For example, a retrieval-augmented generation (RAG) system can give the model a passage from the department’s policy without retraining it. Check the policy date and compare the answer with the passage.
 
 ## RAG Pipeline
 
-The RAG pipeline operates through six interconnected stages:
+1. **Document ingestion.** Choose and load the source documents. A policy the collection omits cannot appear in the retrieved passages.
+2. **Text splitting.** Choose the chunking method, size, and overlap. Splitting a rule from its exception can leave the model with half the information it needs. Too much overlap can fill the context window with repeated text.
+3. **Embedding generation.** Use an embedding model, such as OpenAI’s ada-002 or a Sentence Transformers model, to represent chunks as vectors. The model you choose affects which passages appear similar to a question.
+4. **Vector store indexing.** Index the vectors for search. Options include FAISS, Chroma, and Pinecone. Consider how quickly the index must respond, how large the collection may grow, and how you will connect it to the application.
+5. **Similarity retrieval.** Choose how to select passages. Similarity search favors close matches. Maximum marginal relevance (MMR) also considers diversity. A metadata filter can restrict which sources qualify, and re-ranking can change the order of candidates. Inspect whether the passages include the evidence needed to answer.
+6. **Augmented generation.** Give the model the question and the selected passages. Decide how to arrange them in the prompt and whether to compress them to fit. Compare the answer with the passages to see whether the model used them accurately.
 
-*   **Document Ingestion:** Raw documents are loaded into the pipeline to serve as the external knowledge base. 
-*   **Text Splitting:** Text is divided using strategies like fixed-size, recursive, semantic, or sentence-window chunking. *Decision:* Setting the optimal chunk size and overlap. *Consequence:* Determines how efficiently the LLM's context window is used; poor chunking can break apart related concepts or waste token budgets.
-*   **Embedding Generation:** Text chunks are converted into mathematical vectors using pre-trained models like OpenAI Ada-002 or sentence-transformers. *Decision:* Selecting the embedding model. *Consequence:* Dictates the semantic accuracy of how information is mapped and compared.
-*   **Vector Store Indexing:** The generated embeddings are ingested into a vector database, such as FAISS, Chroma, or Pinecone. *Decision:* Database selection. *Consequence:* Impacts retrieval latency, scalability, and integration capabilities.
-*   **Similarity Retrieval:** The system retrieves the most relevant document chunks using similarity searches, Maximum Marginal Relevance (MMR), or metadata filtering and re-ranking. *Decision:* Choosing the search and filtering methodology. *Consequence:* Directly dictates context precision and recall; failures at this stage lead to context irrelevance or complete retrieval failure.
-*   **Augmented Generation:** The retrieved context is combined with the user's prompt to generate the final response. *Decision:* Dynamic prompt construction and applying context compression. *Consequence:* Ultimately determines the answer's faithfulness and relevance, directly impacting whether the model hallucinates.
+## RAGAS
 
-**RAGAS**
+**Faithfulness** estimates the share of claims in an answer that the retrieved passages support. When a claim appears unsupported, read it alongside the passages the model received. Even a fully supported answer can draw on an outdated document.
 
-The RAGAS framework evaluates "faithfulness" to measure whether the model's generated answer is entirely grounded in the retrieved context documents. This metric specifically helps identify hallucinations by ensuring the AI hasn't invented information that wasn't provided by the retrieval pipeline.
+## Choosing a text-splitting strategy
 
-**Choosing different text splitting strategies**
-
-You choose a text splitting strategy based on your data's structure and how you need to manage the LLM's finite context window. 
-
-*   **Fixed-size or recursive chunking:** Good general-purpose methods to strictly manage your token budget, though they run the risk of breaking apart related concepts.
-*   **Sentence-window chunking:** Best when you want to pinpoint a specific sentence for an answer but need to feed the LLM the surrounding text so it understands the broader context.
-*   **Semantic chunking:** Ideal for complex documents because it analyzes the meaning of the text to keep closely related ideas together.
+* **Fixed-size splitting** caps each chunk at a set size. It is simple, but the boundary can fall in the middle of a rule.
+* **Recursive splitting** tries boundaries such as paragraphs and sentences before making a finer split to meet the size limit. For either method, check whether the splitter counts characters or tokens. The question, instructions, and other retrieved passages also take up space in the model’s context window.
+* **Sentence-window splitting** lets you search for a specific sentence and then give the model the surrounding sentences for context.
+* **Semantic splitting** looks for changes in meaning to keep related ideas together. This can help with complex documents whose topics do not follow consistent headings.
 
 ***
 
-Craeted: 05/10/2026 (C. Lizárraga) <br>
+Created: 05/10/2026 (C. Lizárraga) <br>
 Updated: 05/10/2026 (C. Lizárraga)
 

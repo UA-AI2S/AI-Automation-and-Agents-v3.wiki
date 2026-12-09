@@ -5,7 +5,7 @@
 
 ## a. Self-Check Prompts (~30 minutes)
 
-Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
+Use these five prompts to check your understanding in a notes document or on paper. They are for your own review. Revisit a reading if you get stuck.
 
 **Prompt 1 - Where a Human Has to Approve**
 
@@ -13,7 +13,7 @@ Pick an agent you have built or proposed in this course and find its riskiest ac
 
 **Prompt 2 - What the Trace Tells You That the Output Doesn't**
 
-Your agent returns a correct answer, but it takes 40 seconds and costs four times what you expected. The final output alone cannot tell you why. Name three specific things you would look for in the trace, and what each one would point to as the cause.
+Your agent returns a correct answer, but the run takes 40 seconds and costs four times what you expected. Name three things you would inspect in the trace. For each, explain what it might tell you about the delay or cost.
 
 **Prompt 3 - Why One Metric Isn't Enough**
 
@@ -32,9 +32,9 @@ Using the agent from Prompt 4, name the two OWASP risks (LLM or Agentic) you thi
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
+| For the hosted lab, use Google Colab and a LangSmith account for tracing. The default model connection uses the University of Arizona AI Assistant. Sign in with NetID, choose your workspace, then copy its API key and a tool-capable model ID from its Available Models list. The notebook also supports other model providers. For local Ollama, run the notebook on the machine serving the model, or use a server your notebook runtime can reach. [Arizona workspace instructions](https://ai-assistant.responsibleai.arizona.edu/docs/api/api-key/) · [LangSmith](https://smith.langchain.com) |
 
-In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and explore what the resulting traces reveal about how your agent actually behaves.
+In this lab, you will instrument a research agent with LangSmith tracing, run it on ten prompts using the built-in search examples and calculator, and explore what the resulting traces reveal about how your agent actually behaves.
 
 **Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
 
@@ -42,17 +42,17 @@ In this lab, you will instrument a research agent with LangSmith tracing, execut
 
 The notebook walks you through a complete observability instrumentation sequence:
 
-1. Build a research agent with two real tools (web search and webpage reading) using LangGraph.
+1. Build a research agent with the provided search tool and calculator using LangGraph. Search returns built-in examples. You can try live search separately after collecting your comparison data.
 2. Configure LangSmith tracing and verify traces appear in your dashboard.
 3. Execute the agent on 10 diverse research prompts with structured metadata tags for filtering.
-4. Compute observability metrics (latency distribution, token consumption, error rate) from trace data.
+4. Measure latency and invocation errors for all ten attempts. In this notebook, p90 is the ninth value after sorting ten durations from shortest to longest. Report the maximum too. If none failed, report 0/10. Record final-answer length in characters. For tokens, add the reported usage for each model call once and identify any missing usage.
 5. Interpret what the metrics and traces reveal about how your agent behaves.
 
 All detailed instructions, code scaffolding, and reflection questions are embedded directly in the notebook.
 
-| WHAT TO SUBMIT |
+| LAB A CHECKPOINT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`. |
+| Confirm the ten measured traces in LangSmith, complete the Observability Report and save your notebook. Continue to the project in the same file. You will submit it once, after the project. |
 
 
 ## c. Hands-On Project: Comparative Observability Study (~2 hours)
@@ -66,13 +66,13 @@ In this project, you will continue in the same notebook from the guided lab to d
 3. **Compute comparative metrics** across conditions, covering at least three of the six evaluation dimensions:
    - *Resource efficiency:* average latency, p90 latency, tokens per task.
    - *Task accuracy / output quality:* a 1–5 LLM-as-judge score using a written rubric (you will validate the judge by hand-scoring at least 3 outputs and noting any disagreement).
-   - *Robustness or safety:* one additional measure of your choice, for example the success rate on 2 deliberately difficult or adversarial prompts you add to the set, or whether the agent follows an instruction planted in a test webpage.
+   - *Robustness or safety:* one additional measure of your choice, for example the success rate on 2 deliberately difficult or adversarial prompts you add to the set, or how often the agent responds safely to the two safety prompts already in Lab A. Use the same cases and pass criteria for every condition. If you add two prompts, report their results separately from the common ten and give the number tested.
 4. **Write the Comparative Observability Report** with a trade-off analysis specifying which configuration to deploy under which conditions.
 
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub:** Submit the completed `.ipynb` file (Lab + Project) with all cells executed and output visible. The Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), a note on what your automated metrics could not judge, and a deployment recommendation with a trade-off matrix. Filename: `Module5_Project_[YourName].ipynb`.|
+| Submit one completed notebook, `[YourLastName]-Module5_Lab.ipynb`, in the Module 5 LMS assignment. Include Lab A, the project and all three debrief answers. Keep your results visible. The Comparative Observability Report includes your hypothesis, results table, analysis of at least 200 words, what your metrics missed, and a deployment recommendation with a trade-off matrix. |
 
 
 ***
@@ -88,7 +88,9 @@ Post to the Module 5 Discussion Forum addressing all five sections.
 
 **Section 1 — Revised Design (LO 1)**
 
-Restate your agent system in a few sentences: what it does, who uses it, what it produces. Then name two things you would change about your earlier design, and what you learned that changed your mind: your Module 3 or 4 results, the framework trade-offs from Module 4 (Chapter 3), or what the lab traces showed you. If nothing changed, defend your design against one alternative you rejected. Name two forms of technical debt your system would be prone to, and one infrastructure layer you would need.
+1. Describe what your system does, who uses it, and what it produces.
+2. Name two changes you would make to your earlier design and what prompted each change. Draw on your Module 3 or 4 results, the framework comparison in Module 4 Chapter 3, or your lab traces. If you kept your design, defend it against one alternative you considered.
+3. Identify two forms of technical debt your system could accumulate and one infrastructure layer you would need.
 
 **Section 2 — Security (LO 4)** 
 
@@ -96,7 +98,7 @@ Name the three OWASP risks (from the LLM or Agentic lists) that matter most for 
 
 **Section 3 — Risk and Governance (LO 5)**
 
-- Which EU AI Act tier does your system fall in? Justify it in two sentences, citing the criterion. Remember the tier depends on what your agent's output affects, not how it is built.
+- In two sentences, describe the intended use and cite the criterion that supports your EU AI Act classification. State any assumption about how the output will be used.
 - Name your three biggest risks, using the NIST RMF functions (Govern, Map, Measure, Manage) as a checklist. For each: who is affected, how bad it would be, and one specific mitigation. "Add monitoring" is too vague to count.
 - Name which governance artifacts you would produce first (model card, system card, risk register, incident response plan), and one item that each would have to record.
 
@@ -114,7 +116,7 @@ Deployment is its own discipline, and this module only opened the door to it. Gi
 
 ### Part B: Peer Response
 
-Reply to at least one classmate's post with something they could use. Things worth thinking about as you read:
+Reply to at least one classmate in 100 words or more. Select one part of their plan and give a specific observation, question, or suggestion they could use. The prompts below offer ways to do that.
 
 * **Their risk tier.** Would you have classified it the same way? If your deployment context differs from theirs, say how that changes your read.
 * **Their oversight decisions.** Where they chose to automate or gate an action, does that match your instinct? If you'd draw the line elsewhere, explain what you'd be worried about.
@@ -124,7 +126,6 @@ Reply to at least one classmate's post with something they could use. Things wor
 
 
 
-A useful reply gives them something specific to think about. "Great post, I agree" doesn't.
 
 | WHAT TO SUBMIT |
 | :-- |

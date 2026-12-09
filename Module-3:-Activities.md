@@ -4,7 +4,7 @@
 
 ## a. Self-Check Prompts (~30 minutes)
 
-Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
+Use the prompts below to check what you remember. Work in your notes or on paper. These prompts are for practice and carry no grade. Revisit the relevant reading if you get stuck.
 
 **Prompt 1 - Parametric vs. Non-Parametric Memory**
 
@@ -20,11 +20,11 @@ A debugging assistant runs sessions of 40 or more turns, and users often refer t
 
 **Prompt 4 — Retrieval Optimization**
 
-Your corpus contains the same policy paragraph copied into many documents, and answers keep citing that paragraph four times. Which retrieval setting would you change first, and which RAGAS metric would you expect to improve?
+Your corpus contains the same policy paragraph in many documents, and answers cite it four times. Which retrieval setting would you try first? Describe what you would look for in the retrieved passages and which RAGAS score could help you judge the change.
 
 **Prompt 5 - RAGAS Diagnostic Interpretation**
 
-Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
+Your RAG system scores high on context recall and low on faithfulness. Compare the answer with the retrieved passages. What would you check to decide whether retrieval, generation, or both contributed? Describe one change you would test and why.
 
 ## b. Guided Lab Exercise — A RAG Agent with Memory (~2 hrs)
 
@@ -59,12 +59,12 @@ In this project, you will continue in the same notebook and run a controlled exp
 3. **Run 3 — MMR retrieval:** return to chunk_size = 256 and switch to MMR with `lambda_mult = 0.5`.
 4. **Run 4 (optional) — Metadata filtering:** baseline settings plus a filter that restricts retrieval to one source document.
 5. **Score each run.** The notebook computes four RAGAS scores — faithfulness, answer relevance, context precision, and context recall — on the same five-question test set, which includes reference answers.
-6. **Complete the Experiment Log** in the notebook: one row per run, with the setting you changed, the four RAGAS scores, the average number of input tokens per query, and one sentence explaining *why* the scores changed.
+6. **Complete the Experiment Log.** Use one row per run. Record the setting, all four RAGAS scores, and average input tokens per query. Compare each variant with Run 1. In one sentence, use an example from a retrieved passage or an answer to explain a likely reason for the difference you observed.
 7. **Interpret the results for a non-technical stakeholder.** In one paragraph, recommend a configuration and explain what the RAGAS scores mean in plain language.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: one `.ipynb` file containing the guided lab (Steps 1–5) and the project (Experiment Log and interpretation), with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
+| Submit one `.ipynb` file through the course assignment. Include the guided lab (Steps 1–5) and the project (Experiment Log and interpretation), with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
 
 
 ## d. Peer Discussion: RAG Corpus Design for Your Domain (~30 minutes)
@@ -85,7 +85,7 @@ Explain how this characteristic would affect your chunking or retrieval strategy
 
 **Section 3 — Configuration Choices Informed by Your Experiment**
 
-Based on your experiment results, specify: (1) the chunking configuration you would start with and why; (2) the retrieval method (similarity search, MMR, or metadata-filtered) you would choose and what property of your corpus motivates that choice. Your justification must reference a specific observation from your experiment (e.g., "In Run 3, MMR improved scores on multi-faceted queries — my domain involves similar queries because...").
+Name the chunking configuration you would try first and explain why. Choose a retrieval method (similarity search, MMR, or metadata filtering) and identify a feature of your corpus that supports that choice. Refer to a specific observation from your experiment. For example, “For the same question, Run 1 retrieved ___ and Run 3 retrieved ___. That matters for my documents because ___.”
 
 ### Part 2: Peer Reply (~10 min)
 

@@ -15,15 +15,15 @@ These reading guides accompany the assigned sources for each chapter of Module 4
 
 **Estimated study time:** ~15 minutes (Guo et al. Section 3) + ~10 minutes (targeted sections from Wooldridge & Jennings, Hutchins, Stone & Veloso)
 
-**Chapter connection:** These sources collectively establish why multi-agent architecture exists as a distinct engineering discipline — not as a fashionable complexity, but as a principled response to specific task properties that single agents cannot handle well. Read Guo et al. Section 3 first; use the other sources to ground its claims in foundational theory.
+**Chapter connection:** The lesson gives five reasons to test a multi-agent design. Read Guo et al. Section 3 first to see how agents share work. Use the other sources to connect the engineering choices to earlier research on coordination.
 
 ---
 
 ### Overview
 
-Guo et al. (2024) define LLM-based multi-agent systems as networks of individual language models that perceive inputs, reason about tasks, and take coordinated actions on complex, decomposable problems. Their survey documents where these systems succeed, where they fail, and — critically — when a single well-designed agent is the better architectural choice. This last point is as important as the first two: the five conditions that justify multi-agent architecture are not generic virtues; they are specific task properties, each of which makes the coordination cost worthwhile.
+Guo et al. (2024) describe how LLM-based agents take on roles, communicate, and coordinate. Look for what one agent sends and what the next agent does with it. Section 2.2 compares single-agent and multi-agent systems.
 
-The theoretical foundations come from three decades of prior work. Wooldridge and Jennings (1995) identified sociability — the capacity of agents to interact with one another — as one of the four defining properties of agency. Hutchins (1995) showed that complex cognitive work in human organizations is routinely distributed across individuals and artifacts, with no single participant holding all relevant information. Stone and Veloso (2000) formalized the coordination mechanisms and communication protocols that enable multi-agent systems to work as coherent wholes. Guo et al. translate these theoretical foundations into the engineering vocabulary of LLM-based systems.
+The earlier readings offer three ways to examine the same workflow. Wooldridge and Jennings describe an agent’s ability to interact. Hutchins examines how people and shared artifacts support a task. Stone and Veloso examine how agents coordinate. In the lab, look for a handoff, a shared record, and a rule for deciding who acts next.
 
 ---
 
@@ -31,14 +31,14 @@ The theoretical foundations come from three decades of prior work. Wooldridge an
 
 | Term | Working Definition |
 |---|---|
-| **Multi-agent system (MAS)** | A computational architecture in which multiple autonomous AI agents, each with distinct roles and capabilities, collaborate to accomplish tasks no single agent could handle efficiently alone |
-| **Sociability** | Wooldridge & Jennings' fourth agent property: the capacity of an agent to interact with other agents using defined communication protocols — the foundational prerequisite for multi-agent coordination |
+| **Multi-agent system (MAS)** | Two or more agents that interact. The systems in this module cooperate on a shared task. |
+| **Sociability** | Wooldridge and Jennings call this social ability. An agent can interact with other agents and potentially with people. |
 | **Distributed cognition** | Hutchins' (1995) framework: complex cognitive work is distributed across multiple actors and artifacts rather than concentrated in a single mind; a theoretical antecedent to MAS design |
 | **Decomposability** | The property of a task that allows it to be divided into distinct sub-tasks that can be assigned to and executed by specialized agents independently or with managed dependencies |
-| **Context window limitation** | A single agent's inability to process more information simultaneously than its context window allows — one of the five conditions that justify MAS |
-| **Task specialization** | The condition where sub-tasks benefit from different expertise, prompting strategies, or tool sets — requiring specialized agents rather than a generalist |
+| **Context window limitation** | A model can process only a limited amount of information in one request. |
+| **Task specialization** | Subtasks can call for different expertise, prompts, or tools. |
 | **Parallel execution** | The condition where independent sub-tasks can run simultaneously across multiple agents, reducing total task completion time |
-| **Cross-agent quality control** | The condition where one agent generates output and a separate critic agent reviews it — a structural check-and-balance that a single agent cannot apply to its own output |
+| **Cross-agent quality control** | One agent checks another agent’s work against criteria such as accuracy or source support. |
 | **Coordination overhead** | The additional token cost, latency, and engineering complexity introduced by inter-agent communication — the price paid for MAS capabilities |
 | **Inter-agent communication** | The mechanism by which agents exchange information, results, and instructions — ranging from shared state objects (LangGraph) to conversation messages (AutoGen) |
 
@@ -48,29 +48,29 @@ The theoretical foundations come from three decades of prior work. Wooldridge an
 
 **Section A — Guo et al. (2024): Section 3 — LLM-Based Multi-Agent Systems**
 
-1. Guo et al. define LLM-based multi-agent systems as networks where individual language models "perceive inputs, reason about tasks, and take actions." What is the precise technical mechanism by which one LLM-based agent communicates with another? Identify the two primary communication modes described in the survey and explain when each is appropriate.
+1. Choose two communication structures from Guo §3.3. For each, explain how one agent’s result reaches another and when the structure would help.
 
-2. Section 3 identifies the conditions under which a multi-agent architecture is justified over a single-agent design. Restate each of the five conditions in the form: "When [task property], a MAS is justified because [causal mechanism]." This restatement forces you to identify not just what the condition is but why it makes MAS the appropriate choice.
+2. For each of the five conditions in the chapter table, explain how a team could help and what additional coordination it would require.
 
-3. Guo et al. note that "coordination adds cost and complexity, so it should only be considered when the task has specific requirements." What specific empirical evidence do they cite to support the claim that a poorly designed MAS can underperform a well-designed single agent? What task properties correlate most strongly with MAS underperformance?
+3. Guo §2.2 compares single-agent and multi-agent systems. Choose an application from §4. What evidence would convince you that a team performs better than one agent on that task?
 
-4. Section 4 (skim) describes applications of LLM-based MAS across domains including software engineering, scientific research, and social simulation. For each domain, identify one specific task property (from the five-condition table in the chapter lesson) that makes multi-agent architecture appropriate. Do not list generic advantages — connect each application's specific structure to a specific condition.
+4. For software engineering, scientific research, and social simulation (§4), identify one task that fits a condition in the chapter table. Explain the connection in each case.
 
-5. Guo et al. identify agent communication as a key design decision in MAS architecture. What is the difference between a system where agents share a centralized state object and a system where agents exchange natural language messages? What are the debugging implications of each approach?
+5. Compare two implementations: agents update a shared record, or they exchange messages directly. What would you log in each case to trace a handoff that failed?
 
 **Section B — Foundational Theory: Wooldridge & Jennings, Hutchins, Stone & Veloso**
 
-6. Wooldridge and Jennings (1995) define sociability as the capacity to interact with other agents "using an agent communication language." In an LLM-based MAS, what serves as the agent communication language? How does this differ from the formal ACL (Agent Communication Language) frameworks of the 1995 era?
+6. Wooldridge and Jennings discuss agent communication languages. Identify one lab handoff where the receiving agent acts on what it receives. Compare that exchange with the use of a formal agent communication language (ACL).
 
-7. Hutchins (1995) argues that complex cognitive work in organizations is routinely distributed across individuals and artifacts. Identify one specific structural parallel between Hutchins' distributed cognition framework and the architecture of a LangGraph supervisor-worker system. Be precise: which component of the MAS corresponds to which element of Hutchins' model?
+7. In Hutchins’ example, identify one participant and one artifact. What plays a similar role in a LangGraph supervisor-worker workflow? Where does the comparison break down?
 
-8. Stone and Veloso (2000) present a taxonomy of coordination mechanisms. Identify two coordination mechanisms from their taxonomy and map each to one of the four coordination architecture patterns described in Chapter 2. This mapping demonstrates that the contemporary MAS patterns are instantiations of principles established decades earlier.
+8. Choose two coordination mechanisms from Stone and Veloso. Preview the four patterns in the Chapter 2 table. Which pattern best matches each mechanism, and why?
 
 ---
 
 ### Critical Thinking Prompts
 
-- Guo et al. argue that "a well-designed single agent will often outperform a poorly designed multi-agent system." What does this claim imply about the relationship between architectural choice and implementation quality? Is the five-condition justification table sufficient to determine whether MAS is warranted, or is it necessary but not sufficient?
+- Suppose a well-designed single agent outperforms a team on the same task. What does that tell you about implementation quality? Explain what the five conditions help you predict and what you still need to measure.
 
 - Hutchins' distributed cognition framework was developed to describe human organizations, not computational systems. What limitations arise when applying a human-organization framework to LLM-based MAS? Which aspects of human coordination does the framework illuminate for MAS design, and which aspects does it fail to predict?
 
@@ -79,19 +79,19 @@ The theoretical foundations come from three decades of prior work. Wooldridge an
 ## Reading Guide 2 — Chapter 2: How Do Agents Coordinate With One Another?
 
 **Sources covered:**
-- Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *Autonomous Robots, 8*(3), 345–383. *(Section 3 — coordination mechanisms)*
+- Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *Autonomous Robots, 8*(3), 345–383. *(Section 3, organization of the survey)*
 - Wu, Q., et al. (2024). AutoGen: Enabling next-gen LLM applications via multi-agent conversations. *First Conference on Language Modeling*. *(Coordination model)*
 - Hong, S., et al. (2024). MetaGPT: Meta programming for a multi-agent collaborative framework. *ICLR 2024*. *(Sections 1 and 3 — role specification and pipeline architecture)*
 
 **Estimated study time:** ~20 minutes (Hong et al. Sections 1 and 3) + ~15 minutes (Stone & Veloso Section 3) + ~15 minutes (Wu et al. coordination model sections)
 
-**Chapter connection:** Hong et al.'s MetaGPT paper is Reading 3 — the primary source for this chapter. It provides a concrete instantiation of the role-based sequential pipeline pattern that directly informs your the Guided Lab (Phase 1, role specification). Read it first; then use Stone & Veloso to situate the four patterns in classical MAS theory.
+**Chapter connection:** Read Hong et al. first. Its software team provides an example for Phase 1 of the Guided Lab, where you specify roles and handoffs. Compare that workflow with coordination in the other two readings.
 
 ---
 
 ### Overview
 
-The four coordination architecture patterns — Hierarchical Supervisor-Worker, Peer Collaboration Network, Role-Based Sequential Pipeline, and Market-Mechanism Allocation — are not stylistic choices. Each embeds specific assumptions about task decomposability, information flow, and failure tolerance. The wrong pattern for a task structure produces coordination failures that cannot be remediated by prompt engineering; they require architectural redesign. Hong et al.'s MetaGPT provides the defining implementation of the role-based sequential pipeline: a system where agents represent structured professional roles (product manager → architect → engineer → tester), each with precisely defined input-output interfaces. This design principle — role clarity, interface specification, handoff conditions — is the operational core of your the Guided Lab (Phase 1, role specification).
+When you choose among the four patterns, consider who has the information to act, which steps depend on each other, and what can still run if a handoff fails. Use Figure 3 in Hong et al. to follow a design through MetaGPT’s five roles. Section 3.2 shows how a shared message pool lets an agent consult earlier work. In Phase 1 of the Guided Lab, specify each role’s responsibility, input, output, and handoff condition.
 
 ---
 
@@ -101,42 +101,42 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 |---|---|
 | **Hierarchical Supervisor-Worker** | Coordination pattern where a central supervisor holds full task context, decomposes the task, delegates to specialized workers, and synthesizes their outputs; centralized authority, top-down communication |
 | **Peer Collaboration Network** | Coordination pattern where agents communicate horizontally with no central coordinator; global behavior emerges from collective interaction; used in AutoGen's conversation model |
-| **Role-Based Sequential Pipeline** | Coordination pattern where each agent receives the prior agent's output as input and passes its own output forward; one-directional communication; used in MetaGPT |
-| **Market-Mechanism Allocation** | Coordination pattern where tasks are posted to a shared queue and worker agents claim tasks based on capability and load; a broker mediates assignment; highest coordination overhead |
+| **Role-Based Sequential Pipeline** | In the basic pattern, each stage sends its output to the next. Some implementations also give later stages access to earlier artifacts. |
+| **Market-Mechanism Allocation** | Workers can compete for new assignments by bidding. A manager uses the bids to allocate each task. |
 | **Input-output interface** | The precise specification of what data format an agent receives as input and produces as output — the contract between adjacent pipeline stages |
 | **Handoff condition** | The criterion that determines when an agent's task is complete and its output ready to pass to the next agent — must be concrete and evaluable, not subjective |
 | **Bottleneck** | A structural failure point in hierarchical patterns where the supervisor's processing speed or decomposition quality limits the entire system's throughput and correctness |
 | **Emergent behavior** | Behavior in peer collaboration networks that is not specified in any individual agent's design but arises from the collective interaction of agents — difficult to predict and debug |
-| **Contract net protocol** | A classical MAS coordination mechanism (Stone & Veloso) in which tasks are advertised and agents bid for them — the theoretical precursor to the market-mechanism allocation pattern |
-| **Role specification** | The complete definition of an agent's responsibility, input format, output format, handoff condition, and position-specific failure modes — the design artifact that MetaGPT and the Guided Lab (Phase 1, role specification) both require |
+| **Contract net protocol** | In Smith’s protocol, a manager announces a task, receives bids, and awards the work. |
+| **Role specification** | A description of a role’s responsibility, inputs, outputs, handoff condition, and likely failure modes. Use these fields in Phase 1 of the Guided Lab. |
 
 ---
 
 ### Guiding Questions
 
-**Section A — Hong et al. (2024): MetaGPT — Sections 1–2**
+**Section A — Hong et al. (2024): MetaGPT, Sections 1 and 3**
 
-1. MetaGPT defines agents as representing structured professional roles. What is the precise technical mechanism by which MetaGPT enforces role boundaries — preventing, for example, the architect agent from performing the work assigned to the engineer agent? How does this enforcement mechanism differ from relying on prompt instructions alone?
+1. What work does MetaGPT assign the Architect? Which artifacts does that role receive and produce? What could go wrong if the model writes outside its assigned role?
 
-2. Each MetaGPT role has a defined input format and output format (a "schema"). Why does Hong et al. argue that specifying these schemas is necessary for reliable pipeline execution? What class of coordination failure occurs when input-output schemas are left implicit?
+2. Pick a handoff between two MetaGPT roles. What does the receiving role expect to find in the output? Give an example of what the team can check about the format and what it must still check about the content.
 
-3. MetaGPT's pipeline flows from product manager → architect → engineer → tester. Map this sequence onto the Role-Based Sequential Pipeline pattern from the chapter lesson: identify which pattern properties (one-directional communication, sequential dependency, stage-level failure propagation) are instantiated in each stage transition of MetaGPT's design.
+3. Follow one artifact through Figure 3. Which role produces it, and which role depends on it? Where does the shared message pool give a later role access to earlier work?
 
 4. Hong et al. evaluate MetaGPT on software engineering benchmarks. What specific task properties of software engineering make the role-based sequential pipeline the appropriate coordination pattern? Would a peer collaboration network be a better choice for the same task — why or why not?
 
 5. The MetaGPT paper describes a "shared message pool" that stores all agents' outputs for cross-reference. How does this shared message pool differ from the strict one-directional pipeline described in the chapter lesson's Pattern 3 definition? Does this make MetaGPT a hybrid of two patterns?
 
-**Section B — Stone & Veloso (2000): Section 3 — Coordination Mechanisms**
+**Section B — Stone & Veloso (2000): Section 3, Organization of the Survey**
 
-6. Stone and Veloso define coordination as "the process by which an agent reasons about its local actions and the anticipated actions of others." How does this definition apply differently to the four coordination patterns? For which pattern is coordination most implicit (agents do not need to model others' actions explicitly), and for which is it most explicit?
+6. In Section 3, Stone and Veloso organize systems by differences among agents and by whether they communicate. Choose two course patterns. In each, what information does one agent need from another before it can act?
 
-7. The contract net protocol (Stone & Veloso) involves task advertisement, agent bidding, and broker assignment. How does the market-mechanism allocation pattern in modern LLM-based MAS implement or depart from the classical contract net protocol? What practical constraints of LLM-based agents (token cost, latency, no formal bidding language) modify its implementation?
+7. In [Smith’s contract net](https://doi.org/10.1109/TC.1980.1675516), a manager announces a task and chooses among bids. What should workers include so the manager can compare bids? How might the time or cost of collecting them affect your design?
 
-8. Stone and Veloso distinguish between tightly coupled and loosely coupled multi-agent systems. Map each of the four coordination patterns onto this dimension: which patterns are tightly coupled, which are loosely coupled, and what implications does coupling level have for fault tolerance and system scalability?
+8. Compare the four patterns in terms of dependencies. For each, name one dependency and explain which work could continue if it were unavailable. How might that affect reliability as the system grows?
 
 **Section C — Wu et al. (2024): AutoGen's Coordination Model**
 
-9. AutoGen's coordination model uses conversational message exchange rather than a structured state schema. What coordination pattern does this most closely resemble — hierarchical, peer collaboration, sequential pipeline, or market-mechanism? Justify your answer by mapping AutoGen's architecture to the pattern's defining properties.
+9. Compare two agents exchanging messages directly with Wu et al.’s group chat, where a manager can select the next speaker. Who controls each turn? Which course pattern best describes each arrangement, and why?
 
 10. AutoGen's termination condition is defined as a function applied to incoming messages (e.g., `is_termination_msg=lambda x: 'APPROVED' in x.get('content', '')`). What coordination risk does this termination mechanism introduce if the 'APPROVED' string appears in a context that does not represent genuine task completion?
 
@@ -144,7 +144,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 
 ### Critical Thinking Prompts
 
-- The chapter lesson states that choosing the wrong coordination pattern "produces coordination failures that cannot be remediated by prompt engineering." Construct a concrete scenario where a practitioner applies the Hierarchical Supervisor-Worker pattern to a task that actually requires a Peer Collaboration Network, and describe the specific coordination failure that would result and why prompt revision cannot fix it.
+- Describe a task where a supervisor becomes a bottleneck and peers could coordinate directly. Which handoff causes the delay? Explain what changing the instructions might improve and what would require changing who can talk to whom.
 
 - MetaGPT's role-based sequential pipeline was designed for software engineering tasks. Identify a professional workflow from your own domain where the same pattern would be appropriate, and one where it would be inappropriate, explaining the specific task-structure property that makes the pattern fit or fail in each case.
 
@@ -168,9 +168,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 
 ### Overview
 
-The three frameworks — LangGraph, AutoGen, and CrewAI — embody different design philosophies about the fundamental architecture of multi-agent coordination. LangGraph externalizes state into a typed, shared schema and routes agent execution through a compiled graph with explicit conditional edges. AutoGen treats coordination as a conversation between agents, with routing determined by message content and termination conditions. CrewAI abstracts coordination behind natural-language role and goal definitions, trading implementation flexibility for development speed. These are not equivalent tools with different syntax — they reflect different tradeoffs between observability, customizability, and developer accessibility.
-
-Guo et al. (2024) provide a critical lens: high-level framework abstractions can obscure coordination dynamics and make debugging difficult when systems fail. Their recommendation — full execution logging at every agent invocation, message pass, and state transition — directly motivates the structured logging requirement in the Guided Lab (Phase 2, logging step) and the execution log analysis in Peer Discussion.
+The three frameworks make different parts of a workflow visible. LangGraph shows nodes and routes. The AutoGen reading shows agents exchanging messages. CrewAI names each role, goal, and task. To explain a failure in any of them, trace what one agent produced and what the next one actually received. Phase 2 of the Guided Lab puts this into practice with handoff logs.
 
 ---
 
@@ -178,16 +176,16 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 
 | Term | Working Definition |
 |---|---|
-| **StateGraph** | LangGraph's primary API object; a directed graph where nodes are agent functions and edges define execution flow; state is a shared TypedDict passed through all nodes |
-| **TypedDict state schema** | LangGraph's mechanism for defining the shared state object — a typed Python dictionary whose fields are explicitly declared; every node reads from and writes to this shared object |
+| **StateGraph** | A LangGraph builder for connecting nodes that read and update state. |
+| **TypedDict state schema** | In the lab, a Python TypedDict names the fields held in state. Declaring a field does not check its value at runtime. |
 | **add_node()** | LangGraph API call that registers an agent function as a named node in the StateGraph |
-| **add_edge()** | LangGraph API call that creates a deterministic directed edge between two nodes — always routes from source to target |
-| **add_conditional_edges()** | LangGraph API call that creates a routing function — a Python function that inspects the current state and returns a string key indicating the next node |
+| **add_edge()** | Connects a source node to a fixed destination. |
+| **add_conditional_edges()** | Registers a routing function. Its result selects the next destination. |
 | **compile()** | LangGraph API call that validates the graph structure and returns an executable application object |
 | **AssistantAgent** | AutoGen's primary agent class; an LLM-backed agent with a defined system message; communicates via natural language messages |
 | **UserProxyAgent** | AutoGen's human-proxy agent class; manages termination conditions and may initiate conversations or relay human input |
 | **Conversation history** | AutoGen's implicit state model; context is maintained as a growing list of message objects rather than a typed state schema |
-| **Process.sequential** | CrewAI's execution mode in which agents execute in a fixed order; equivalent to the role-based sequential pipeline pattern |
+| **Process.sequential** | Runs the crew’s tasks in their listed order. Each task has an assigned agent. In the project, a Python loop outside the crew controls revisions. |
 | **Observability** | The degree to which a framework exposes the internal state and communication trace of a running multi-agent system — critical for debugging and audit |
 | **Conditional edge routing** | A LangGraph mechanism where a Python function inspects the current state and returns a string key that maps to the next node — enabling dynamic, state-dependent control flow |
 
@@ -197,9 +195,9 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 
 **Section A — LangGraph Documentation: Multi-Agent Architectures and Multi-Agent Supervisor**
 
-1. LangGraph's documentation describes the StateGraph as the central architectural unit. What is the precise role of the state schema in LangGraph's execution model — what does it enable that would be impossible without a typed, shared state object? Trace the state object's lifecycle through a two-node supervisor-worker graph from graph initialization to final response.
+1. Trace one state field from a supervisor to a worker. Who writes it, who reads it, and what should the workflow do if the field is empty?
 
-2. The documentation distinguishes between `add_edge()` (deterministic) and `add_conditional_edges()` (dynamic). Provide a concrete example of a routing decision in a multi-agent system that requires conditional routing rather than deterministic routing, and explain why the conditional edge is architecturally necessary rather than a convenience.
+2. Compare a fixed edge with a conditional edge. In the lab, which Critic outcomes lead to another Analyst draft, and which end the run? Explain how the revision count affects that decision.
 
 3. The Multi-Agent Supervisor documentation describes a supervisor-worker pattern. In this pattern, the supervisor node calls an LLM to determine which worker to invoke next. What is the specific risk of letting the LLM decide routing, compared to implementing routing as a deterministic Python function? Under what conditions is LLM-based routing justified despite this risk?
 
@@ -209,15 +207,17 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 
 **Section B — AutoGen (Wu et al., 2024): Sections 1–3**
 
-6. AutoGen's architecture uses AssistantAgent and UserProxyAgent as its two primary agent types. What is the functional role of the UserProxyAgent in a pure automation context (human_input_mode='NEVER')? If there is no human in the loop, what does the UserProxyAgent actually do in the coordination sequence?
+6. In Wu et al.’s example, what does the UserProxyAgent do, and when can it involve a person? Compare its role with the AssistantAgent’s role in the same conversation.
 
-7. AutoGen maintains coordination through conversation history — a growing list of message objects shared across agents. Compare this to LangGraph's typed StateGraph: what does AutoGen's conversation model make easier for the developer, and what does LangGraph's explicit state schema make easier? For which framework is debugging a mid-execution routing failure easier, and why?
+7. Follow a handoff in the AutoGen conversation and in the LangGraph example. Which messages or state fields does the receiving agent see? What would you inspect in each system if an expected detail were missing?
 
-8. AutoGen's termination condition is implemented as a lambda function applied to incoming messages. What is the engineering trade-off between termination-by-message-content (AutoGen's approach) and termination-by-state-field (LangGraph's approach)? Which approach is more robust to unexpected agent outputs that accidentally trigger or fail to trigger termination?
+8. Compare a chat that stops when a message contains APPROVED with the lab’s rule for the Critic’s first nonblank line. How would each handle “NOT APPROVED”? Which message or value would you inspect to explain the result?
 
-**Section C — Guo et al. (2024): Framework Observability Critique**
+**Section C: Handoff logging (course exercise; Guo et al. provide background)**
 
-9. Guo et al. recommend that "production deployments instrument multi-agent systems with full execution logging — recording every agent invocation, every message passed, and every state transition." What specific class of coordination failure is invisible without this logging? Give one concrete example of a failure that a developer would not be able to diagnose from the final output alone but would be immediately identifiable in a full execution log.
+9. The final report is missing evidence. Which entries in your lab log would help you tell whether the Researcher supplied the evidence and whether the Analyst received it? What would you still need to inspect?
+
+**Section D: CrewAI processes**
 
 10. CrewAI's abstraction model allows agent roles and goals to be specified in natural language (e.g., `role='Researcher'`, `goal='Gather and summarize relevant information'`). What does this level of abstraction make difficult to control precisely, and what does it make easier? Under what deployment context would CrewAI's natural-language specification be preferable to LangGraph's explicit Python-based routing?
 
@@ -234,20 +234,20 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 ## Reading Guide 4 — Chapter 4: Coordination Failure Taxonomy — The MAST Framework
 
 **Sources covered:**
-- Cemri, M., et al. (2026). Why do multi-agent LLM systems fail? *Advances in Neural Information Processing Systems, 38*. *(Sections 1 and 4 — MAST taxonomy)*
+- Cemri, M., et al. (2025). Why do multi-agent LLM systems fail? *Advances in Neural Information Processing Systems, 38*. *(Sections 1 and 4 — MAST taxonomy)*
 - Wooldridge, M., & Jennings, N. R. (1995). Intelligent agents: Theory and practice. *(Coordination and cooperation sections)*
-- Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *(Section 3 — coordination mechanisms)*
+- Stone, P., & Veloso, M. (2000). Multiagent systems: A survey from a machine learning perspective. *(Section 3, organization of the survey)*
 - Wu, Q., et al. (2024). AutoGen. *(Failure analysis sections)*
 
 **Estimated study time:** ~20 minutes (Cemri et al. Sections 1 and 4) + ~15 minutes (targeted sections from Wooldridge & Jennings, Stone & Veloso)
 
-**Chapter connection:** Cemri et al. (2026) is Reading 4 — the primary source for this chapter. Their MAST (Multi-Agent System Failure Taxonomy) framework is the diagnostic instrument you will apply in the Peer Discussion (failure-mode analysis) task. Read Sections 1 and 4 carefully; the 14 failure modes and 3 categories are the vocabulary your diagnosis report must use.
+**Chapter connection:** Reading 5 introduces the terms for your peer discussion. For the workflow you propose, identify at least two MAST failure modes and describe a structural mitigation for each. If you also suggest a change to the prompt, explain what could still go wrong.
 
 ---
 
 ### Overview
 
-Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to address a systematic gap in the MAS literature: most work describes what multi-agent systems can do, but few papers systematically classify how and why they fail. MAST organizes 14 unique failure modes into three categories: (i) system design issues — failures arising from flawed architectural choices; (ii) inter-agent misalignment — failures arising from miscommunication or conflicting objectives between agents; and (iii) task verification failures — failures in the mechanisms that check whether sub-tasks were completed correctly before handoff. Many failures are caused by the architecture, such as missing termination logic, a poorly specified role, or a verification step that was never added. Structural fixes enforce a correction. Prompt-level fixes, such as adding completion criteria to a task prompt, can reduce a failure's likelihood but do not guarantee it will not occur.
+Cemri et al. group 14 observed failure modes under system design, inter-agent misalignment, and task verification. Use the trace to tell them apart. For example, a Critic might skip a check entirely or perform the check and reach the wrong conclusion. Those failures call for different fixes. A prompt can specify what to check. A workflow can require the Critic to record its evidence before the draft moves on.
 
 ---
 
@@ -268,17 +268,17 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 
 ### Guiding Questions
 
-**Section A — Cemri et al. (2026): Sections 1 and 4 — MAST Taxonomy**
+**Section A — Cemri et al. (2025): Sections 1 and 4 — MAST Taxonomy**
 
 1. Cemri et al. organize MAST failures into three categories: system design issues, inter-agent misalignment, and task verification failures. For each category, identify the pipeline design phase at which preventive interventions are most effective — design time, implementation time, or runtime — and justify your answer.
 
-2. The chapter lesson emphasizes that coordination failures "require architectural intervention" and "cannot be fixed by prompt engineering." Using the MAST taxonomy's three categories, explain why this claim holds for each category. For which category is the boundary between a "prompt fix" and a "structural fix" most ambiguous, and why?
+2. Choose one failure mode. When could you prevent it, and when could you detect it? What might clearer instructions improve? What could the workflow check?
 
-3. MAST identifies task verification failures as a distinct category. What specific mechanism is missing when a task verification failure occurs — what should the architecture provide that it does not? Design one concrete structural mechanism that would prevent a task verification failure in a sequential three-stage pipeline.
+3. Compare a system that omits a check with one that performs the check incorrectly. Give one example of each. What evidence would help you distinguish them?
 
-4. Section 4 of Cemri et al. describes the MAST-Data methodology — a systematic approach to classifying execution failures using the 14-mode taxonomy. What evidence does the paper provide for the claim that these 14 modes cover a comprehensive range of real-world MAS failures? What methodology was used to validate the taxonomy's coverage?
+4. Read the summary in Section 1. How did the authors develop MAST and check whether annotators applied its labels consistently? Sections 3.1 and 3.2 give more detail. What would you still need to check before using those labels in a different system?
 
-5. Cemri et al. distinguish "system design issues" from "inter-agent misalignment." A critic keeps rejecting the analyst's output, so the pipeline never ends. Which MAST mode and category fit best (consider Step Repetition vs. Unaware of Termination Conditions), and what is the structural fix?
+5. An Analyst changes the draft after each rejection. The workflow checks for approval but never checks how many revisions have finished. Which failure mode best explains why execution continues? Where would you enforce a stop?
 
 **Section B — Classical Theory: Wooldridge & Jennings and Stone & Veloso**
 
@@ -286,7 +286,7 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 
 7. Stone and Veloso (2000) describe the "joint intentions" problem: for agents to coordinate effectively, they must share not just goals but also a model of each other's intentions and capabilities. How does this problem manifest as an inter-agent misalignment failure in an LLM-based MAS? Specifically, what happens when two agents have different implicit assumptions about the format of the handoff output?
 
-8. Stone and Veloso identify "coherence" — the global behavior of the system appearing consistent and coordinated from an outside observer — as a key MAS property. What specific MAST failure mode most directly threatens system coherence, and what structural mechanism (from LangGraph's API) most directly enforces it?
+8. Choose a failure mode that could make a final report inconsistent. Which handoff would you examine, and what would count as evidence? Explain how individually plausible actions could lead to an incoherent team result.
 
 ---
 
@@ -301,7 +301,7 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 ## Reading Guide 5 — Chapter 5: Evidence-Based Benchmarking — When Does Multi-Agent Add Value?
 
 **Sources covered:**
-- Gao, M., et al. (2025). Single-agent or Multi-agent Systems? Why Not Both? arXiv:2505.18286. (Reading 5)
+- Gao, M., et al. (2025). Single-agent or Multi-agent Systems? Why Not Both? arXiv:2505.18286.
 - Optional: Wu et al. (2024) AutoGen and Hong et al. (2024) MetaGPT, evaluation sections, as examples of published benchmarking.
 
 **Estimated study time:** ~25 minutes (Gao et al.) + optional  ~15 minutes
@@ -312,7 +312,7 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 
 ### Overview
 
-Chapter 5 asks an empirical question: for a given task, does a multi-agent system produce better outcomes than a single agent, and at what cost? Gao et al. find that multi-agent systems can solve tasks single agents cannot, that the gap narrows as models improve, and that on simple tasks multi-agent systems can underperform. Evaluation covers task accuracy, total token consumption, wall-clock latency (mean, P90, P99), and coordination overhead (coordination share and relative token cost, defined in the lesson).
+Gao et al. compared teams and single agents on specific benchmarks. A team’s advantage varied with the task and the underlying model. Use four measures from the lesson to interpret a comparison: task accuracy, total tokens, elapsed time, and coordination overhead. Keep the two token calculations separate.
 
 ---
 
@@ -321,49 +321,49 @@ Chapter 5 asks an empirical question: for a given task, does a multi-agent syste
 | Term | Working Definition |
 |---|---|
 | **Coordination share** | Tokens spent on agent-to-agent communication (delegating, checking in, combining results) ÷ total tokens used | 
-|  **Relative token cost** | Multi-agent total tokens − single-agent total tokens) ÷ single-agent total tokens |
+|  **Relative token cost** | (Multi-agent total tokens − single-agent total tokens) ÷ single-agent total tokens |
 | **Task accuracy rubric** | A defined scoring scale (1–5 in Module 4) for evaluating output quality: 1=incorrect/hallucinated; 2=partially correct; 3=correct but incomplete; 4=complete; 5=complete, well-structured, and evidence-grounded |
 | **Wall-clock latency** | The elapsed time from first agent invocation to final response delivery — includes all inter-agent communication, LLM inference calls, and state transitions |
 | **Single-agent ReAct baseline** | A single advanced ReAct agent using the same underlying LLM as the multi-agent pipeline — the controlled comparison condition for benchmarking MAS value |
 | **Qualified recommendation** | An evidence-based conclusion that states whether MAS is warranted for the tested task class, cites specific metric values, acknowledges limiting conditions, and specifies threshold values that would change the recommendation |
-| **Selection bias in benchmarks** | Guo et al.'s critique: MAS evaluations tend to be conducted on tasks specifically chosen because they decompose well into sub-tasks — producing results that overstate MAS generalizability |
+| **Selection bias in benchmarks** | A result from tasks that divide neatly into stages may give a misleading picture of performance on tasks that require a different kind of reasoning. |
 | **Coordination overhead breakeven** | The task accuracy improvement at which the coordination overhead ratio is justified; if MAS accuracy > single-agent accuracy by less than [threshold], the coordination cost is not worthwhile |
 
 ---
 
 ### Guiding Questions
 
-**Section A**
+**Section A: Gao et al. and the course benchmark**
 
 1. Gao et al. report that the multi-agent advantage narrows as LLMs improve. What does this imply for a benchmark run once on a current model? How might the result change with a weaker or stronger model?
 2. The paper finds multi-agent systems can underperform single agents on simple tasks. Which of the five justification conditions from Chapter 1 would you check first, and why?
 3. Why must the single-agent baseline use the same model and topic as the multi-agent system? What would the comparison measure if it did not?
-4. Using your Project results, compute coordination share and relative token cost. Which one changes your recommendation more, and why?
+4. Use the team and single-agent token totals to calculate relative token cost. What additional count would you need for coordination share? Explain how each measure could affect your recommendation.
 5. Write one qualified recommendation and one "both have merits" hedge for the same result. Identify the three elements the recommendation contains that the hedge lacks.
 
 
 
-**Section B — Hong et al. (2024): MetaGPT Evaluation and Benchmarking Methodology**
+**Section B: Interpreting published comparisons (Hong et al., optional example)**
 
-4. MetaGPT is evaluated on HumanEval and SWE-bench — established software engineering benchmarks. Why does the choice of evaluation benchmark affect the generalizability of conclusions about MAS value? What property of HumanEval and SWE-bench specifically favors a sequential pipeline architecture?
+6. Hong et al. report code-generation results on HumanEval and MBPP. What do these tests check? What would you measure before relying on a similar workflow for another task?
 
-5. MetaGPT's evaluation compares its multi-agent pipeline against single-agent GPT-4 and against other MAS frameworks (e.g., ChatDev). What is the methodological advantage of comparing against other MAS frameworks, beyond comparing only against a single-agent baseline?
+7. What can you learn by comparing MetaGPT with another team, such as ChatDev? What would you need to hold fixed to attribute a difference to a particular design choice?
 
-**Section C — Guo et al. (2024): Critical Evaluation Methodology**
+**Section C: Course questions on benchmark design**
 
-6. Guo et al. identify "selection bias" as a common problem in published MAS evaluations: benchmark tasks are chosen because they decompose well into sub-tasks, producing results that favor multi-agent architectures. Describe one concrete strategy for designing a benchmark that is resistant to this selection bias. What properties should the benchmark task set include to ensure that the evaluation is genuinely diagnostic?
+8. Suppose a benchmark includes only tasks that divide neatly into subtasks. What other tasks would you add to test whether a team’s advantage holds?
 
-7. The chapter lesson specifies that the Project (qualified recommendation) requires a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." What is the analytical difference between a qualified recommendation and a hedge? Write one example of each for the following result: multi-agent pipeline scores 4.1/5 accuracy vs. single agent's 3.8/5 accuracy, with a coordination overhead ratio of 280%.
+9. The chapter lesson specifies that the Project (qualified recommendation) requires a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." What is the analytical difference between a qualified recommendation and a hedge? Write one example of each for the following result: multi-agent pipeline scores 4.1/5 accuracy vs. single agent's 3.8/5 accuracy, with a coordination overhead ratio of 280%.
 
-8. The coordination overhead ratio measures the token cost of coordination relative to the single-agent baseline. What additional cost dimensions are not captured by the coordination overhead ratio but are relevant to a production deployment decision? Name at least two and explain how they would be measured.
+10. Alongside relative token cost, what would you measure about latency, answer quality, and the work needed to maintain the system? Explain which matters most for the task you chose.
 
 ---
 
 ### Critical Thinking Prompts
 
-- Guo et al.'s critique of selection bias implies that most published results showing MAS outperforming single agents should be interpreted with caution. Does this mean that practitioners should default to single-agent architectures unless there is overwhelming empirical evidence for MAS? Or does the five-condition justification table (Chapter 1) provide sufficient non-empirical grounds for MAS selection in certain cases?
+- Consider a result from tasks chosen because they divide neatly into stages. What evidence would persuade you that the result applies to a task in your workplace?
 
-- The Project (baseline table) benchmark uses a single task instance run once for each configuration. What are the statistical limitations of a single-instance benchmark? What sample size and experimental design would be required to produce conclusions with sufficient statistical power to support a production deployment recommendation?
+- What can one run of each system tell you? Identify another task and a reason to repeat a task. What evidence would you need before acting on a small difference in scores?
 
 ---
 ---
@@ -383,64 +383,63 @@ Each quiz has **5 questions**. Two attempts are permitted; your best score is re
 
 ---
 
-**Question 1.** Guo et al. (2024) define LLM-based multi-agent systems as networks of agents that "perceive inputs, reason about tasks, and take actions" on complex, decomposable problems. A project manager asks whether to use a multi-agent system for drafting a one-page executive briefing. Which analysis most correctly applies Guo et al.'s framework?
+**Question 1.** A project manager wants a one-page briefing based on one short memo. It fits in the model’s context window, and the task calls for no independent review. Which design would you try first?
 
-A. A multi-agent system is appropriate because LLMs work best when their roles are divided — a researcher, a writer, and an editor are always better than a single generalist.
+A. Assign a specialist to each topic in the memo before combining their responses.
 
-B. A multi-agent system is likely not justified for this task: a one-page briefing does not exceed a single agent's context window, does not require parallel execution, and can be drafted and critiqued within a single advanced agent's ReAct loop — coordination overhead would add latency and token cost with no measurable quality benefit.
+B. Assign one agent to each writing stage to keep drafting and editing separate.
 
-C. A multi-agent system is appropriate because the briefing involves multiple domains of knowledge, which justifies task specialization even for short documents.
+C. Start with one agent to draft and review the briefing from the supplied memo.
 
-D. The decision cannot be made without knowing the underlying LLM's context window size, since context window capacity is the primary criterion for MAS selection.
-
----
-
-**Question 2.** Wooldridge and Jennings (1995) identify sociability as one of the four defining properties of an intelligent agent. In an LLM-based multi-agent system, which mechanism most directly implements sociability?
-
-A. The agent's ability to generate fluent natural language responses to user queries — a prerequisite for communicating with humans and other agents.
-
-B. The agent's capacity to exchange structured messages, shared state updates, or tool call results with other agents in the system, enabling coordinated action toward a shared objective.
-
-C. The agent's access to the internet and external APIs, which allows it to gather information on behalf of the multi-agent system.
-
-D. The agent's instruction-following capability — the ability to execute tasks specified by a supervisor agent without requiring clarification.
+D. Measure the context window first and use its size to choose how many agents to deploy.
 
 ---
 
-**Question 3.** A research team needs to analyze 500 scientific papers for a literature review. Each paper must be read, summarized, and have its key claims extracted before cross-paper synthesis. Which pair of conditions from the chapter's five-condition table most directly justifies a multi-agent architecture here?
+**Question 2.** Wooldridge and Jennings call the ability to interact with others social ability, or sociability. Which observation shows that two agents coordinated on a shared task?
 
-A. Task specialization and cross-agent quality control. 
+A. A writer follows a stored set of instructions to prepare its draft.
 
-B. Context window limitation and parallel execution. The corpus far exceeds any single context window, and per-paper extraction is independent, so subsets can be processed concurrently before synthesis. 
+B. A researcher queries an external database and displays the result.
 
-C. Scale beyond single-agent capability only, because 500 papers is simply a large workload. 
+C. A writer answers a reader’s question in clear, fluent language.
 
-D. Context window limitation only, because parallelism is a convenience rather than a justification.
-
-
----
-
-**Question 4.** Hutchins (1995) argues in *Cognition in the Wild* that complex cognitive work in human organizations is routinely distributed across individuals and artifacts, with no single participant holding all relevant information. Which structural property of a LangGraph supervisor-worker system most directly instantiates Hutchins' distributed cognition model?
-
-A. The supervisor agent uses an LLM to reason, which distributes cognition across the LLM's billions of parameters — a form of distributed representation analogous to distributed organizational knowledge.
-
-B. The shared state schema distributes information across all agents — no single agent holds the full task context simultaneously; the supervisor holds decomposition results, each worker holds only its sub-task, and the final response is assembled from all agents' contributions.
-
-C. The LangGraph framework itself distributes computation across multiple CPU cores during graph compilation, paralleling how human organizations distribute physical labor.
-
-D. The conditional edge routing function distributes decision-making between the supervisor agent and the Python runtime — a form of human-machine cognitive distribution.
+D. A researcher shares a finding and a writer uses it in the draft.
 
 ---
 
-**Question 5.** Guo et al. (2024) state that "coordination adds cost and complexity, so it should only be considered when the task has specific requirements that a single agent cannot handle well." A practitioner implements a four-agent system for a task that a single ReAct agent handles with 92% accuracy. The multi-agent system achieves 94% accuracy but requires 340% more tokens. Which response most correctly applies Guo et al.'s framework to this result?
+**Question 3.** A team is reviewing 500 papers that together exceed the available context window. Each paper can be summarized and its claims extracted independently. Synthesis begins after extraction. Which two conditions best fit this design?
 
-A. The multi-agent system is clearly superior because it achieves higher accuracy, and accuracy is the primary criterion for production deployment.
+A. Context window limitation and parallel execution.
 
-B. The result is ambiguous and requires additional context: the 2-percentage-point accuracy gain must be evaluated against the deployment context's cost sensitivity, latency requirements, and whether the accuracy gain exceeds the threshold that justifies 340% coordination overhead in this specific use case.
+B. Scale beyond one agent’s capacity and cross-agent quality control.
 
-C. The multi-agent system should be rejected because any coordination overhead ratio above 100% is economically unjustifiable in professional deployment.
+C. Context window limitation and task specialization.
 
-D. The multi-agent system is clearly inferior because the 340% token increase exceeds the 2-point accuracy gain on any reasonable cost-benefit metric.
+D. Task specialization and cross-agent quality control.
+
+---
+
+**Question 4.** In a LangGraph supervisor-worker system, which example best illustrates Hutchins’ idea that cognitive work can be distributed across people and the artifacts they use?
+
+A. Workers enter findings in a shared record that the supervisor consults to assemble the result.
+
+B. The supervisor’s model represents information across the parameters it uses to draft a plan.
+
+C. A routing function selects the next node by reading a condition in the program.
+
+D. The computer schedules work on several processors while the supervisor runs.
+
+---
+
+**Question 5.** A single ReAct agent achieves 92% accuracy. A four-agent team achieves 94% on the same test and uses 340% more tokens. What else would help you decide whether to use the team?
+
+A. Treat the additional tokens as messages between agents and optimize only their handoffs.
+
+B. Weigh the value of the accuracy gain against token costs and the response time the task allows.
+
+C. Estimate the token budget from the team’s accuracy and select the design with the higher score.
+
+D. Compare the percentage increase in tokens directly with the percentage-point gain in accuracy.
 
 ---
 
@@ -450,66 +449,65 @@ D. The multi-agent system is clearly inferior because the 340% token increase ex
 
 ---
 
-Question 1. A team must produce a weekly market report. Data collection, cleaning, analysis, and drafting must happen in that order, and each stage's output is a well-defined table or text that the next stage consumes. Which coordination pattern fits best, and what is its main failure point?
+**Question 1.** A team must produce a weekly market report. Data collection, cleaning, analysis, and drafting must happen in that order, and each stage's output is a well-defined table or text that the next stage consumes. Which coordination pattern fits best, and what is its main failure point?
 
-A. Peer Collaboration Network. It is flexible, but outputs can contradict each other. 
+A. Role-Based Sequential Pipeline. A cleaning error can carry into analysis and drafting.
 
-B. Role-Based Sequential Pipeline. The stages depend on each other in a fixed order. A failure at any stage propagates forward. 
+B. Hierarchical Supervisor-Worker. A supervisor can become a bottleneck when combining findings.
 
-C. Market-Mechanism Allocation. It scales best, but the broker is a single point of failure. 
+C. Peer Collaboration Network. Specialists may submit conflicting interpretations of the market data.
 
-D. Hierarchical Supervisor-Worker. It is the only pattern that supports centralized quality control.
-
----
-
-**Question 2.** Hong et al. (2024) describe MetaGPT's design principle of defining explicit input-output schemas for each agent role. A practitioner argues: "If we use capable LLMs, we don't need to specify schemas — the agents will figure out the format from context." Which response most precisely refutes this argument using Hong et al.'s framework?
-
-A. Capable LLMs are inconsistent in their output formats across runs, making implicit schemas unreliable regardless of model capability.
-
-B. Schema specification is not about LLM capability — it is about making inter-agent interfaces explicit and deterministic so that structural failures (parsing errors, format mismatches) are detectable at design time rather than discovered as silent runtime failures that corrupt downstream stages.
-
-C. Schemas are required by the LangGraph API — add_conditional_edges() cannot route correctly without typed schema fields to inspect.
-
-D. The practitioner is correct — with GPT-4 class models, implicit schemas are sufficient for most production use cases; explicit schemas are only necessary for smaller, less capable models.
+D. Market-Mechanism Allocation. Waiting for bids can delay the start of each assignment.
 
 ---
 
-**Question 3.** Stone and Veloso (2000) describe the contract net protocol as a coordination mechanism where tasks are advertised, agents bid for them, and a broker assigns them. The Market-Mechanism Allocation pattern in modern LLM-based MAS is described as "inspired by the contract net protocol." Which statement correctly identifies the most significant departure of modern LLM-based market-mechanism systems from the classical contract net protocol?
+**Question 2.** A developer suggests letting each MetaGPT role choose its own output format. What does an explicit input-output schema let the team agree on before a run and check during it?
 
-A. Modern systems use LLMs instead of rule-based agents, so the bidding logic is now probabilistic rather than deterministic — LLMs cannot provide formal bid values.
+A. Decide whether each reported finding is accurate by checking its field type.
 
-B. Modern systems typically lack a formal bidding language and structured bid evaluation mechanism; instead, task assignment is often based on capability declarations (system prompts) rather than dynamic, per-task competitive bids — eliminating the competitive allocation property that defines the classical protocol.
+B. Infer the handoff format from earlier examples and accept outputs that appear similar.
 
-C. Modern systems run on cloud infrastructure rather than distributed robotics systems, which changes the latency profile but not the fundamental coordination mechanism.
+C. Choose which role acts next by counting how many fields the output contains.
 
-D. Modern systems do not use a broker — the task queue is managed by the orchestration framework's scheduler, which assigns tasks randomly rather than based on agent capabilities.
-
----
-
-**Question 4.** The chapter lesson states that the Peer Collaboration Network pattern is appropriate for "tasks where interdependencies are complex, non-linear, or not fully known at design time." A practitioner is designing a system to coordinate three LLM agents working on an open-ended strategic planning problem where the agents' conclusions may influence each other's reasoning. Which specific failure risk of the Peer Collaboration Network pattern must the practitioner address before deployment?
-
-A. Sequential bottleneck — if one agent produces output faster than others, the pipeline will be rate-limited by the slowest agent, requiring load balancing.
-
-B. Supervisor overload — without a central coordinator, no agent can decompose the task effectively, producing agents that work on overlapping sub-problems.
-
-C. Emergent contradictory outputs — without explicit conflict resolution mechanisms, agents in a peer network may reach conclusions that contradict each other, and no architectural component exists to arbitrate; the system may present conflicting recommendations without a synthesis mechanism.
-
-D. Context window saturation — peer collaboration networks share all messages across all agents, rapidly filling each agent's context window and degrading performance.
+D. Define the fields each stage expects and validate the output at the handoff.
 
 ---
 
+**Question 3.** A dispatcher assigns each incoming task using specialties that workers registered at startup. How would assignment differ under the classic contract net?
+
+A. Workers would claim jobs from a queue in the order they became available.
+
+B. The dispatcher would rotate assignments among workers with matching specialties.
+
+C. Workers could bid on each new task, and the manager would choose among the bids.
+
+D. The dispatcher would use the stored profiles to rank the workers for each job.
+
+---
+
+**Question 4.** Three peer agents develop a strategic plan. Each can revise its recommendation after reading the others’ findings. Which risk should the team address when combining the recommendations?
+
+A. A fixed sequence can leave the last stage waiting for the first to finish.
+
+B. Peers can produce conflicting recommendations without a rule for resolving disagreements.
+
+C. A central supervisor can become overwhelmed by requests to assign the next step.
+
+D. Broadcasting every message can fill the context even when only two peers need it.
+
+---
 
 
-**Question 5.** Hong et al.'s MetaGPT evaluation shows that the role-based sequential pipeline produces higher-quality software artifacts than single-agent GPT-4 on HumanEval benchmarks. The chapter lesson warns that the sequential pipeline's specific failure point is "a failure at any stage propagates forward and may corrupt all subsequent stages." Which structural mechanism does Hong et al.'s MetaGPT implement to mitigate this propagation risk, and what is its limitation?
 
-A. MetaGPT uses LLM self-correction at each stage — before passing output to the next agent, each agent is instructed to verify its own output for errors; the limitation is that self-correction is unreliable for logical errors that the generating agent cannot detect in its own reasoning.
+**Question 5.** A design passed to a MetaGPT engineer contains an error. How can the engineer check the original requirements, and what must the system manage as more artifacts accumulate?
 
-B. MetaGPT uses a shared message pool that stores all agents' outputs, allowing downstream agents to reference any prior stage's output directly — mitigating some propagation failures by giving downstream agents access to the original upstream output, not only the immediately preceding stage's processed output; the limitation is that this creates a departure from strict sequential pipeline architecture and introduces the need to manage message pool growth.
+A. Ask the previous role to recall the requirements and track the length of its answer.
 
-C. MetaGPT uses human-in-the-loop checkpoints at each stage transition — a human reviewer approves each stage's output before it is passed forward; the limitation is that this eliminates the automation benefit that makes MAS valuable.
+B. Consult earlier artifacts in the shared message pool and select the messages relevant to the task.
 
-D. MetaGPT caps the number of revision cycles at each stage; the limitation is that the cap may stop the pipeline before a correctable error is fixed.
+C. Wait for a human to review every handoff and track the time spent awaiting approval.
 
+D. Count the revisions to the design and stop checking once the configured limit is reached.
 
 ---
 
@@ -519,195 +517,195 @@ D. MetaGPT caps the number of revision cycles at each stage; the limitation is t
 
 ---
 
-**Question 1.** In a LangGraph supervisor-worker system, the supervisor node sometimes returns without writing a value to state["subtask"]. The worker node reads state.get("subtask") and, when it gets None, silently produces an empty result that is passed on. What is the architectural cause, and what is the structural fix?
+**Question 1.** A supervisor finishes without writing a subtask. The worker reads state.get("subtask"), receives None, and passes on an empty result. Which change addresses the handoff?
 
-A. The worker's prompt does not tell it how to handle None. Add that instruction. 
+A. Check for a usable subtask before starting the worker and route missing work to an error handler.
 
-B. The state schema has no guarantee that the field is populated, and no node validates it before use. Declare the field in the schema, give it an explicit default, and add a validation check (or a conditional edge to an error handler) before the worker runs. 
+B. Compile the graph again after the supervisor completes each assignment.
 
-C. compile() sometimes fails to pass state between nodes. Re-run compile(). 
+C. Ask the worker to infer its assignment when it receives an empty value.
 
-D. The worker starts before the supervisor finishes. Add a delay.
-
----
-
-**Question 2.** The LangGraph documentation distinguishes between `add_edge()` (deterministic routing) and `add_conditional_edges()` (dynamic routing). A practitioner building the the Guided Lab (Phase 2, logging step) system must route to either the specialist node or END depending on whether the specialist has completed its task. Which statement correctly explains why `add_conditional_edges()` is architecturally necessary rather than merely convenient for this routing decision?
-
-A. `add_conditional_edges()` is required by the LangGraph API whenever a graph has more than two nodes — it is a structural requirement, not a design choice.
-
-B. The routing decision depends on the runtime value of a state field (`state['specialist_output']`) that is only known after the supervisor node has executed — a deterministic edge cannot inspect runtime state, so conditional routing is architecturally required for any decision that depends on state values produced during execution.
-
-C. `add_conditional_edges()` is more efficient than `add_edge()` because it avoids unnecessary node invocations — a deterministic edge would always invoke both the specialist and END nodes, doubling the execution cost.
-
-D. The LangGraph compiler cannot validate `add_edge()` routing for graphs with cycles, so `add_conditional_edges()` must be used whenever the graph contains a loop back to an earlier node.
+D. Give the worker more time before it reads the supervisor’s result.
 
 ---
 
-**Question 3.** Guo et al. (2024) recommend that "production deployments instrument multi-agent systems with full execution logging — recording every agent invocation, every message passed, and every state transition." A developer argues that logging adds latency and storage overhead that is not justified for a well-tested system. Which counter-argument most precisely applies Guo et al.'s recommendation?
+**Question 2.** The Critic has returned a verdict. Why does the guided lab use a conditional edge after the Critic?
 
-A. Logging is required by enterprise compliance standards, making it a regulatory requirement rather than an optional engineering choice.
+A. A fixed edge would start every possible draft revision at the same time.
 
-B. Even a well-tested system will encounter input distributions at runtime that differ from its test cases; execution logs are the only mechanism that allows a developer to diagnose whether an observed output failure arose from a coordination failure (an architectural issue) or a generation failure (a model capability issue) — without logs, these two failure types are indistinguishable from the final output alone.
+B. The graph has several agents, each of which must have a separate incoming route.
 
-C. Logging overhead is negligible for LLM-based systems because LLM inference latency dominates total execution time; the marginal cost of writing log entries is imperceptible relative to the inference calls.
+C. The next step depends on the verdict and how many revisions have already finished.
 
-D. Guo et al. recommend logging because multi-agent systems are inherently unreliable, so practitioners should always expect failures and treat logging as a mandatory incident response mechanism.
-
----
-
-**Question 4.** A team must choose between CrewAI and LangGraph for a pipeline whose revision loop must be capped and whose every handoff must be logged for later review. Which assessment best applies the observability and customization dimensions?
-
-A. CrewAI, because its role/goal definitions are easier to read and therefore easier to audit. 
-
-B. LangGraph, because its explicit state schema and conditional edges let you log every state transition and enforce the revision cap in routing logic. CrewAI's higher-level abstractions give less direct control over, and visibility into, this flow unless you add custom logging. 
-
-C. They are equivalent, since both can call Python's logging module. 
-
-D. CrewAI, because it needs fewer lines of code and verbosity is the most important criterion.
+D. The graph includes a cycle, so each edge in the cycle must be conditional.
 
 ---
 
-**Question 5.** The LangChain video demonstrates two multi-agent architectures — swarm and supervisor — using LangGraph with Ollama. The supervisor architecture uses a routing LLM call to decide which specialist to invoke next. What is the specific architectural risk of using an LLM to make routing decisions, and what is the most robust structural mitigation?
+**Question 3.** A tested pipeline produces an inaccurate report on a new topic. What can a handoff log tell you that the final report alone cannot?
 
-A. LLM-based routing is slow because it requires an additional inference call per routing decision; the mitigation is to cache routing decisions for repeated queries to avoid redundant inference.
+A. How to bound storage and latency without measuring the logging process.
 
-B. LLM-based routing is non-deterministic: the same state may produce different routing decisions across runs depending on the LLM's sampling behavior, making system behavior difficult to reproduce, test, and audit; the most robust mitigation is to implement routing as a deterministic Python function that inspects typed state fields rather than delegating the decision to an LLM — or to constrain the routing LLM to structured output (e.g., a JSON object with a `next_agent` field) and validate its output before acting on it.
+B. Whether every factual claim is supported without consulting the underlying evidence.
 
-C. LLM-based routing may route to agents that do not exist in the StateGraph, causing a KeyError at runtime; the mitigation is to add a try-except block around the routing function call.
+C. Whether the final answer would satisfy the criteria for any future input.
 
-D. LLM-based routing requires a more capable and expensive model than the specialist agents, increasing the cost of the supervisor node disproportionately; the mitigation is to use a smaller, faster model for routing decisions only.
+D. Where the first unexpected result appeared and what the next agent received.
+
+---
+
+**Question 4.** The team wants to see the revision rule in the workflow graph and trace each handoff. Which design exposes that rule directly?
+
+A. CrewAI with agents whose role descriptions mention the revision limit.
+
+B. Either framework with a logger that records only the final report.
+
+C. CrewAI with a sequential task list ordered by when each role first acts.
+
+D. LangGraph with a conditional edge that reads the verdict and revision count.
+
+---
+
+**Question 5.** In the supervisor example, the same state sometimes sends work to different specialists. The team already knows the selection rule. How can it make routing repeatable?
+
+A. Catch unknown specialist names and ask the routing model to choose again.
+
+B. Implement the selection rule in a Python function that reads the relevant state fields.
+
+C. Use a faster model for routing and record the time taken by each choice.
+
+D. Cache the last model response and reuse it whenever the user asks a similar question.
 
 ---
 
 ## Chapter 4 Quiz — Coordination Failure Taxonomy
 
-*Based on Reading Guide 4: Cemri et al. (2026) MAST, Wooldridge & Jennings (1995), Stone & Veloso (2000)*
+*Based on Reading Guide 4: Cemri et al. (2025) MAST, Wooldridge & Jennings (1995), Stone & Veloso (2000)*
 
 ---
 
-**Question 1.** In a three-role pipeline (Researcher → Analyst → Critic), the critic approves analyst outputs even when they contain factual errors contradicting the research. Which MAST failure mode is this, and what is the correct mitigation?
+**Question 1.** In the Researcher → Analyst → Critic workflow, the Critic compares a reported number with its source and records a match. The numbers actually differ. Which diagnosis and change best fit?
 
-A. "Ignored Other Agent's Input" — require the critic to explicitly reference the researcher's output in its evaluation.
+A. Reasoning-Action Mismatch. Compare the Critic’s written plan with the steps it took.
 
-B. "Incorrect Verification" — use multiple independent verifiers and require verification against a structured checklist that cross-references analyst claims against the research output.
+B. Incorrect Verification. Check the two values side by side and record any discrepancy.
 
-C. "Disobey Task Specification" — use structured output schemas that enforce the required verification format.
+C. Ignored Other Agent’s Input. Require an acknowledgment when the Critic receives the source.
 
-D. "Reasoning-Action Mismatch" — add a step comparing the critic's stated plan to its executed action.
-
----
-
-**Question 2.** A pipeline enters an infinite revision loop. The critic never approves the analyst's output. A practitioner proposes telling the critic to "be less strict" in its prompt. Which diagnosis and fix are correct?
-
-A. Step Repetition. Remove the critic. 
-
-B. Unaware of Termination Conditions. The routing logic has no exit other than approval. Add a revision_count state field and a hard stop in the routing function (for example, end after two revisions). A prompt change may lower the rejection rate but cannot guarantee termination. 
-
-C. Loss of Conversation History. Add external memory. 
-
-D. Disobey Role Specification. Narrow the critic's tools.
+D. Disobey Task Specification. Require the Analyst to put all numbers in a standard format.
 
 ---
 
-**Question 3.** Cemri et al. (2026) studied 150 interaction traces across six frameworks. Which statement best describes the MAST taxonomy's scope?
+**Question 2.** The Critic keeps rejecting a draft. The Analyst makes a different change each time. The workflow checks only for approval. Which diagnosis and change best fit?
 
-A. MAST covers all possible MAS failure modes exhaustively.
+A. Unaware of Termination Conditions. Count completed revisions and stop at the limit.
 
-B. MAST's 14 failure modes were derived from systematic analysis of observed failures across multiple frameworks; the taxonomy is validated for coverage within that dataset but may not capture failure modes in future architectures.
+B. Disobey Role Specification. Restrict which tools the Critic can use during review.
 
-C. MAST applies only to LangGraph-based systems.
+C. Step Repetition. Detect identical edits to the draft and interrupt repeated work.
 
-D. MAST's three categories map one-to-one to the three frameworks (LangGraph, AutoGen, CrewAI).
+D. Loss of Conversation History. Restore prior drafts before the Analyst edits again.
 
 ---
 
-**Question 4.** An analyst agent states in its reasoning trace: "I will focus on the three key findings from the research." It then produces output covering five unrelated topics. Under MAST, which failure mode is this, and what mitigation addresses it?
+**Question 3.** What does the MAST study by Cemri et al. (2025) tell us about possible failures in a new multi-agent system?
 
-A. "Task Derailment" — insert periodic objective-check gates that compare output against the original task goal.
+A. The reported proportions let us predict the most likely failure before seeing a trace.
 
-B. "Reasoning-Action Mismatch" — add a verification step that compares the agent's stated plan to its executed action and flags discrepancies before passing output downstream.
+B. The framework name determines which of the three categories applies to a trace.
 
-C. "Disobey Task Specification" — use structured output schemas that enforce the required format.
+C. The observed patterns give us a starting point. A new system may reveal others.
 
-D. "Information Withholding" — design agents with explicit output schemas that mandate passing all relevant context forward.
+D. A matching frequency in the new system would establish that the cause is the same.
+
+---
+
+**Question 4.** The Analyst posts a plan: “I will focus on the three key findings from the research.” Its draft then covers five unrelated topics. Which diagnosis and check most directly match this trace?
+
+A. Disobey Task Specification. Validate the format of the Analyst’s document.
+
+B. Information Withholding. Require the Researcher to list every source it used.
+
+C. Task Derailment. Track changes in the team’s objective across several handoffs.
+
+D. Reasoning-Action Mismatch. Compare the Analyst’s stated plan with its draft.
 
 ---
 
 **Question 5.** A pipeline completes a research task successfully, but the researcher agent continues executing — generating additional summaries, re-querying sources, and appending redundant content to the output. Which MAST failure mode is this, and what is the correct mitigation?
 
-A. "Step Repetition" — track executed actions in a state log and halt after N identical steps.
+A. Premature Termination. Check the original objective before accepting completion.
 
-B. "Premature Termination" — add a high-level objective verifier that checks whether the goal is satisfied.
+B. Task Derailment. Check whether each new action still addresses the original objective.
 
-C. "Unaware of Termination Conditions" — define explicit completion criteria in the task prompt and add a post-step check that evaluates whether those criteria have been met.
+C. Unaware of Termination Conditions. Specify when the task is complete and check after each step.
 
-D. "Task Derailment" — insert objective-check gates to prevent drift from the original goal.
+D. Step Repetition. Detect when an action repeats without advancing the task.
 
 ---
 
 ## Chapter 5 Quiz — Evidence-Based Benchmarking: When Does Multi-Agent Add Value?
 
-*Based on Reading Guide 5: Wu et al. (2024) AutoGen, Hong et al. (2024) MetaGPT*
+*Based on Reading Guide 5: Gao et al. (2025); Wu et al. and Hong et al. provide optional benchmark examples*
 
 ---
 
-**Question 1.** A benchmark produces: Multi-agent pipeline — accuracy 4.2/5, tokens 18,400, latency 47s. Single ReAct agent — accuracy 3.9/5, tokens 4,200, latency 12s. What is the coordination overhead ratio, and how should it be interpreted?
+**Question 1.** The team scores 4.2/5, uses 18,400 tokens, and takes 47 seconds. A single ReAct agent scores 3.9/5, uses 4,200 tokens, and takes 12 seconds. What is the relative token cost, and what do the results tell you?
 
-A. (18,400 − 4,200) / 4,200 = 338%. The pipeline used 338% more tokens for a 7.7% accuracy gain. Whether this is justified depends on the deployment context — how much accuracy is worth relative to cost.
+A. 77% more tokens for a gain of 0.3 points. Use the team’s total as the denominator.
 
-B. 18,400 / 4,200 = 438%. The pipeline used 4.38× more tokens, so it is always too expensive unless accuracy is the only criterion.
+B. 438% more tokens for a gain of 0.3 points. Use the ratio of team tokens to baseline tokens.
 
-C. (4.2 − 3.9) / 4.2 = 7.1%. This measures accuracy improvement, not token overhead.
+C. 292% more tokens for a gain of 0.3 points. Use the increase in elapsed time.
 
-D. 47 / 12 = 3.9. Latency ratio is the correct metric because users care about speed more than cost.
+D. 338% more tokens for a gain of 0.3 points. Weigh that gain against the added cost and time.
 
 ---
 
-**Question 2.** Wu et al.'s AutoGen paper shows MAS outperforms single-agent GPT-4 on code generation. What is the main limitation when generalizing these results to other tasks?
+**Question 2.** A team performs well on coding tasks that split into stages. What should you check before using this result to choose a system for another task?
 
-A. The results are invalid because Microsoft published the paper, creating a conflict of interest.
+A. Whether the published team produced a longer answer than the single agent.
 
-B. Code generation naturally decomposes into stages (spec → design → code → test) with clean handoffs between stages. Tasks that require holistic reasoning rather than decomposition may not show the same MAS advantage.
+B. Whether both tasks can use the programming language used for the benchmark.
 
-C. The evaluation is biased because single-agent GPT-4 is weaker than the multi-agent ensemble.
+C. Whether the new task has similar dependencies and benefits from the same handoffs.
 
-D. All published MAS benchmarks are unreliable, so practitioners must always run their own evaluations.
+D. Whether the same organization published the benchmarks for both tasks.
 
 ---
 
 **Question 3.** A student's evaluation report concludes: "The multi-agent pipeline scored 4.1 vs. 3.8 for single-agent, but used more tokens and time. Both approaches have trade-offs depending on context." What is wrong with this as a formal recommendation?
 
-A. Nothing — acknowledging trade-offs is a balanced, professional recommendation.
+A. It needs a fuller description of the trade-offs before the reader can compare the two systems.
 
-B. It describes trade-offs but never makes a decision. A formal recommendation must commit to a position (e.g., "MAS is warranted for this task class when [conditions]"), specify the boundary conditions under which that position holds, and state what would change it.
+B. It needs a coordination-share estimate calculated from the two reported accuracy scores.
 
-C. It fails to calculate the coordination overhead ratio, which is required before making any recommendation.
+C. It needs a longer discussion of the two designs before it can report the scores.
 
-D. It needs to be longer — at least 300 words of analysis.
-
----
-
-**Question 4.** MetaGPT benchmarks against both single-agent GPT-4 and another MAS framework (ChatDev). Why is comparing against another MAS framework valuable?
-
-A. Conference reviewers require at least two baselines for publication.
-
-B. It distinguishes "MAS is better than single-agent" from "this specific MAS design is better than other MAS designs." If MetaGPT outperforms ChatDev, the advantage is attributable to MetaGPT's specific architectural choices, not just multi-agent coordination in general.
-
-C. It validates that the benchmark task is suitable for multi-agent systems.
-
-D. More experimental conditions increase statistical power.
+D. It needs a decision, the conditions for that decision, and a result that would change it.
 
 ---
 
-**Question 5.** A practitioner benchmarks a document classification system (10,000 docs/day): single-agent 91% accuracy, multi-agent 93%, coordination overhead 180%. Which recommendation is most appropriate?
+**Question 4.** MetaGPT is compared with both a single agent and another multi-agent system, ChatDev. What does the team-to-team comparison establish?
 
-A. MAS is warranted — 2-point accuracy gain always justifies overhead for enterprise use.
+A. It establishes that the benchmark works equally well for tasks outside software engineering.
 
-B. MAS is not warranted — 180% overhead exceeds the 40% threshold, so the architecture should be simplified.
+B. It shows how MetaGPT performed against another team on the tested task.
 
-C. MAS may be warranted if the 2-point accuracy gain translates to enough business value to justify the token cost at 10,000 docs/day. Calculate cost-per-classification, check latency requirements, and test whether single-agent prompt optimization could close the accuracy gap before committing to MAS.
+C. It identifies which individual handoff produced the difference between the teams.
 
-D. The benchmark is insufficient — at least 30 trials are needed before any recommendation is possible.
+D. It increases the number of repeated measurements for the original single-agent baseline.
+
+---
+
+**Question 5.** A service classifies 10,000 documents a day. One agent achieves 91% accuracy. A team achieves 93% and uses 180% more tokens than the single agent. Which recommendation fits these results?
+
+A. Compare the value of avoided errors with cost and latency, and test whether one agent can close the gap.
+
+B. Postpone any recommendation until both systems have completed exactly thirty benchmark trials.
+
+C. Reject the team because its 180% increase exceeds the course’s 40% coordination-share cue.
+
+D. Adopt the team once the score reaches 93%, using daily volume as evidence of savings.
 
 ---
 

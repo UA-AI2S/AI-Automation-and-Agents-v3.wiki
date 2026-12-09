@@ -209,11 +209,16 @@ For each workflow, write a justification of at least 100 words. Your justificati
 
 **Excerpt from a specific justification:** “Step 3 checks the duplicate payment spreadsheet. This step is fully rule-based. It uses a yes-or-no test: does the invoice number appear more than once in column A? I gave consequence severity a 4 because a missed duplicate affects an external vendor. Reversibility comes at a cost. Someone must reverse the payment manually and notify the vendor.”
 
-After scoring both workflows, identify the one with the lower automation-potential score. In one sentence, explain how its need for human judgment, the consequences of an error, or both contributed to that score.
+Use your two automation-potential scores to decide which workflow to discuss in each step.
+
+- **If the scores differ,** use the lower-scoring workflow for the analysis below and the higher-scoring workflow for Step 4.
+- **If the scores tie,** report the tie. Choose the workflow you would automate first and explain why. Use that workflow for Step 4 and the other one for the analysis below.
+
+For the workflow you are analyzing here, explain in one sentence how its need for human judgment, the consequences of an error, or both contributed to its score.
 
 ### Step 4 - Paradigm Selection Reflection [~20 minutes]
 
-Write a 200-word reflection on the workflow with the highest automation potential score from Step 3. Address the following question:
+Write a 200-word reflection on the workflow you selected to automate first in Step 3. Address the following question:
 
 |Question|
 |:---|
@@ -230,7 +235,7 @@ Write a 200-word reflection on the workflow with the highest automation potentia
 |---|---:|---|---|---|
 | Completeness | 25% | All 10 fields are specific (five per workflow). All conditional branches are identified. | All 10 fields are present, with one or two missing conditional branches or incomplete time estimates. | One or two fields are missing or too vague across the two workflows (for example, “uses email”). |
 | Accuracy and specificity of workflow mapping | 25% | Both workflows come from actual practice. Each step specifies the tool or system, input and output formats, and whether judgment is required. | Steps name the tools, but two or three steps omit the input or output format. One workflow may be partly generic. | Steps name categories instead of specific tools. The workflows appear hypothetical or generic. |
-| Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and at least four course terms. The formula is applied correctly, and the choice of the lower-ranked candidate is persuasive. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. Lower-ranked candidate unidentified. |
+| Assessment matrix reasoning (Step 3) | 30% | Each justification uses at least 100 words and at least four course terms. The formula is applied correctly. The justification makes a persuasive case for the lower ranking or, if the scores tie, for which workflow to automate first. | The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms. | Vague or circular justifications. Formula misapplied. The lower-scoring workflow is unidentified, or a tie is left unresolved. |
 | Paradigm selection reflection (Step 4) | 20% | The 200-word reflection names at least two diagram criteria, links the paradigm to workflow properties, and justifies one specific tool. | The reflection is at least 150 words, cites one criterion, and names a tool without justifying it. | Under 100 words. No diagram criteria cited. Paradigm choice unsupported. |
 
 

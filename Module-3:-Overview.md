@@ -4,65 +4,70 @@
 
 <!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/AI_Agent_Memory_Integration.png" width=900> -->
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Parametric_vs._Non-Parametric_AI_Memory.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Parametric_vs._Non-Parametric_AI_Memory.png" alt="Diagram comparing the model’s trained weights with an external search index. The table below explains the comparison." width=900>
+
+The figure compares two places an agent can get information. An external index reflects the documents added to it. Even when it contains the current policy, check which passage the agent retrieved and whether it supports the answer.
+
+| | Parametric memory | Non-parametric memory |
+|---|---|---|
+| Where information lives | Training encodes patterns in the model’s weights. | The system can search documents or a database, or request a record through an API. |
+| Updates and cost | Changing stored knowledge takes additional training and computing resources. | A team can update its records and refresh its index without retraining the model. Keeping the index current takes work. |
+| Specialized questions | The model may know a general travel rule and still give a plausible but incorrect answer about your department. | The system can retrieve your department’s policy if it has access and finds the relevant passage. |
+| Checking a claim | An answer from the weights alone does not show which training passage supports it. | A retrieved passage can be cited. Check its date and compare the answer with the text. |
 
 ***
 
 
-<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module3_Intro.png" width=600"></a>
+<p><a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing">Open the Module 3 presentation slides<br><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/Module3_Intro.png" alt="" width="600"></a></p>
 
 ***
 
 ## a. Introduction (~2 min)
 
-Module 3 addresses the greatest limitations of the reasoning agents you built in the last module: 1) they do not remember and 2) they do not know you or your work. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
+In Module 2, your agent looked up information in a packet of practice records. Now imagine asking it about your department’s travel policy. Where would it find the policy if only staff can access it? If you then asked, “Does that policy cover student travel?” how would it know which policy you meant?
 
-Every language model has a *knowledge cutoff*: a date after which nothing it learned during training extends. Models are usually released several months after their cutoff and then stay in use for months or years, so their built-in knowledge is always somewhat out of date. Check the provider's model documentation for exact dates. In Module 2 you saw that giving an agent a web search tool helps with public information. But what happens when your agent needs institutional or personal knowledge that isn't publicly available online, or needs to remember what you told it ten minutes ago?
+A model’s *knowledge cutoff* tells you how recent its training information is. Check the provider’s documentation for the date. If your department changed its policy yesterday, an agent with access to the revised document can look up the change.
 
-
-
-This module covers the design, implementation, and evaluation of memory architectures and Retrieval-Augmented Generation (RAG) pipelines that transform agents from isolated question-answerers into productive collaborators.
+In this module, you’ll learn how to design, build, and evaluate a retrieval-augmented generation (RAG) pipeline. It finds relevant passages and gives them to the model to use in its answer. You’ll also see how conversational memory lets the agent refer back to the policy when you ask a follow-up question.
 
 ## b. Topics Covered (~2 min)
-* **Parametric vs. non-parametric memory** — the foundational distinction between what a model knows from training and what it retrieves at runtime
-* **Six-stage RAG pipeline** — document ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation as a structured engineering discipline
-* **LangChain conversational memory types** — four memory architectures with distinct cost-fidelity trade-offs
-* **Retrieval optimization** — chunking strategies, retrieval methods, metadata filtering, and context compression
-* **RAGAS evaluation** — four quantitative metrics for diagnosing and prioritizing RAG failure modes
-
+* **Parametric and non-parametric memory.** Compare what a model learns during training with the information a system can look up when it answers a question.
+* **Six-stage RAG pipeline.** Follow a document through ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation.
+* **LangChain conversational memory.** Compare four ways to manage conversation history. How much detail does each retain, and how much text must the model process?
+* **Retrieval optimization.** Explore chunking strategies, retrieval methods, metadata filtering, and context compression.
+* **RAGAS evaluation.** Use four scores to investigate what the system retrieved, whether the answer addresses the question, and whether the passages support its claims.
 
 ## c. Learning Objectives (~2 min)
 
-+ Differentiate parametric and non-parametric memory in LLM systems.
-+ Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
-+ Compare LangChain conversational memory types across key implementation
-criteria.
-+ Implement an end-to-end RAG pipeline using LangChain.
-+ Configure a conversational agent with persistent memory.
-+ Evaluate RAG system failures and recommend remediation strategies.
+1. Differentiate parametric and non-parametric memory in LLM systems.
+2. Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
+3. Compare LangChain conversational memory types across key implementation criteria.
+4. Implement an end-to-end RAG pipeline using LangChain.
+5. Configure a conversational agent with persistent memory.
+6. Evaluate RAG system failures and recommend remediation strategies.
 
 ## d. Module 3 Checklist (~2 min)
 
-| Chapter | Type | Time | Primary LOs | Deliverable |
+| Chapter | Type | Time | Learning objectives | Deliverable |
 | :--: | :-- | :-- | :-- | :-- |
-| **1** | Parametric vs. Non-Parametric Memory | 0.75 hr | LO 1 | Chapter 1 Quiz |
-| **2** | The Six-Stage RAG Pipeline | 0.75 hr | LO 2 | Chapter 2 Quiz |
-| **3** | Conversational Memory Management | 0.75 hr | LO 3, 5 | Chapter 3 Quiz |
-| **4** | Retrieval Optimization and Context Window Management | 0.5 hr | LO 4 | Chapter 4 Quiz |
-| **5** | RAGAS Evaluation | 0.5 hr | LO 6 | Chapter 5 Quiz |
-| **Self-Check** | Self-Check Prompts | 0.5 hr | LO 1–6 | Not submitted |
-| **Lab** | Guided Lab: RAG Agent with Memory | 2.0 hrs | LO 4, 5 | Colab notebook (Steps 1–5) |
-| **Project** | Retrieval Optimization Experiment | 1.75 hrs | LO 4, 6 | Same notebook: Experiment Log + RAGAS interpretation |
-| **Discussion** | RAG Corpus Design for Your Domain | 0.5 hr | LO 2, 4 | Discussion Post + 1 Peer Reply |
+| **1** | Parametric vs. Non-Parametric Memory | 0.75 hr | 1 | Chapter 1 Quiz |
+| **2** | The Six-Stage RAG Pipeline | 0.75 hr | 2 | Chapter 2 Quiz |
+| **3** | Conversational Memory Management | 0.75 hr | 3, 5 | Chapter 3 Quiz |
+| **4** | Retrieval Optimization and Context Window Management | 0.5 hr | 4 | Chapter 4 Quiz |
+| **5** | RAGAS Evaluation | 0.5 hr | 6 | Chapter 5 Quiz |
+| **Self-Check** | Self-Check Prompts | 0.5 hr | 1–6 | Not submitted |
+| **Lab** | Guided Lab: RAG Agent with Memory | 2.0 hrs | 4, 5 | Colab notebook (Steps 1–5) |
+| **Project** | Retrieval Optimization Experiment | 1.75 hrs | 4, 6 | Same notebook: Experiment Log + RAGAS interpretation |
+| **Discussion** | RAG Corpus Design for Your Domain | 0.5 hr | 2, 4 | Discussion Post + 1 Peer Reply |
 | | **Total** | **8.0 hrs** | | |
 
 ## e. Grade Weight Summary
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Chapters 1–5): 100% of module grade — 20% each |
-| Guided Lab + Project: one Colab notebook submitted to your GitHub repository — required for certificate |
-| Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |
+| The five chapter quizzes make up 100% of the module grade. Each quiz counts for 20%. |
+| For the certificate, submit one Colab notebook covering the guided lab and project through the course assignment. |
+| For the certificate, post in the discussion forum and reply to at least one classmate. The discussion counts for completion. In your reply, explain a retrieval risk or suggest an alternative and explain its trade-off. |
 
 
 ***
